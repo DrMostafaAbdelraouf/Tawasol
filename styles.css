@@ -1051,3 +1051,18 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
   .center .gallery .shot.portrait{grid-column:span 3}
 }
 
+
+/* ===== reception gallery: crop tweaks + small feature card ===== */
+.rg-grid .shot.pos-mid img{object-position:50% 30%}
+.rg-grid .shot.pos-low img{object-position:50% 65%}
+.rg-grid .shot.rg-feature{grid-column:1/-1;justify-self:center;width:100%}
+.rg-grid .shot.rg-feature img{aspect-ratio:16/9}
+.rg-grid .shot.rg-feature::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,20,45,0) 38%,rgba(9,20,45,.78) 100%);
+}
+.rg-grid .shot.rg-feature figcaption{
+  z-index:2;background:none;color:#fff;font-size:.92rem;font-weight:800;
+  padding:0;inset-inline-start:16px;bottom:14px;text-shadow:0 1px 10px rgba(0,0,0,.55);
+}
+@media (min-width:600px){.rg-grid .shot.rg-feature{width:56%}}
