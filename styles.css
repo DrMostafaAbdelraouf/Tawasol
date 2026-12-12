@@ -322,8 +322,6 @@ body{padding-bottom:76px}
 @media (min-width:600px){
   .cards{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:repeat(2,1fr)}
-  .gallery .shot:last-child{grid-column:span 2}
-  .gallery .shot:last-child img{aspect-ratio:16/9}
   .footer-inner{grid-template-columns:1.2fr 1fr 1fr}
 }
 
@@ -365,9 +363,7 @@ body{padding-bottom:76px}
   .about-grid{grid-template-columns:.85fr 1.15fr;gap:64px}
   .about-media{max-width:none}
   .cards{grid-template-columns:repeat(3,1fr);gap:20px}
-  .gallery{grid-template-columns:repeat(3,1fr);gap:18px}
-  .gallery .shot:last-child{grid-column:auto}
-  .gallery .shot:last-child img{aspect-ratio:4/3}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:18px}
   .contact-grid{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
   .contact-card{padding:34px 30px}
   .section-sub{font-size:1.05rem}
