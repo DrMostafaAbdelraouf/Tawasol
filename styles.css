@@ -1043,6 +1043,11 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 /* ===== center gallery: office + chaise are portrait shots ===== */
 .center .gallery .shot.portrait{grid-column:auto}
 .center .gallery .shot.portrait img{aspect-ratio:3/4;object-position:50% 50%}
+@media (min-width:900px){
+  .center .gallery{grid-template-columns:repeat(6,1fr)}
+  .center .gallery .shot{grid-column:span 2}
+  .center .gallery .shot.portrait{grid-column:span 3}
+}
 
 /* reception gallery: odd number of photos - the last one fills the row */
 .rg-grid .shot:last-child{grid-column:1/-1}
