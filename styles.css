@@ -1052,22 +1052,36 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 }
 
 
-/* ===== reception gallery: crop tweaks + small feature card ===== */
-.rg-grid .shot.pos-mid img{object-position:50% 30%}
-.rg-grid .shot.pos-low img{object-position:50% 72%}
-.rg-grid .shot.rg-feature{align-self:center;justify-self:center;width:88%}
-.rg-grid .shot.rg-feature img{aspect-ratio:16/9}
-.rg-grid .shot.rg-feature::after{
+/* ===== reception gallery: room row, feature card, lightbox ===== */
+.rg-rooms{grid-column:1/-1;display:grid;gap:12px}
+.rg-rooms .shot img{aspect-ratio:3/4;object-position:50% 50%}
+@media (min-width:600px){.rg-rooms{grid-template-columns:repeat(3,1fr);gap:14px}}
+
+.reception-gallery .shot img{cursor:zoom-in}
+.rg-feature{grid-column:1/-1;justify-self:center;width:100%;max-width:340px}
+.rg-feature img{aspect-ratio:16/9}
+.rg-feature::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(9,20,45,0) 22%,rgba(9,20,45,.55) 62%,rgba(9,20,45,.9) 100%);
 }
-.rg-grid .shot.rg-feature figcaption{
+.rg-feature figcaption{
   z-index:2;background:none;color:#fff;font-size:.92rem;font-weight:800;
   padding:0;inset-inline-start:16px;bottom:14px;text-shadow:0 1px 10px rgba(0,0,0,.55);
 }
-/* phones: the last two photos close the gallery as full-width cards, no empty cells */
-@media (max-width:599px){
-  .rg-grid .shot.pos-low{grid-column:1/-1}
-  .rg-grid .shot.pos-low img{aspect-ratio:16/9}
-  .rg-grid .shot.rg-feature{grid-column:1/-1;width:100%;align-self:auto}
+
+/* lightbox */
+body.lb-open{overflow:hidden}
+.lightbox{
+  position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(7,15,33,.94);cursor:zoom-out;
 }
+.lightbox[hidden]{display:none}
+.lightbox img{
+  max-width:100%;max-height:90vh;border-radius:14px;object-fit:contain;
+  box-shadow:0 24px 70px rgba(0,0,0,.55);background:#0B1936;
+}
+.lightbox .lb-close{
+  position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer;
+}
+.lightbox .lb-close:hover{background:rgba(255,255,255,.28)}
