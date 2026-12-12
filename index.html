@@ -1444,6 +1444,12 @@
         <div class="booking-card">
           <h3>احجز كشف</h3>
           <p>سيبلنا اسمك ورقمك والفرع اللي يناسبك، وهنكلمك نحدد الميعاد.</p>
+          <div class="bf-warn" id="wa-blocked" role="alert" hidden>
+            <p class="bf-warn-title">الطلب ما اتبعتش لسه</p>
+            <p>المتصفح منع فتح واتساب. دوس الزرار اللي تحت، وبعدها دوس «إرسال» جوه واتساب عشان الطلب يوصل للمركز.</p>
+            <p><a class="btn btn-gold btn-block" id="wa-blocked-link" href="https://wa.me/201001369000" target="_blank" rel="noopener">افتح واتساب وابعت بياناتك</a></p>
+            <p class="bf-warn-nums">أو كلمنا على <a href="tel:+201001369000"><span dir="ltr">010 0136 9000</span></a> أو <a href="tel:+201100043443"><span dir="ltr">011 0004 3443</span></a></p>
+          </div>
           <form id="booking-form" action="thank-you.html" class="booking-form">
             <p class="hp-field" aria-hidden="true">
               <label>ماتكتبش هنا: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -1456,7 +1462,20 @@
                 <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr">
               </label>
             </div>
-            <label>الفرع
+            <fieldset class="bf-choice">
+              <legend>نوع الحجز</legend>
+              <div class="bf-choice-row">
+                <label class="bf-opt">
+                  <input type="radio" name="bookingType" value="حضور في المركز" required>
+                  <span>حضور في المركز</span>
+                </label>
+                <label class="bf-opt">
+                  <input type="radio" name="bookingType" value="أونلاين">
+                  <span>أونلاين</span>
+                </label>
+              </div>
+            </fieldset>
+            <label id="branch-field">الفرع
               <select name="branch" required>
                 <option value="">اختار الفرع</option>
                 <option>قنا</option>
@@ -1470,7 +1489,7 @@
             <label>الرسالة أو المشكلة
               <textarea name="message" rows="3" placeholder="اكتب الشكوى والسن، وأي تفاصيل تحب تضيفها"></textarea>
             </label>
-            <button class="btn btn-gold btn-block" type="submit">ابعت الطلب</button>
+            <button class="btn btn-gold btn-block" type="button" id="booking-submit">ابعت الطلب</button>
             <p class="bf-hint">هنفتحلك واتساب برسالة فيها بياناتك، دوس إرسال جوه واتساب عشان الطلب يوصل للمركز على طول.</p>
             <p class="bf-note">بياناتك بتوصل للمركز بس، ومش بتظهر لحد تاني.</p>
           </form>
@@ -1583,28 +1602,65 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script>
-/* طلب الحجز: بيفتح واتساب برسالة جاهزة، وبعدها بيوديك على صفحة الشكر (من غير أي إرسال للسيرفر) */
+/* طلب الحجز: كل المنطق هنا. الزرار type="button" فمفيش أي إرسال من غير جافاسكريبت. */
 (function(){
   var form = document.getElementById('booking-form');
   if(!form) return;
   var WA = '201001369000';
+  var btn = document.getElementById('booking-submit');
+  var branchField = document.getElementById('branch-field');
+  var branchSel = form.querySelector('select[name="branch"]');
+  var warn = document.getElementById('wa-blocked');
+  var warnLink = document.getElementById('wa-blocked-link');
+  var types = form.querySelectorAll('input[name="bookingType"]');
+
+  function chosenType(){
+    var el = form.querySelector('input[name="bookingType"]:checked');
+    return el ? el.value : '';
+  }
+  function syncBranch(){
+    var online = chosenType() === 'أونلاين';
+    if(branchField) branchField.hidden = online;
+    if(branchSel){
+      branchSel.required = !online;
+      if(online) branchSel.value = '';
+    }
+  }
+  for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncBranch); }
+  syncBranch();
+
   function waText(d){
     var lines = ['مرحبًا، عايز أحجز تقييم مع الدكتور مصطفى عبدالرؤوف في مركز تواصل.', ''];
-    if(d.get('name'))   lines.push('الاسم: ' + d.get('name'));
-    if(d.get('phone'))  lines.push('الموبايل: ' + d.get('phone'));
-    if(d.get('branch')) lines.push('الفرع: ' + d.get('branch'));
+    if(d.get('name'))        lines.push('الاسم: ' + d.get('name'));
+    if(d.get('phone'))       lines.push('الموبايل: ' + d.get('phone'));
+    if(d.get('branch'))      lines.push('الفرع: ' + d.get('branch'));
+    if(d.get('bookingType')) lines.push('نوع الحجز: ' + d.get('bookingType'));
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة: ' + m);
     return lines.join('\n');
   }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var d = new FormData(form);
-    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(d));
-    try { sessionStorage.setItem('tawasolWaUrl', url); } catch(err){}
+  function waUrl(){
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(new FormData(form)));
+  }
+  function hideWarn(){ if(warn) warn.hidden = true; }
+
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+
+  if(btn) btn.addEventListener('click', function(){
+    hideWarn();
+    if(!form.reportValidity()) return;
+    var url = waUrl();
     var w = window.open(url, '_blank');
-    if(w){ try { w.opener = null; } catch(err){} }
-    setTimeout(function(){ window.location.href = 'thank-you.html'; }, 900);
+    if(w){
+      try { w.opener = null; } catch(err){}
+      setTimeout(function(){ window.location.href = 'thank-you.html'; }, 700);
+    } else {
+      if(warnLink) warnLink.href = url;
+      if(warn){
+        warn.hidden = false;
+        if(warn.scrollIntoView) warn.scrollIntoView({block: 'center'});
+      }
+    }
   });
 })();
 </script>

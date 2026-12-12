@@ -945,6 +945,22 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .booking-form textarea{resize:vertical;min-height:84px}
 .bf-note{font-size:.78rem;color:var(--muted);margin:0;text-align:center}
 .bf-hint{font-size:.8rem;color:var(--navy);background:#F3F7FF;border:1px solid #D8E3F6;border-radius:12px;padding:9px 12px;margin:0;text-align:center;line-height:1.7}
+/* ===== نوع الحجز (حضور / أونلاين) + تحذير منع فتح واتساب ===== */
+.booking-form fieldset.bf-choice{border:0;padding:0;margin:0;display:grid;gap:6px;min-width:0}
+.booking-form fieldset.bf-choice legend{padding:0;margin:0 0 6px;font-size:.85rem;font-weight:700;color:var(--navy-ink)}
+.bf-choice-row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.booking-form label.bf-opt{position:relative;display:block;gap:0;font-weight:700}
+.booking-form .bf-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;border:0;background:none}
+.booking-form .bf-opt span{display:block;text-align:center;font-size:.92rem;font-weight:700;color:var(--navy-ink);background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:background .15s,border-color .15s,box-shadow .15s}
+.booking-form .bf-opt input:checked + span{background:#fff;border-color:var(--navy);color:var(--navy);box-shadow:0 0 0 2px rgba(30,60,120,.16)}
+.booking-form .bf-opt input:focus-visible + span{outline:2px solid rgba(30,60,120,.35);outline-offset:2px}
+.booking-form label[hidden]{display:none}
+.bf-warn{background:#FFF6E5;border:1px solid #EBD49B;border-radius:14px;padding:14px 16px;margin:0 0 16px;display:grid;gap:8px}
+.bf-warn[hidden]{display:none}
+.bf-warn p{margin:0;font-size:.86rem;line-height:1.75;color:#4A3A12}
+.bf-warn .bf-warn-title{font-weight:800;font-size:.95rem;color:#8A5A00}
+.bf-warn .bf-warn-nums a{color:var(--navy);font-weight:700;text-decoration:none}
+
 .hp-field{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
 
 /* ===== صفحة الشكر ===== */
