@@ -411,7 +411,8 @@ body{padding-bottom:76px}
 .flow-steps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
 .flow-step{background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
 .services .flow-step{background:#fff;box-shadow:var(--shadow-sm)}
-.flow-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.flow-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.flow-idx{font-size:13px;font-weight:700;line-height:1;color:#8C97AC}
 .flow-step h3{font-size:1.02rem;line-height:1.55;color:var(--navy-ink);margin:0;font-weight:700}
 .flow-step p{font-size:.88rem;line-height:1.65;color:var(--muted);margin:0}
 @media (min-width:640px){.flow-steps{grid-template-columns:repeat(2,1fr);gap:14px}}
