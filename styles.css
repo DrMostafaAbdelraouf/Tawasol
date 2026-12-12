@@ -849,6 +849,8 @@ section[id]{scroll-margin-top:96px}
 
 /* online sessions */
 .online{background:#fff}
+.online-photo{margin:0 0 28px;border-radius:22px;overflow:hidden;background:var(--mist);box-shadow:var(--shadow-sm)}
+.online-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .online-card{
   background:linear-gradient(135deg,#1E3C78,#12224A);
   border-radius:26px;padding:32px 24px;color:#fff;display:grid;gap:22px;
