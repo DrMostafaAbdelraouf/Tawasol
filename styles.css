@@ -581,8 +581,12 @@ section[id]{scroll-margin-top:96px}
 .rg-grid .shot.portrait img{aspect-ratio:3/4}
 @media (min-width:600px){.rg-grid{grid-template-columns:1fr 1fr}}
 @media (min-width:900px){
-  .reception-gallery{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:start;gap:18px}
-  .rg-grid{gap:18px}
+  .reception-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .rg-main{grid-column:1;grid-row:1;height:100%}
+  .rg-main img{aspect-ratio:auto;height:100%;object-fit:cover;object-position:50% 12%}
+  .rg-grid{grid-column:2/4;grid-row:1;gap:18px}
+  .rg-rooms{grid-column:1/4;grid-row:2}
+  .rg-feature{grid-column:1/4;grid-row:3}
 }
 
 /* ===== real photos inside room cards ===== */
