@@ -1065,3 +1065,9 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
   z-index:2;background:none;color:#fff;font-size:.92rem;font-weight:800;
   padding:0;inset-inline-start:16px;bottom:14px;text-shadow:0 1px 10px rgba(0,0,0,.55);
 }
+/* phones: the last two photos close the gallery as full-width cards, no empty cells */
+@media (max-width:599px){
+  .rg-grid .shot.pos-low{grid-column:1/-1}
+  .rg-grid .shot.pos-low img{aspect-ratio:16/9}
+  .rg-grid .shot.rg-feature{grid-column:1/-1;width:100%;align-self:auto}
+}
