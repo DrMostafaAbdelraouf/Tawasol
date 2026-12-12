@@ -1044,11 +1044,7 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .center .gallery .shot.portrait{grid-column:auto}
 .center .gallery .shot.portrait img{aspect-ratio:3/4;object-position:50% 50%}
 @media (min-width:900px){
-  .center .gallery{grid-template-columns:repeat(6,1fr)}
-  .center .gallery .shot{grid-column:span 2}
-  .center .gallery .shot.portrait{grid-column:span 3}
+  .center .gallery{grid-template-columns:1fr 1fr;gap:18px}
+  .center .gallery .shot{grid-column:auto}
 }
 
-/* reception gallery: odd number of photos - the last one fills the row */
-.rg-grid .shot:last-child{grid-column:1/-1}
-.rg-grid .shot:last-child img{aspect-ratio:16/9}
