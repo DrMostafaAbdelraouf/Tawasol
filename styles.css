@@ -518,10 +518,12 @@ section[id]{scroll-margin-top:96px}
 
 @media (min-width:600px){
   .social-grid{grid-template-columns:repeat(2,1fr)}
+  .social-grid > .social-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 14px)/2)}
 }
 @media (min-width:900px){
   .social-grid{grid-template-columns:repeat(3,1fr);gap:18px}
   .social-card{padding:26px 24px}
+  .social-grid > .social-card:last-child:nth-child(3n+1){grid-column:1/-1;justify-self:center;width:calc((100% - 36px)/3)}
 }
 
 /* room media: one or two photo slots per room card */
