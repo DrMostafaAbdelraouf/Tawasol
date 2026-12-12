@@ -459,6 +459,7 @@ body{padding-bottom:76px}
 
 /* anchor offset under the sticky header */
 section[id]{scroll-margin-top:96px}
+#booking{scroll-margin-top:104px}
 .nav a{white-space:nowrap}
 
 @media (min-width:900px) and (max-width:1099px){
