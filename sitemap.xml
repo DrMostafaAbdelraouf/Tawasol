@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaabdelraouf.github.io/Tawasol/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaabdelraouf.github.io/Tawasol/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/articles/taakhur-alkalam.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/articles/al-tawahud.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/articles/jalta-afazia.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/articles/emtihanat-adhd.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/articles/taakhur-wala-tawahud.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/articles/al-ladgha.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/articles/el-and.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
