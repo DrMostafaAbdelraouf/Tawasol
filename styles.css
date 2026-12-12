@@ -191,7 +191,7 @@ h1{
   display:flex;flex-direction:column;line-height:1.4;max-width:82%;
 }
 .hero-badge strong{font-size:.92rem;color:var(--navy)}
-.hero-badge span{font-size:.76rem;color:var(--muted);font-weight:600}
+.hero-badge span{font-size:.76rem;color:var(--muted);font-weight:600;text-wrap:balance}
 
 /* ============ sections ============ */
 .section{padding-block:56px}
@@ -216,6 +216,7 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 .role{
   display:inline-block;background:var(--gold-soft);color:#6E5514;
   font-weight:700;font-size:.88rem;padding:5px 16px;border-radius:999px;margin:0 0 18px;
+  text-wrap:balance;
 }
 .about-copy p{color:#3D4A63;font-size:1rem}
 .supervise{
@@ -322,6 +323,8 @@ body{padding-bottom:76px}
 @media (min-width:600px){
   .cards{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery .shot:last-child{grid-column:span 2}
+  .gallery .shot:last-child img{aspect-ratio:16/9}
   .footer-inner{grid-template-columns:1.2fr 1fr 1fr}
 }
 
@@ -363,7 +366,9 @@ body{padding-bottom:76px}
   .about-grid{grid-template-columns:.85fr 1.15fr;gap:64px}
   .about-media{max-width:none}
   .cards{grid-template-columns:repeat(3,1fr);gap:20px}
-  .gallery{grid-template-columns:repeat(2,1fr);gap:18px}
+  .gallery{grid-template-columns:repeat(3,1fr);gap:18px}
+  .gallery .shot:last-child{grid-column:auto}
+  .gallery .shot:last-child img{aspect-ratio:4/3}
   .contact-grid{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
   .contact-card{padding:34px 30px}
   .section-sub{font-size:1.05rem}
@@ -566,6 +571,18 @@ section[id]{scroll-margin-top:96px}
 /* ===== real photos inside room cards ===== */
 .room-photo{margin:0;overflow:hidden;background:#E3EAF6;height:100%}
 .room-photo img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;object-position:50% 42%}
+/* غرفة الكشف والتقييم: صورة أفقية بعرض البلوك، وتحتها صورتين طوليتين بدون قص */
+.room-media.trio-portrait{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}
+.room-media.trio-portrait .room-photo{height:auto}
+.room-media.trio-portrait .room-photo:first-child{grid-column:1/-1;aspect-ratio:3/2}
+.room-media.trio-portrait .room-photo:not(:first-child){aspect-ratio:2/3}
+.room-media.trio-portrait .room-photo img{min-height:0;object-position:50% 50%}
+.room-photo{position:relative}
+.room-cap{
+  position:absolute;bottom:8px;inset-inline-start:8px;
+  background:rgba(255,255,255,.94);color:var(--navy);
+  font-size:.72rem;font-weight:700;padding:4px 11px;border-radius:999px;
+}
 
 /* featured assessment card: give the two photos more room */
 @media (min-width:900px){
