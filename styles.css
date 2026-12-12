@@ -1054,12 +1054,12 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 
 /* ===== reception gallery: crop tweaks + small feature card ===== */
 .rg-grid .shot.pos-mid img{object-position:50% 30%}
-.rg-grid .shot.pos-low img{object-position:50% 65%}
+.rg-grid .shot.pos-low img{object-position:50% 72%}
 .rg-grid .shot.rg-feature{grid-column:1/-1;justify-self:center;width:100%}
 .rg-grid .shot.rg-feature img{aspect-ratio:16/9}
 .rg-grid .shot.rg-feature::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,20,45,0) 38%,rgba(9,20,45,.78) 100%);
+  background:linear-gradient(180deg,rgba(9,20,45,0) 22%,rgba(9,20,45,.55) 62%,rgba(9,20,45,.9) 100%);
 }
 .rg-grid .shot.rg-feature figcaption{
   z-index:2;background:none;color:#fff;font-size:.92rem;font-weight:800;
