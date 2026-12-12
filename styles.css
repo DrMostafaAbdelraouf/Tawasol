@@ -409,16 +409,18 @@ body{padding-bottom:76px}
 
 /* ===== what we work on: 5-step flow (inside the services section) ===== */
 .flow-steps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
-.flow-step{background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.flow-step{position:relative;display:flex;align-items:center;gap:12px;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:18px}
 .services .flow-step{background:#fff;box-shadow:var(--shadow-sm)}
+.flow-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:1rem;line-height:1}
 .flow-body{display:flex;flex-direction:column;gap:6px;min-width:0}
-.flow-idx{font-size:13px;font-weight:700;line-height:1;color:#8C97AC}
-.flow-step h3{font-size:1.02rem;line-height:1.55;color:var(--navy-ink);margin:0;font-weight:700}
+.flow-step h3{font-size:1rem;line-height:1.55;color:var(--navy-ink);margin:0;font-weight:700}
 .flow-step p{font-size:.88rem;line-height:1.65;color:var(--muted);margin:0}
 @media (min-width:640px){.flow-steps{grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1000px){
   .flow-steps{grid-template-columns:repeat(5,1fr);gap:14px}
-  .flow-step{padding:26px 22px;min-height:150px}
+  .flow-step{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:22px 18px;min-height:152px}
+  .flow-step::after{content:"";position:absolute;top:39px;inset-inline-end:-14px;width:14px;height:2px;background:#CFDAEC}
+  .flow-step:last-child::after{display:none}
 }
 
 /* ===== rooms ===== */
