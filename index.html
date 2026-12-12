@@ -1490,6 +1490,15 @@
                 <option>الجيزة</option>
               </select>
             </label>
+            <label id="country-field" hidden>الدولة
+              <select name="country">
+                <option>مصر</option>
+                <option>دولة أخرى</option>
+              </select>
+            </label>
+            <label id="country-other-field" hidden>اسم الدولة
+              <input type="text" name="countryOther" placeholder="اكتب اسم الدولة">
+            </label>
             <label>الرسالة أو المشكلة
               <textarea name="message" rows="3" placeholder="اكتب الشكوى والسن، وأي تفاصيل تحب تضيفها"></textarea>
             </label>
@@ -1614,6 +1623,10 @@
   var btn = document.getElementById('booking-submit');
   var branchField = document.getElementById('branch-field');
   var branchSel = form.querySelector('select[name="branch"]');
+  var countryField = document.getElementById('country-field');
+  var countrySel = form.querySelector('select[name="country"]');
+  var countryOtherField = document.getElementById('country-other-field');
+  var countryOtherInput = form.querySelector('input[name="countryOther"]');
   var warn = document.getElementById('wa-blocked');
   var warnLink = document.getElementById('wa-blocked-link');
   var types = form.querySelectorAll('input[name="bookingType"]');
@@ -1630,8 +1643,22 @@
       if(online) branchSel.value = '';
     }
   }
-  for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncBranch); }
-  syncBranch();
+  /* الدولة: بتظهر في الأونلاين بس، والقائمة مطلوبة وقتها بس عشان متعطلش إرسال حالة الحضور */
+  function syncCountry(){
+    var online = chosenType() === 'أونلاين';
+    if(countryField) countryField.hidden = !online;
+    if(countrySel){
+      countrySel.required = online;
+      if(!online) countrySel.value = 'مصر';
+    }
+    var other = online && countrySel && countrySel.value === 'دولة أخرى';
+    if(countryOtherField) countryOtherField.hidden = !other;
+    if(countryOtherInput && !other) countryOtherInput.value = '';
+  }
+  function syncAll(){ syncBranch(); syncCountry(); }
+  for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
+  if(countrySel) countrySel.addEventListener('change', syncCountry);
+  syncAll();
 
   function waText(d){
     var lines = ['مرحبًا، عايز أحجز تقييم مع الدكتور مصطفى عبدالرؤوف في مركز تواصل.', ''];
@@ -1639,6 +1666,11 @@
     if(d.get('phone'))       lines.push('الموبايل: ' + d.get('phone'));
     if(d.get('branch'))      lines.push('الفرع: ' + d.get('branch'));
     if(d.get('bookingType')) lines.push('نوع الحجز: ' + d.get('bookingType'));
+    if(d.get('bookingType') === 'أونلاين'){
+      var country = d.get('country') || '';
+      if(country === 'دولة أخرى') country = (d.get('countryOther') || '').trim() || 'دولة أخرى';
+      if(country) lines.push('الدولة: ' + country);
+    }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة: ' + m);
     return lines.join('\n');
