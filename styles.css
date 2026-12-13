@@ -853,6 +853,9 @@ section[id]{scroll-margin-top:96px}
 .art-card h3{font-size:1.02rem;color:var(--navy-ink);margin:0;line-height:1.6}
 .art-card p{font-size:.9rem;color:var(--muted);margin:0;line-height:1.9;flex:1}
 .art-more{font-size:.85rem;font-weight:800;color:var(--navy)}
+/* article card cover images */
+.art-card .art-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#EEF2F8}
+
 @media (min-width:1050px){.art-grid>.art-card:last-child:nth-child(3n+1){grid-column:2}}
 
 
