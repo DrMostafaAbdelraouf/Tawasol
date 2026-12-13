@@ -339,6 +339,21 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
   margin-top:28px;padding-block:16px 20px;border-top:1px solid rgba(255,255,255,.12);
 }
 .footer-bottom p{font-size:.8rem;color:#93A6C9;margin:0}
+/* ===== إشعار الحقوق + لينك شروط الاستخدام ===== */
+.footer-legal{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:center;text-align:center;margin-top:24px;padding-block:16px;border-top:1px solid rgba(255,255,255,.16)}
+.footer-legal p{margin:0}
+.fb-legal-copy{font-size:.92rem;font-weight:700;color:#E7EEFA;line-height:1.7}
+.fb-legal-links a{font-size:.92rem;font-weight:800;color:#F3DE9A;text-decoration:underline;text-underline-offset:4px}
+.fb-legal-links a:hover{color:#fff}
+.footer .footer-legal{border-top-color:var(--line)}
+.footer .fb-legal-copy{color:#33415C}
+.footer .fb-legal-links a{color:var(--navy)}
+.legal-foot{padding-block:26px}
+.legal-foot .footer-legal{border-top:0;margin-top:0;padding-block:0}
+.legal-foot .lf-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.legal-foot .lf-brand strong{display:block;font-size:1rem;color:#0B1A33}
+.legal-foot .lf-brand span{display:block;font-size:.85rem;color:#5C6A85;margin-top:2px}
+@media (max-width:599px){.footer-legal{gap:8px}.fb-legal-copy{font-size:.86rem}}
 
 /* mobile action bar */
 .mobile-bar{
