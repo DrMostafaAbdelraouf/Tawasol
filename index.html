@@ -1526,6 +1526,9 @@
               <label>الموبايل
                 <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr">
               </label>
+              <label class="bf-age">السن
+                <input type="text" name="age" required inputmode="numeric" placeholder="مثال: ٤">
+              </label>
             </div>
             <fieldset class="bf-choice">
               <legend>نوع الحجز</legend>
@@ -1561,7 +1564,7 @@
               <input type="text" name="countryOther" placeholder="اكتب اسم الدولة">
             </label>
             <label>الرسالة أو المشكلة
-              <textarea name="message" rows="3" placeholder="اكتب الشكوى والسن، وأي تفاصيل تحب تضيفها"></textarea>
+              <textarea name="message" rows="3" placeholder="اكتب الشكوى، وأي تفاصيل تحب تضيفها"></textarea>
             </label>
             <button class="btn btn-gold btn-block" type="button" id="booking-submit">ابعت الطلب</button>
             <p class="bf-hint">هنفتحلك واتساب برسالة فيها بياناتك، دوس إرسال جوه واتساب عشان الطلب يوصل للمركز على طول.</p>
@@ -1732,6 +1735,7 @@
     var lines = ['مرحبًا، عايز أحجز تقييم مع الدكتور مصطفى عبدالرؤوف في مركز تواصل.', ''];
     if(d.get('name'))        lines.push('الاسم: ' + d.get('name'));
     if(d.get('phone'))       lines.push('الموبايل: ' + d.get('phone'));
+    if((d.get('age') || '').trim()) lines.push('السن: ' + d.get('age').trim());
     if(d.get('branch'))      lines.push('الفرع: ' + d.get('branch'));
     if(d.get('bookingType')) lines.push('نوع الحجز: ' + d.get('bookingType'));
     if(d.get('bookingType') === 'أونلاين'){

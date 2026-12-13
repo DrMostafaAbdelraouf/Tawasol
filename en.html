@@ -1738,6 +1738,9 @@
               <label>Mobile
                 <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr">
               </label>
+              <label class="bf-age">Age
+                <input type="text" name="age" required inputmode="numeric" placeholder="Example: 4">
+              </label>
             </div>
             <fieldset class="bf-choice">
               <legend>Booking type</legend>
@@ -1773,7 +1776,7 @@
               <input type="text" name="countryOther" placeholder="Write the country name">
             </label>
             <label>Message or problem
-              <textarea name="message" rows="3" placeholder="Write the complaint and the age, and any details you would like to add"></textarea>
+              <textarea name="message" rows="3" placeholder="Write the complaint, and any details you would like to add"></textarea>
             </label>
             <button class="btn btn-gold btn-block" type="button" id="booking-submit">Send the request</button>
             <p class="bf-hint">We will open WhatsApp with a message that has your details. Tap Send inside WhatsApp so the request reaches the center right away.</p>
@@ -1944,6 +1947,7 @@
     var lines = ['Hello, I would like to book an assessment with Dr. Mostafa Abdelraouf at Tawasol Centers.', ''];
     if(d.get('name'))        lines.push('Name: ' + d.get('name'));
     if(d.get('phone'))       lines.push('Mobile: ' + d.get('phone'));
+    if((d.get('age') || '').trim()) lines.push('Age: ' + d.get('age').trim());
     if(d.get('branch'))      lines.push('Branch: ' + d.get('branch'));
     if(d.get('bookingType')) lines.push('Booking type: ' + d.get('bookingType'));
     if(d.get('bookingType') === 'Online'){
