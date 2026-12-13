@@ -1081,6 +1081,9 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .booking-form textarea{resize:vertical;min-height:84px}
 .bf-note{font-size:.78rem;color:var(--muted);margin:0;text-align:center}
 .bf-hint{font-size:.8rem;color:var(--navy);background:#F3F7FF;border:1px solid #D8E3F6;border-radius:12px;padding:9px 12px;margin:0;text-align:center;line-height:1.7}
+/* ===== سطر «مستعجل؟» تحت فورم الحجز ===== */
+.booking-card > p.bf-quick{font-size:.82rem;color:var(--muted);margin:14px 0 0;text-align:center;line-height:1.8}
+.booking-card > p.bf-quick a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* ===== نوع الحجز (حضور / أونلاين) + تحذير منع فتح واتساب ===== */
 .booking-form fieldset.bf-choice{border:0;padding:0;margin:0;display:grid;gap:6px;min-width:0}
 .booking-form fieldset.bf-choice legend{padding:0;margin:0 0 6px;font-size:.85rem;font-weight:700;color:var(--navy-ink)}
