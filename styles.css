@@ -1019,8 +1019,8 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .bb-copy h2{color:#fff;font-size:1.35rem;margin:0 0 4px}
 .bb-copy p{margin:0;color:#C9D6EE;font-size:.92rem}
 .bb-actions{display:flex;gap:10px;flex-wrap:wrap}
-.booking-band .btn-outline{border-color:rgba(255,255,255,.5);color:#fff}
-.booking-band .btn-outline:hover{background:rgba(255,255,255,.1)}
+.booking-band .btn-outline{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.booking-band .btn-outline:hover{background:rgba(255,255,255,.14);border-color:#fff}
 
 /* ===== فورم الحجز ===== */
 .booking-wrap{grid-column:1/-1;margin-top:26px}
