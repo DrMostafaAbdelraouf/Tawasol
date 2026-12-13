@@ -1288,4 +1288,5 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
   .occ-scrim{display:block;position:fixed;inset:0;background:rgba(18,34,74,.3);z-index:94;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
   .occ-scrim.is-open{opacity:1;visibility:visible}
   .occ-pop.is-open{bottom:96px}
+  .occ-doodle.is-behind-sheet{opacity:0;pointer-events:none}
 }

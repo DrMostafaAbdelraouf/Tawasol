@@ -311,7 +311,7 @@ window.TAWASOL_OCCASIONS = {
     if (!pop) return;
     pop.classList.remove('is-open');
     if (scrim) scrim.classList.remove('is-open');
-    if (doodle) doodle.setAttribute('aria-expanded', 'false');
+    if (doodle) { doodle.setAttribute('aria-expanded', 'false'); doodle.classList.remove('is-behind-sheet'); }
   }
   function renderDoodle(list) {
     removeDoodle();
@@ -347,6 +347,7 @@ window.TAWASOL_OCCASIONS = {
     doodle.addEventListener('click', function () {
       var open = pop.classList.toggle('is-open');
       if (scrim) scrim.classList.toggle('is-open', open);
+      doodle.classList.toggle('is-behind-sheet', open);
       doodle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) confetti(canvas);
     });
