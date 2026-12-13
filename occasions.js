@@ -323,7 +323,8 @@ window.TAWASOL_OCCASIONS = {
 
   /* الشريط بيرسم فورًا (قبل أول رسم للصفحة) عشان مفيش قفزة في التصميم،
      والدودل بعد ما الهيرو يتقري. */
-  var first = ymd(new Date());
+  var qp = (location.search.match(/[?&]occ=(\d{4}-\d{2}-\d{2})/) || [])[1];
+  var first = qp || ymd(new Date());
   var firstList = active(D.items, first);
   if (document.body) renderBar(firstList, first);
   function later() {
