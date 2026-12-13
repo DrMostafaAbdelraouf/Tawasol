@@ -121,7 +121,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .nav.is-open{display:flex}
 /* القائمة على الموبايل أطول من الشاشة، فبتتحرك جواها وش الموبايل السفلي */
-.nav{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+.nav{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain}
 .nav a{
   text-decoration:none;color:var(--ink);font-weight:600;
   padding:12px 6px;border-bottom:1px solid var(--line);font-size:1rem;
