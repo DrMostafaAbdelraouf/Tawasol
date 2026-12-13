@@ -73,23 +73,23 @@ window.TAWASOL_OCCASIONS = {
       text: { ar: { title: 'عيد القوات المسلحة' }, en: { title: 'Armed Forces Day' }, ru: { title: 'День Вооружённых сил' } } },
 
     /* ---------- ديني إسلامي (تقديري) ---------- */
-    { id: 'ramadan', type: 'religious', from: '2027-02-08', to: '2027-02-10', icon: '🌙', doodle: true, hijri: true,
+    { id: 'ramadan', priority: 4, type: 'religious', from: '2027-02-08', to: '2027-02-10', icon: '🌙', doodle: true, hijri: true,
       bannerStart: ['2027-02-08', '2027-02-28'], bannerEnd: ['2027-02-10', '2027-03-09'],
       themeStart: '2027-02-08', themeEnd: '2027-03-09',
       text: { ar: { title: 'رمضان كريم', msg: 'كل عام وأنتم بخير.' },
               en: { title: 'Ramadan Kareem', msg: 'Wishing you a blessed month.' },
               ru: { title: 'Рамадан Карим', msg: 'Благословенного месяца!' } } },
 
-    { id: 'eid-fitr', type: 'religious', from: '2027-03-10', to: '2027-03-12', icon: '🎈', doodle: true, hijri: true,
+    { id: 'eid-fitr', priority: 10, type: 'religious', from: '2027-03-10', to: '2027-03-12', icon: '🎈', doodle: true, hijri: true,
       text: { ar: { title: 'عيد الفطر المبارك', msg: 'عيد سعيد وكل عام وأنتم بخير.' },
               en: { title: 'Eid al-Fitr', msg: 'Eid Mubarak.' },
               ru: { title: 'Ид аль-Фитр', msg: 'Ид Мубарак!' } } },
 
-    { id: 'arafah', type: 'religious', from: '2027-05-15', to: '2027-05-15', icon: '🕋', hijri: true,
+    { id: 'arafah', priority: 5, type: 'religious', from: '2027-05-15', to: '2027-05-15', icon: '🕋', hijri: true,
       text: { ar: { title: 'يوم عرفة', msg: 'تقبّل الله من الحجاج.' },
               en: { title: 'Day of Arafah' }, ru: { title: 'День Арафа' } } },
 
-    { id: 'eid-adha', type: 'religious', from: '2027-05-16', to: '2027-05-19', icon: '🐑', doodle: true, hijri: true,
+    { id: 'eid-adha', priority: 10, type: 'religious', from: '2027-05-16', to: '2027-05-19', icon: '🐑', doodle: true, hijri: true,
       text: { ar: { title: 'عيد الأضحى المبارك', msg: 'عيد مبارك وكل عام وأنتم بخير.' },
               en: { title: 'Eid al-Adha', msg: 'Eid Mubarak.' },
               ru: { title: 'Ид аль-Адха', msg: 'Ид Мубарак!' } } },
@@ -114,7 +114,7 @@ window.TAWASOL_OCCASIONS = {
     { id: 'down-syndrome-day', type: 'professional', from: '2027-03-21', to: '2027-03-21', icon: '💙',
       text: { ar: { title: 'اليوم العالمي لمتلازمة داون' }, en: { title: 'World Down Syndrome Day' }, ru: { title: 'Всемирный день людей с синдромом Дауна' } } },
 
-    { id: 'autism-day', type: 'professional', from: '2027-04-02', to: '2027-04-02', icon: '💙', doodle: true,
+    { id: 'autism-day', priority: 8, type: 'professional', from: '2027-04-02', to: '2027-04-02', icon: '💙', doodle: true,
       text: { ar: { title: 'اليوم العالمي للتوحد', msg: 'التشخيص المبكر بيفرق.' },
               en: { title: 'World Autism Awareness Day', msg: 'Early assessment makes a difference.' },
               ru: { title: 'Всемирный день информирования об аутизме', msg: 'Раннее обследование меняет многое.' } } },
@@ -189,6 +189,21 @@ window.TAWASOL_OCCASIONS = {
     for (var i = 0; i < items.length; i++) if (inRanges(bannerRanges(items[i]), today)) out.push(items[i]);
     return out;
   }
+  /* لو أكتر من مناسبة في نفس اليوم: الأولوية، وبعدين الأقصر نطاقًا (الأدق) */
+  function pick(list, today) {
+    if (!list.length) return null;
+    var best = list[0], bestP = -1, bestLen = 1e9;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i], rs = bannerRanges(it), len = 0;
+      for (var j = 0; j < rs.length; j++) {
+        var a = new Date(rs[j][0]), b = new Date(rs[j][1]);
+        len += Math.round((b - a) / 86400000) + 1;
+      }
+      var pr = it.priority || 0;
+      if (pr > bestP || (pr === bestP && len < bestLen)) { best = it; bestP = pr; bestLen = len; }
+    }
+    return best;
+  }
   function themed(items, today) {
     var out = [];
     for (var i = 0; i < items.length; i++) {
@@ -226,8 +241,8 @@ window.TAWASOL_OCCASIONS = {
   function removeBar() { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; }
   function renderBar(list, today) {
     removeBar();
-    if (!list.length) return;
-    var it = list[0];
+    var it = pick(list, today);
+    if (!it) return;
     var key = 'taw:occ:' + it.id + ':' + today.slice(0, 4);
     try { if (localStorage.getItem(key)) return; } catch (e) {}
     var t = txt(it);
@@ -295,8 +310,9 @@ window.TAWASOL_OCCASIONS = {
   }
   function renderDoodle(list) {
     removeDoodle();
-    var it = null;
-    for (var i = 0; i < list.length; i++) if (list[i].doodle) { it = list[i]; break; }
+    var cand = [];
+    for (var i = 0; i < list.length; i++) if (list[i].doodle) cand.push(list[i]);
+    var it = pick(cand);
     if (!it) return;
     var hero = document.querySelector('.hero');
     if (!hero) return;
