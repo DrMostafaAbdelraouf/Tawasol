@@ -874,7 +874,8 @@
             <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6 10.6V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4"/><path d="M21.5 8.5v5"/></svg>
           </span>
           <h3>دورات تدريبية وكورسات</h3>
-          <p>نظري وعملي، بشهادة معتمدة من المركز. للتخصصين والخريجين والطلبة وأولياء الأمور. للتفاصيل والتسجيل <a href="https://wa.me/201001369000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%D9%87%D8%A7%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A7%D9%83%D8%B2%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84." target="_blank" rel="noopener">كلّمنا على واتساب</a>.</p>
+          <p>نظري وعملي، بشهادة معتمدة من المركز. للتخصصين والخريجين والطلبة وأولياء الأمور.</p>
+          <a class="btn btn-gold btn-sm" href="https://wa.me/201001369000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%D9%87%D8%A7%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A7%D9%83%D8%B2%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84." target="_blank" rel="noopener" data-open-training>قدّم للتدريب</a>
                   <p class="card-cred"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>شهادة معتمدة من مديرية التضامن الاجتماعي — مؤسسة د. مصطفى عبد الرؤوف للتواصل والتأهيل، رقم قيد 1877 لسنة 2026</p>
         </article>
         <article class="card card-cta">
@@ -1883,6 +1884,137 @@
     if(t.closest('[data-booking-close]')) { closeModal(); return; }
   });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) closeModal(); });
+})();
+</script>
+<dialog class="booking-modal" id="trainingModal" aria-label="نموذج التقديم للتدريب">
+  <div class="bm-bar"><button type="button" class="bm-close" data-training-close aria-label="إغلاق">&#215;</button></div>
+  <div class="bm-slot">
+    <div class="booking-card">
+      <h3>قدّم للتدريب</h3>
+      <p class="bf-lead">دورات تدريبية وكورسات</p>
+      <p>سيبلنا بياناتك، وهنكلمك نحدد معاد التدريب.</p>
+      <div class="bf-warn" id="training-wa-blocked" role="alert" hidden>
+        <p class="bf-warn-title">الطلب ما اتبعتش لسه</p>
+        <p>المتصفح منع فتح واتساب. دوس الزرار اللي تحت، وبعدها دوس «إرسال» جوه واتساب عشان الطلب يوصل للمركز.</p>
+        <p><a class="btn btn-gold btn-block" id="training-wa-blocked-link" href="https://wa.me/201001369000" target="_blank" rel="noopener">افتح واتساب وابعت بياناتك</a></p>
+      </div>
+      <form id="training-form" class="booking-form">
+        <div class="bf-row bf-row-2">
+          <label>الاسم
+            <input type="text" name="name" required autocomplete="name" placeholder="اسمك">
+          </label>
+          <label>الموبايل
+            <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr">
+          </label>
+        </div>
+        <label>محل الإقامة
+          <input type="text" name="residence" placeholder="المدينة أو المحافظة">
+        </label>
+        <div class="bf-row bf-row-2">
+          <label>المؤهل الدراسي
+            <input type="text" name="qualification" placeholder="مثال: بكالوريوس">
+          </label>
+          <label>سنة التخرج
+            <input type="text" name="gradYear" inputmode="numeric" placeholder="مثال: ٢٠٢٠">
+          </label>
+        </div>
+        <fieldset class="bf-choice">
+          <legend>الصفة</legend>
+          <div class="bf-choice-row bf-choice-3">
+            <label class="bf-opt">
+              <input type="radio" name="role" value="طالب" required>
+              <span>طالب</span>
+            </label>
+            <label class="bf-opt">
+              <input type="radio" name="role" value="ولي أمر">
+              <span>ولي أمر</span>
+            </label>
+            <label class="bf-opt">
+              <input type="radio" name="role" value="متخصص">
+              <span>متخصص</span>
+            </label>
+          </div>
+        </fieldset>
+        <label>التخصص أو مجال الدراسة
+          <input type="text" name="specialty" placeholder="مثال: تخاطب">
+        </label>
+        <fieldset class="bf-choice">
+          <legend>طريقة التدريب</legend>
+          <div class="bf-choice-row">
+            <label class="bf-opt">
+              <input type="radio" name="trainingMode" value="حضوري في المركز" required>
+              <span>حضوري في المركز</span>
+            </label>
+            <label class="bf-opt">
+              <input type="radio" name="trainingMode" value="أونلاين">
+              <span>أونلاين</span>
+            </label>
+          </div>
+        </fieldset>
+        <button class="btn btn-gold btn-block" type="button" id="training-submit">ابعت الطلب</button>
+        <p class="bf-hint">هنفتحلك واتساب برسالة فيها بياناتك، دوس إرسال جوه واتساب عشان الطلب يوصل للمركز على طول.</p>
+        <p class="bf-note">بياناتك بتوصل للمركز بس، ومش بتظهر لحد تاني.</p>
+      </form>
+    </div>
+  </div>
+</dialog>
+<script>
+/* مودال التدريب: زرار «قدّم للتدريب» بيفتح الفورم، والإرسال بيبني رسالة واتساب بكل الحقول */
+(function(){
+  var dlg = document.getElementById('trainingModal');
+  if(!dlg || typeof dlg.showModal !== 'function') return;
+  var form = document.getElementById('training-form');
+  var btn = document.getElementById('training-submit');
+  var warn = document.getElementById('training-wa-blocked');
+  var warnLink = document.getElementById('training-wa-blocked-link');
+  var WA = '201001369000';
+  var lastFocus = null;
+  function openModal(e){
+    if(e) e.preventDefault();
+    if(dlg.open) return;
+    lastFocus = document.activeElement;
+    dlg.showModal();
+    document.body.classList.add('modal-open');
+  }
+  function closeModal(){ if(dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function(){
+    document.body.classList.remove('modal-open');
+    if(lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch(err){} }
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('[data-open-training]')) { openModal(e); return; }
+    if(t.closest('[data-training-close]')) { closeModal(); return; }
+  });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) closeModal(); });
+  if(!form || !btn) return;
+  function waText(d){
+    var lines = ['مرحبًا، عايز أقدّم للتدريب في مركز تواصل.', ''];
+    if(d.get('name'))  lines.push('الاسم: ' + d.get('name'));
+    if(d.get('phone')) lines.push('الموبايل: ' + d.get('phone'));
+    if((d.get('residence') || '').trim())     lines.push('محل الإقامة: ' + d.get('residence').trim());
+    if((d.get('qualification') || '').trim()) lines.push('المؤهل الدراسي: ' + d.get('qualification').trim());
+    if((d.get('gradYear') || '').trim())      lines.push('سنة التخرج: ' + d.get('gradYear').trim());
+    if(d.get('role'))         lines.push('الصفة: ' + d.get('role'));
+    if((d.get('specialty') || '').trim())     lines.push('التخصص أو مجال الدراسة: ' + d.get('specialty').trim());
+    if(d.get('trainingMode')) lines.push('طريقة التدريب: ' + d.get('trainingMode'));
+    return lines.join('\n');
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+  btn.addEventListener('click', function(){
+    if(warn) warn.hidden = true;
+    if(!form.reportValidity()) return;
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(new FormData(form)));
+    var w = window.open(url, '_blank');
+    if(w){
+      try { w.opener = null; } catch(err){}
+    } else if(warn && warnLink){
+      warnLink.href = url;
+      warn.hidden = false;
+      if(warn.scrollIntoView) warn.scrollIntoView({block: 'center'});
+    }
+  });
 })();
 </script>
 </body>

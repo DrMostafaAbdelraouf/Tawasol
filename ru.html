@@ -1085,7 +1085,8 @@
             <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6 10.6V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4"/><path d="M21.5 8.5v5"/></svg>
           </span>
           <h3>Обучающие курсы</h3>
-          <p>Теория и практика, с сертификатом, аккредитованным центром. Для специалистов, выпускников, студентов и родителей. Детали и запись — <a href="https://wa.me/201001369000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D1%8E%D1%89%D0%B8%D1%85%20%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%85%20%C2%AB%D0%A2%D0%B0%D0%B2%D0%B0%D1%81%D1%83%D0%BB%D1%8C%C2%BB." target="_blank" rel="noopener">в WhatsApp</a>.</p>
+          <p>Теория и практика, с сертификатом, аккредитованным центром. Для специалистов, выпускников, студентов и родителей.</p>
+          <a class="btn btn-gold btn-sm" href="https://wa.me/201001369000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D1%8E%D1%89%D0%B8%D1%85%20%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%85%20%C2%AB%D0%A2%D0%B0%D0%B2%D0%B0%D1%81%D1%83%D0%BB%D1%8C%C2%BB." target="_blank" rel="noopener" data-open-training>Подать заявку на обучение</a>
                   <p class="card-cred"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Сертификат аккредитован Управлением социальной солидарности — Фонд им. д-ра Мустафы Абдельрауфа по коммуникации и реабилитации, рег. № 1877 от 2026 г.</p>
         </article>
         <article class="card card-cta">
@@ -2095,6 +2096,137 @@
     if(t.closest('[data-booking-close]')) { closeModal(); return; }
   });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) closeModal(); });
+})();
+</script>
+<dialog class="booking-modal" id="trainingModal" aria-label="Заявка на обучение">
+  <div class="bm-bar"><button type="button" class="bm-close" data-training-close aria-label="Закрыть">&#215;</button></div>
+  <div class="bm-slot">
+    <div class="booking-card">
+      <h3>Подать заявку на обучение</h3>
+      <p class="bf-lead">Обучающие курсы</p>
+      <p>Оставьте свои данные, и мы свяжемся с вами, чтобы согласовать дату обучения.</p>
+      <div class="bf-warn" id="training-wa-blocked" role="alert" hidden>
+        <p class="bf-warn-title">Заявка пока не отправлена</p>
+        <p>Браузер заблокировал открытие WhatsApp. Нажмите кнопку ниже, затем нажмите «Отправить» в WhatsApp, чтобы заявка дошла до центра.</p>
+        <p><a class="btn btn-gold btn-block" id="training-wa-blocked-link" href="https://wa.me/201001369000" target="_blank" rel="noopener">Открыть WhatsApp и отправить данные</a></p>
+      </div>
+      <form id="training-form" class="booking-form">
+        <div class="bf-row bf-row-2">
+          <label>Имя
+            <input type="text" name="name" required autocomplete="name" placeholder="Ваше имя">
+          </label>
+          <label>Телефон
+            <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr">
+          </label>
+        </div>
+        <label>Место проживания
+          <input type="text" name="residence" placeholder="Город или провинция">
+        </label>
+        <div class="bf-row bf-row-2">
+          <label>Образование
+            <input type="text" name="qualification" placeholder="Например: бакалавр">
+          </label>
+          <label>Год окончания
+            <input type="text" name="gradYear" inputmode="numeric" placeholder="Например: 2020">
+          </label>
+        </div>
+        <fieldset class="bf-choice">
+          <legend>Кто вы</legend>
+          <div class="bf-choice-row bf-choice-3">
+            <label class="bf-opt">
+              <input type="radio" name="role" value="Студент" required>
+              <span>Студент</span>
+            </label>
+            <label class="bf-opt">
+              <input type="radio" name="role" value="Родитель">
+              <span>Родитель</span>
+            </label>
+            <label class="bf-opt">
+              <input type="radio" name="role" value="Специалист">
+              <span>Специалист</span>
+            </label>
+          </div>
+        </fieldset>
+        <label>Специальность или область обучения
+          <input type="text" name="specialty" placeholder="Например: логопедия">
+        </label>
+        <fieldset class="bf-choice">
+          <legend>Формат обучения</legend>
+          <div class="bf-choice-row">
+            <label class="bf-opt">
+              <input type="radio" name="trainingMode" value="Очно в центре" required>
+              <span>Очно в центре</span>
+            </label>
+            <label class="bf-opt">
+              <input type="radio" name="trainingMode" value="Онлайн">
+              <span>Онлайн</span>
+            </label>
+          </div>
+        </fieldset>
+        <button class="btn btn-gold btn-block" type="button" id="training-submit">Отправить заявку</button>
+        <p class="bf-hint">Мы откроем WhatsApp с сообщением, в котором будут ваши данные. Нажмите «Отправить» в WhatsApp, чтобы заявка сразу дошла до центра.</p>
+        <p class="bf-note">Ваши данные получает только центр, и они никому больше не видны.</p>
+      </form>
+    </div>
+  </div>
+</dialog>
+<script>
+/* Модальное окно обучения: кнопка открывает форму, отправка собирает сообщение WhatsApp со всеми полями */
+(function(){
+  var dlg = document.getElementById('trainingModal');
+  if(!dlg || typeof dlg.showModal !== 'function') return;
+  var form = document.getElementById('training-form');
+  var btn = document.getElementById('training-submit');
+  var warn = document.getElementById('training-wa-blocked');
+  var warnLink = document.getElementById('training-wa-blocked-link');
+  var WA = '201001369000';
+  var lastFocus = null;
+  function openModal(e){
+    if(e) e.preventDefault();
+    if(dlg.open) return;
+    lastFocus = document.activeElement;
+    dlg.showModal();
+    document.body.classList.add('modal-open');
+  }
+  function closeModal(){ if(dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function(){
+    document.body.classList.remove('modal-open');
+    if(lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch(err){} }
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('[data-open-training]')) { openModal(e); return; }
+    if(t.closest('[data-training-close]')) { closeModal(); return; }
+  });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) closeModal(); });
+  if(!form || !btn) return;
+  function waText(d){
+    var lines = ['مرحبًا، عايز أقدّم للتدريب في مركز تواصل.', '', 'Здравствуйте! Хочу подать заявку на обучение.', ''];
+    if(d.get('name'))  lines.push('الاسم / Имя: ' + d.get('name'));
+    if(d.get('phone')) lines.push('الموبايل / Телефон: ' + d.get('phone'));
+    if((d.get('residence') || '').trim())     lines.push('محل الإقامة / Место проживания: ' + d.get('residence').trim());
+    if((d.get('qualification') || '').trim()) lines.push('المؤهل الدراسي / Образование: ' + d.get('qualification').trim());
+    if((d.get('gradYear') || '').trim())      lines.push('سنة التخرج / Год окончания: ' + d.get('gradYear').trim());
+    if(d.get('role'))         lines.push('الصفة / Кто вы: ' + d.get('role'));
+    if((d.get('specialty') || '').trim())     lines.push('التخصص أو مجال الدراسة / Специальность: ' + d.get('specialty').trim());
+    if(d.get('trainingMode')) lines.push('طريقة التدريب / Формат обучения: ' + d.get('trainingMode'));
+    return lines.join('\n');
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+  btn.addEventListener('click', function(){
+    if(warn) warn.hidden = true;
+    if(!form.reportValidity()) return;
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(new FormData(form)));
+    var w = window.open(url, '_blank');
+    if(w){
+      try { w.opener = null; } catch(err){}
+    } else if(warn && warnLink){
+      warnLink.href = url;
+      warn.hidden = false;
+      if(warn.scrollIntoView) warn.scrollIntoView({block: 'center'});
+    }
+  });
 })();
 </script>
 </body>
