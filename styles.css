@@ -1086,11 +1086,12 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .booking-card > p.bf-quick a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* ===== مودال الحجز (نفس الكارت، نسخة واحدة) ===== */
 body.modal-open{overflow:hidden}
-.booking-modal{border:0;padding:0;background:transparent;width:calc(100% - 32px);max-width:660px;max-height:92vh;overflow:visible}
+.booking-modal{border:0;padding:0;background:transparent;width:calc(100% - 32px);max-width:660px;max-height:96vh;overflow:visible}
 .booking-modal::backdrop{background:rgba(18,34,74,.55)}
-.booking-modal .bm-slot{max-height:92vh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px}
+.booking-modal .bm-bar{display:flex;justify-content:flex-end;align-items:center;height:44px;pointer-events:none}
+.booking-modal .bm-slot{max-height:calc(96vh - 52px);overflow-y:auto;overscroll-behavior:contain;border-radius:22px}
 .booking-modal .booking-card{max-width:none;margin:0}
-.bm-close{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy-ink);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px -10px rgba(22,41,90,.5)}
+.bm-close{pointer-events:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy-ink);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px -10px rgba(22,41,90,.5)}
 .bm-close:hover{background:var(--mist)}
 /* ===== نوع الحجز (حضور / أونلاين) + تحذير منع فتح واتساب ===== */
 .booking-form fieldset.bf-choice{border:0;padding:0;margin:0;display:grid;gap:6px;min-width:0}
