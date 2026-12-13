@@ -271,11 +271,12 @@ window.TAWASOL_OCCASIONS = {
   }
 
   /* ---- الدودل التفاعلي ---- */
-  var doodle = null, pop = null, canvas = null;
+  var doodle = null, pop = null, canvas = null, doodleWrap = null;
   function removeDoodle() {
     if (pop && pop.parentNode) pop.parentNode.removeChild(pop);
-    if (doodle && doodle.parentNode) doodle.parentNode.removeChild(doodle);
-    doodle = null; pop = null; canvas = null;
+    var n = doodleWrap || doodle;
+    if (n && n.parentNode) n.parentNode.removeChild(n);
+    doodle = null; pop = null; canvas = null; doodleWrap = null;
   }
   function confetti(cv) {
     if (!cv || !cv.getContext) return;
@@ -317,6 +318,7 @@ window.TAWASOL_OCCASIONS = {
     if (!it) return;
     var hero = document.querySelector('.hero');
     if (!hero) return;
+    var chips = hero.querySelector('.chips');
     var t = txt(it);
     doodle = document.createElement('button');
     doodle.type = 'button';
@@ -346,8 +348,16 @@ window.TAWASOL_OCCASIONS = {
     document.addEventListener('click', function (e) {
       if (pop && pop.classList.contains('is-open') && !pop.contains(e.target) && e.target !== doodle && !doodle.contains(e.target)) closePop();
     });
-    hero.appendChild(doodle);
-    hero.appendChild(pop);
+    if (chips) {
+      doodleWrap = document.createElement('li');
+      doodleWrap.className = 'occ-chip';
+      doodleWrap.appendChild(doodle);
+      chips.appendChild(doodleWrap);
+    } else {
+      doodle.className += ' occ-doodle--float';
+      hero.appendChild(doodle);
+    }
+    document.body.appendChild(pop);
   }
 
   function apply(dateStr) {

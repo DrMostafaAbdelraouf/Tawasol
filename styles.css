@@ -1261,10 +1261,14 @@ body.lb-open{overflow:hidden}
 }
 
 /* ===== الدودل التفاعلي ===== */
-.occ-doodle{position:absolute;inset-inline-end:16px;top:16px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px -14px rgba(22,41,90,.55);animation:occPulse 3.4s ease-in-out infinite}
+.occ-doodle{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:#fff;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 18px -12px rgba(22,41,90,.55);animation:occPulse 3.4s ease-in-out infinite}
 .occ-doodle:hover{transform:translateY(-1px)}
+.chips li.occ-chip{padding:0;background:none;border:0;display:inline-flex;align-items:center}
+.chips li.occ-chip::before{display:none}
+.occ-doodle--float{position:absolute;inset-inline-end:16px;bottom:16px;z-index:5;width:44px;height:44px;font-size:20px;border-color:var(--line)}
 @keyframes occPulse{0%,100%{box-shadow:0 10px 24px -14px rgba(22,41,90,.55)}50%{box-shadow:0 10px 26px -10px rgba(201,162,39,.7)}}
-.occ-pop{position:absolute;inset-inline-end:16px;top:72px;z-index:6;width:280px;max-width:calc(100% - 32px);background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 24px 48px -28px rgba(18,34,74,.55);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;overflow:hidden}
+.occ-pop{position:fixed;inset-inline:12px;bottom:88px;z-index:95;width:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 24px 48px -28px rgba(18,34,74,.6);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s;overflow:hidden}
+@media (min-width:900px){.occ-pop{inset-inline:auto;inset-inline-end:24px;bottom:24px;width:320px}}
 .occ-pop.is-open{opacity:1;visibility:visible;transform:none}
 .occ-pop-title{margin:0 0 6px;font-weight:800;color:var(--navy-ink);padding-inline-end:24px}
 .occ-pop-msg{margin:0;font-size:.9rem;color:var(--muted);line-height:1.7}
