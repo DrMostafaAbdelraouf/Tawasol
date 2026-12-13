@@ -275,6 +275,8 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 }
 .card h3{font-size:1.1rem;color:var(--navy-ink);margin-bottom:8px}
 .card p{font-size:.95rem;color:var(--muted);margin:0}
+.card p a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px dashed #CBD8EE}
+.card p a:hover{border-bottom-color:var(--navy)}
 .card-cta{background:var(--navy);border-color:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center}
 .cards > .card:only-child{grid-column:1/-1}
 .card-cta h3{color:#fff}
@@ -399,6 +401,8 @@ body{padding-bottom:76px}
   .about-grid{grid-template-columns:.85fr 1.15fr;gap:64px}
   .about-media{max-width:none}
   .cards{grid-template-columns:repeat(3,1fr);gap:20px}
+  /* كارتين بس: كارت الدعوة ياخد عمودين وكارت الخدمة عمود، عشان مفيش خانة فاضية */
+  .cards > .card:first-child:nth-last-child(2){grid-column:span 2}
   .gallery{grid-template-columns:repeat(3,1fr);gap:18px}
   .gallery .shot:last-child{grid-column:auto}
   .gallery .shot:last-child img{aspect-ratio:4/3}
