@@ -1145,3 +1145,15 @@ body.lb-open{overflow:hidden}
   .footer-social a{width:44px;height:44px}
   .footer-social a svg{width:20px;height:20px}
 }
+
+
+/* English page: the English nav labels are longer, so give the header room */
+@media (min-width:900px){
+  .en-page .nav{gap:clamp(8px,1.05vw,18px)}
+  .en-page .nav a{font-size:.9rem}
+  .en-page .header-cta{display:none}
+}
+@media (min-width:1200px){
+  .en-page .brand-text strong{font-size:1.05rem}
+  .en-page .brand-text span{font-size:.76rem}
+}
