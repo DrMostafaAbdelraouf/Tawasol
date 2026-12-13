@@ -73,7 +73,9 @@ window.TAWASOL_OCCASIONS = {
       text: { ar: { title: 'عيد القوات المسلحة' }, en: { title: 'Armed Forces Day' }, ru: { title: 'День Вооружённых сил' } } },
 
     /* ---------- ديني إسلامي (تقديري) ---------- */
-    { id: 'ramadan', type: 'religious', from: '2027-02-08', to: '2027-03-09', icon: '🌙', doodle: true, hijri: true,
+    { id: 'ramadan', type: 'religious', from: '2027-02-08', to: '2027-02-10', icon: '🌙', doodle: true, hijri: true,
+      bannerStart: ['2027-02-08', '2027-02-28'], bannerEnd: ['2027-02-10', '2027-03-09'],
+      themeStart: '2027-02-08', themeEnd: '2027-03-09',
       text: { ar: { title: 'رمضان كريم', msg: 'كل عام وأنتم بخير.' },
               en: { title: 'Ramadan Kareem', msg: 'Wishing you a blessed month.' },
               ru: { title: 'Рамадан Карим', msg: 'Благословенного месяца!' } } },
@@ -117,7 +119,8 @@ window.TAWASOL_OCCASIONS = {
               en: { title: 'World Autism Awareness Day', msg: 'Early assessment makes a difference.' },
               ru: { title: 'Всемирный день информирования об аутизме', msg: 'Раннее обследование меняет многое.' } } },
 
-    { id: 'autism-month', type: 'professional', from: '2027-04-01', to: '2027-04-30', icon: '💙',
+    { id: 'autism-month', type: 'professional', from: '2027-04-01', to: '2027-04-03', icon: '💙',
+      themeStart: '2027-04-01', themeEnd: '2027-04-30',
       text: { ar: { title: 'أبريل شهر التوعية بالتوحد' }, en: { title: 'April: Autism Awareness Month' }, ru: { title: 'Апрель — месяц осведомлённости об аутизме' } } },
 
     { id: 'voice-day', type: 'professional', from: '2027-04-16', to: '2027-04-16', icon: '🎤',
@@ -156,16 +159,41 @@ window.TAWASOL_OCCASIONS = {
     d.setDate(d.getDate() + days);
     return ymd(d);
   }
-  function span(it) {
-    var a = it.from, b = it.to || it.from;
+  /* نوافذ الشريط: bannerStart/bannerEnd (مصفوفة أو نص)، وإلا from/to */
+  function bannerRanges(it) {
+    var rs = [];
+    if (it.bannerStart) {
+      var a = [].concat(it.bannerStart), b = [].concat(it.bannerEnd || it.bannerStart);
+      for (var i = 0; i < a.length; i++) rs.push([a[i], b[i] || a[i]]);
+    } else {
+      rs.push([it.from, it.to || it.from]);
+    }
+    if (it.hijri && D.hijriPadDays) {
+      rs = rs.map(function (r) { return [shift(r[0], -D.hijriPadDays), shift(r[1], D.hijriPadDays)]; });
+    }
+    return rs;
+  }
+  /* نافذة اللمسة البصرية: themeStart/themeEnd */
+  function themeRange(it) {
+    if (!it.themeStart) return null;
+    var a = it.themeStart, b = it.themeEnd || it.themeStart;
     if (it.hijri && D.hijriPadDays) { a = shift(a, -D.hijriPadDays); b = shift(b, D.hijriPadDays); }
     return [a, b];
   }
+  function inRanges(rs, t) {
+    for (var i = 0; i < rs.length; i++) if (t >= rs[i][0] && t <= rs[i][1]) return true;
+    return false;
+  }
   function active(items, today) {
     var out = [];
+    for (var i = 0; i < items.length; i++) if (inRanges(bannerRanges(items[i]), today)) out.push(items[i]);
+    return out;
+  }
+  function themed(items, today) {
+    var out = [];
     for (var i = 0; i < items.length; i++) {
-      var s = span(items[i]);
-      if (today >= s[0] && today <= s[1]) out.push(items[i]);
+      var r = themeRange(items[i]);
+      if (r && today >= r[0] && today <= r[1]) out.push(items[i]);
     }
     return out;
   }
@@ -178,25 +206,19 @@ window.TAWASOL_OCCASIONS = {
     var md = today.slice(5);
     return md >= D.winter.from || md <= D.winter.to;
   }
-  function isRamadan(list) {
-    for (var i = 0; i < list.length; i++) if (list[i].id === 'ramadan') return true;
-    return false;
-  }
 
-  /* ---- اللمسة الموسمية ---- */
-  function applySeason(list) {
-    var b = document.body;
-    if (!b) return;
-    b.classList.remove('season-winter', 'season-ramadan');
-    if (isRamadan(list)) b.classList.add('season-ramadan');
-    else if (inWinter(ymd(new Date()))) b.classList.add('season-winter');
-  }
+  /* ---- اللمسة الموسمية: مناسبات طويلة ليها theme، والشتاء كخلفية ---- */
   function applySeasonFor(list, today) {
     var b = document.body;
     if (!b) return;
-    b.classList.remove('season-winter', 'season-ramadan');
-    if (isRamadan(list)) b.classList.add('season-ramadan');
-    else if (today.slice(5) >= D.winter.from || today.slice(5) <= D.winter.to) b.classList.add('season-winter');
+    var cl = b.classList, i;
+    for (i = cl.length - 1; i >= 0; i--) {
+      var c = cl[i];
+      if (c.indexOf('season-') === 0) cl.remove(c);
+    }
+    var th = themed(D.items, today);
+    for (i = 0; i < th.length; i++) cl.add('season-' + th[i].id);
+    if (!th.length && (today.slice(5) >= D.winter.from || today.slice(5) <= D.winter.to)) cl.add('season-winter');
   }
 
   /* ---- الشريط ---- */
