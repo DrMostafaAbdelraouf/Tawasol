@@ -405,7 +405,7 @@ body{padding-bottom:76px}
   .about-media{max-width:none}
   .cards{grid-template-columns:repeat(3,1fr);gap:20px}
   /* كارتين بس: كارت الدعوة ياخد عمودين وكارت الخدمة عمود، عشان مفيش خانة فاضية */
-  .cards > .card:first-child:nth-last-child(2){grid-column:span 2}
+  .cards > .card-cta{grid-column:span 2}
   .gallery{grid-template-columns:repeat(3,1fr);gap:18px}
   .gallery .shot:last-child{grid-column:auto}
   .gallery .shot:last-child img{aspect-ratio:4/3}
