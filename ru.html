@@ -452,6 +452,8 @@
 <!-- ===== Google Search Console =====
      حط كود التحقق من جوجل في content (سيبها فاضية لحد ما ييجي الكود). -->
 <meta name="google-site-verification" content="">
+<!-- endpoint حفظ الطلبات (Google Apps Script) — يتحط هنا لما يجهز -->
+<meta name="form-store" content="">
 </head>
 <body class="ru-page">
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -1980,6 +1982,7 @@
   if(btn) btn.addEventListener('click', function(){
     hideWarn();
     if(!form.reportValidity()) return;
+    if(window.tawasolSave) window.tawasolSave(form, 'booking');
     var url = waUrl();
     var w = window.open(url, '_blank');
     if(w){
@@ -2213,6 +2216,7 @@
   btn.addEventListener('click', function(){
     if(warn) warn.hidden = true;
     if(!form.reportValidity()) return;
+    if(window.tawasolSave) window.tawasolSave(form, 'training');
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(new FormData(form)));
     var w = window.open(url, '_blank');
     if(w){
@@ -2223,6 +2227,36 @@
       if(warn.scrollIntoView) warn.scrollIntoView({block: 'center'});
     }
   });
+})();
+</script>
+<script>
+/* حفظ نسخة من الطلبات في مكان خاص (Google Sheet) من غير أي تغيير في شكل الصفحة.
+   الرابط بيتقرأ من ميتا form-store فوق. لو فاضي، مفيش حفظ ومفيش أي تأثير على واتساب. */
+(function(){
+  var meta = document.querySelector('meta[name="form-store"]');
+  var endpoint = meta ? (meta.getAttribute('content') || '').trim() : '';
+  window.tawasolSave = function(form, kind){
+    try{
+      if(!endpoint || endpoint.indexOf('https://') !== 0 || !form) return;
+      var d = new FormData(form);
+      if(String(d.get('bot-field') || '').trim()) return;
+      var body = new URLSearchParams();
+      body.append('form', kind);
+      body.append('lang', (document.documentElement.lang || '').slice(0, 2));
+      body.append('page', location.pathname);
+      body.append('sentAt', new Date().toISOString());
+      d.forEach(function(v, k){
+        if(k !== 'bot-field' && String(v).trim()) body.append(k, v);
+      });
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+        body: body.toString()
+      }).catch(function(){});
+    }catch(err){}
+  };
 })();
 </script>
 </body>
