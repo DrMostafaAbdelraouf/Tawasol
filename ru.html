@@ -1902,10 +1902,10 @@
   var btn = document.getElementById('menuBtn');
   var nav = document.getElementById('nav');
   /* قائمة الموبايل بقت زي باقي النوافذ: زر الرجوع / سحب الرجوع بيقفلها بس */
-  function closeMenu(){
+  function closeMenu(silent){
     nav.classList.remove('is-open');
     btn.setAttribute('aria-expanded', 'false');
-    if(window.twLayer) window.twLayer.drop(closeMenu);
+    if(window.twLayer) window.twLayer.drop(closeMenu, silent === true);
   }
   btn.addEventListener('click', function () {
     var open = nav.classList.toggle('is-open');
@@ -1913,7 +1913,7 @@
     if(window.twLayer){ if(open) window.twLayer.push(closeMenu); else window.twLayer.drop(closeMenu); }
   });
   nav.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') closeMenu();
+    if (e.target.tagName === 'A') closeMenu(true);
   });
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
@@ -2038,13 +2038,16 @@
       layers.push(closeFn);
       try{ history.pushState({tawasolLayer: layers.length}, ''); }catch(err){}
     },
-    drop: function(closeFn){
+    /* silent = النافذة اتقفلت بسبب حاجة تانية (زي لينك في القائمة) فمنسحبش خطوة من التاريخ */
+    drop: function(closeFn, silent){
       var i = -1, k;
       for(k = 0; k < layers.length; k++){ if(layers[k] === closeFn){ i = k; break; } }
       if(i < 0) return;
       var top = (i === layers.length - 1);
       layers.splice(i, 1);
-      if(top){ skip = true; try{ history.back(); }catch(err){} }
+      if(!top) return;
+      if(silent){ try{ if(history.state && history.state.tawasolLayer) history.replaceState(null, ''); }catch(err){} return; }
+      skip = true; try{ history.back(); }catch(err){}
     }
   };
   window.addEventListener('popstate', function(){
