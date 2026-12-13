@@ -120,6 +120,8 @@ ul{margin:0;padding:0;list-style:none}
   flex-direction:column;gap:2px;
 }
 .nav.is-open{display:flex}
+/* القائمة على الموبايل أطول من الشاشة، فبتتحرك جواها وش الموبايل السفلي */
+.nav{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
 .nav a{
   text-decoration:none;color:var(--ink);font-weight:600;
   padding:12px 6px;border-bottom:1px solid var(--line);font-size:1rem;
@@ -340,7 +342,9 @@ body{padding-bottom:76px}
   .nav{
     display:flex;position:static;flex-direction:row;gap:clamp(10px,1.55vw,26px);
     background:none;border:0;box-shadow:none;padding:0;margin-inline-end:8px;
+    max-height:none;overflow:visible;
   }
+  .nav a.nav-mobile-only{display:none}
   .nav a{border:0;padding:6px 0;font-size:.98rem;color:#33405C;position:relative}
   .nav a::after{
     content:"";position:absolute;bottom:0;inset-inline-start:0;width:0;height:2px;
