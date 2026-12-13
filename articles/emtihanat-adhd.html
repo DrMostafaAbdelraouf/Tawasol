@@ -69,6 +69,17 @@
       <img src="../assets/img/logo.png" width="56" height="56" alt="شعار مراكز تواصل لاضطرابات التخاطب" class="brand-logo">
       <span class="brand-text"><strong>مراكز تواصل لاضطرابات التخاطب</strong><span>د. مصطفى عبدالرؤوف عزوز</span></span>
     </a>
+    <details class="lang-menu">
+      <summary aria-label="Language">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/></svg>
+        <span>AR</span>
+      </summary>
+      <ul class="lang-list">
+        <li><a href="../index.html" hreflang="ar" lang="ar">العربية</a></li>
+        <li><a href="../en.html" hreflang="en" lang="en">English</a></li>
+        <li><a href="../ru.html" hreflang="ru" lang="ru">Русский</a></li>
+      </ul>
+    </details>
     <a class="btn btn-outline btn-sm" href="../index.html#articles">كل المقالات</a>
   </div>
 </header>
@@ -162,5 +173,14 @@
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.44-.72-2.92-1.15-4.75-4.17-4.9-4.36-.14-.2-1.16-1.55-1.16-2.95s.73-2.09 1-2.38c.26-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.73-.17 1.41Z"/></svg>
   <span>احجز كشف</span>
 </a>
+<script>
+/* language menu: close it when tapping outside */
+(function(){
+  document.addEventListener('click', function(e){
+    var d = document.querySelector('.lang-menu');
+    if(d && d.open && !d.contains(e.target)) d.open = false;
+  });
+})();
+</script>
 </body>
 </html>

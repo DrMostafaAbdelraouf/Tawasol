@@ -4,8 +4,9 @@
     <loc>https://drmostafaabdelraouf.github.io/Tawasol/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaabdelraouf.github.io/Tawasol/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaabdelraouf.github.io/Tawasol/ru.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -13,8 +14,19 @@
     <loc>https://drmostafaabdelraouf.github.io/Tawasol/en.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaabdelraouf.github.io/Tawasol/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaabdelraouf.github.io/Tawasol/ru.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/ru.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaabdelraouf.github.io/Tawasol/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaabdelraouf.github.io/Tawasol/ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaabdelraouf.github.io/Tawasol/"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

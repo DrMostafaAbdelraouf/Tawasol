@@ -24,6 +24,34 @@
   unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 
+/* ============ Golos Text (self-hosted, variable) — кириллица для русской версии ============ */
+@font-face{
+  font-family:'Golos';
+  src:url('assets/fonts/golos-cyrillic.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap;
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:'Golos';
+  src:url('assets/fonts/golos-cyrillic-ext.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap;
+  unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face{
+  font-family:'Golos';
+  src:url('assets/fonts/golos-latin.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Golos';
+  src:url('assets/fonts/golos-latin-ext.woff2') format('woff2');
+  font-weight:400 900;font-style:normal;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* Русская страница: один шрифт на весь текст, чтобы кириллица и латиница не смешивались */
+body.ru-page{font-family:'Golos','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+
 /* ============ tokens ============ */
 :root{
   --navy:#1E3C78;
@@ -993,6 +1021,32 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .booking-card h3{font-size:1.25rem;color:var(--navy-ink);margin:0 0 6px}
 .booking-card > p{font-size:.92rem;color:var(--muted);margin:0 0 16px}
 .booking-card > p.bf-lead{color:var(--navy);font-weight:700;font-size:.95rem;margin:-2px 0 8px}
+/* ===== переключатель языков ===== */
+.lang-menu{position:relative}
+.lang-menu>summary{
+  list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+  font-size:.85rem;font-weight:700;color:var(--navy);white-space:nowrap;line-height:1.2;
+}
+.lang-menu>summary::-webkit-details-marker{display:none}
+.lang-menu>summary::marker{content:""}
+.lang-menu>summary:hover{background:#F3F7FF;border-color:rgba(30,60,120,.45)}
+.lang-menu>summary svg{width:15px;height:15px;flex:0 0 auto}
+.lang-menu[open]>summary{background:#F3F7FF;border-color:rgba(30,60,120,.45)}
+.lang-list{
+  position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:120;
+  min-width:160px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 18px 40px -22px rgba(22,41,90,.5);padding:6px;margin:0;
+}
+.lang-list a{display:block;padding:9px 12px;border-radius:9px;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border:0}
+.lang-list a:hover{background:var(--mist)}
+.lang-list a[aria-current="true"]{color:var(--navy);font-weight:800;background:var(--mist)}
+@media (max-width:599px){
+  .lang-menu>summary{padding:8px 10px;font-size:.76rem;gap:5px}
+  .lang-menu>summary svg{width:13px;height:13px}
+  .lang-list{min-width:150px}
+}
+
 /* nav: booking item (most important action) */
 .nav a.nav-book{color:var(--navy);font-weight:800}
 @media (max-width:899px){
@@ -1160,6 +1214,11 @@ body.lb-open{overflow:hidden}
   .en-page .nav{gap:clamp(8px,1.05vw,18px)}
   .en-page .nav a{font-size:.9rem}
   .en-page .header-cta{display:none}
+  .ru-page .nav{gap:clamp(6px,0.8vw,14px)}
+  .ru-page .nav a{font-size:.86rem}
+  .ru-page .header-cta{display:none}
+  .ru-page .brand-text strong{font-size:1.05rem}
+  .ru-page .brand-text span{font-size:.74rem}
 }
 @media (min-width:1200px){
   .en-page .brand-text strong{font-size:1.05rem}
