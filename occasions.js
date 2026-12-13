@@ -312,6 +312,7 @@ window.TAWASOL_OCCASIONS = {
     pop.classList.remove('is-open');
     if (scrim) scrim.classList.remove('is-open');
     if (doodle) { doodle.setAttribute('aria-expanded', 'false'); doodle.classList.remove('is-behind-sheet'); }
+    if (window.twLayer) window.twLayer.drop(closePop);
   }
   function renderDoodle(list) {
     removeDoodle();
@@ -349,7 +350,8 @@ window.TAWASOL_OCCASIONS = {
       if (scrim) scrim.classList.toggle('is-open', open);
       doodle.classList.toggle('is-behind-sheet', open);
       doodle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) confetti(canvas);
+      if (open) { confetti(canvas); if (window.twLayer) window.twLayer.push(closePop); }
+      else if (window.twLayer) window.twLayer.drop(closePop);
     });
     cl.addEventListener('click', closePop);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
