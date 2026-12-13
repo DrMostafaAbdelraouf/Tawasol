@@ -1,0 +1,42 @@
+# بيحدّث videos.json من فيد قناة اليوتيوب كل 6 ساعات (وبإيدك من تبويب Actions).
+# الملف ده هو اللي بيخلي قسم «فيديوهات» في الموقع يتحدّث لوحده.
+name: تحديث فيديوهات القناة
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # كل 6 ساعات بالتوقيت العالمي (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الريبو
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: قراءة الفيد وكتابة videos.json
+        run: python3 scripts/update-videos.py
+
+      - name: عمل commit لو فيه فيديو جديد
+        run: |
+          if git diff --quiet -- videos.json; then
+            echo "مفيش فيديو جديد"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.json
+          git commit -m "فيديوهات: تحديث تلقائي من قناة اليوتيوب"
+          git push
