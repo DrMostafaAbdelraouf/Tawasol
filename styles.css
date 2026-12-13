@@ -277,6 +277,9 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 .card p{font-size:.95rem;color:var(--muted);margin:0}
 .card p a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px dashed #CBD8EE}
 .card p a:hover{border-bottom-color:var(--navy)}
+/* سطر الاعتماد جوه كارت الدورات: هادي ومش بارز */
+.card .card-cred{display:flex;align-items:flex-start;gap:7px;margin:12px 0 0;font-size:.76rem;line-height:1.65;font-weight:600;color:#7C89A0}
+.card .card-cred svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;color:#93A3BE}
 .card-cta{background:var(--navy);border-color:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center}
 .cards > .card:only-child{grid-column:1/-1}
 .card-cta h3{color:#fff}
