@@ -1087,7 +1087,7 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .booking-card > p.bf-quick{font-size:.82rem;color:var(--muted);margin:14px 0 0;text-align:center;line-height:1.8}
 .booking-card > p.bf-quick a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* ===== مودال الحجز (نفس الكارت، نسخة واحدة) ===== */
-body.modal-open{overflow:hidden}
+html.modal-open,body.modal-open{overflow:hidden}
 .booking-modal{border:0;padding:0;background:transparent;width:calc(100% - 32px);max-width:660px;max-height:96vh;overflow:visible}
 .booking-modal::backdrop{background:rgba(18,34,74,.55)}
 .booking-modal .bm-bar{display:flex;justify-content:flex-end;align-items:center;height:44px;pointer-events:none}

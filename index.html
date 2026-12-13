@@ -1869,12 +1869,12 @@
     lastFocus = document.activeElement;
     slot.appendChild(card);
     dlg.showModal();
-    document.body.classList.add('modal-open');
+    document.documentElement.classList.add('modal-open'); document.body.classList.add('modal-open');
   }
   function closeModal(){ if(dlg.open) dlg.close(); }
   dlg.addEventListener('close', function(){
     wrap.appendChild(card);
-    document.body.classList.remove('modal-open');
+    document.documentElement.classList.remove('modal-open'); document.body.classList.remove('modal-open');
     if(lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(err){} }
   });
   document.addEventListener('click', function(e){
@@ -1974,11 +1974,11 @@
     if(dlg.open) return;
     lastFocus = document.activeElement;
     dlg.showModal();
-    document.body.classList.add('modal-open');
+    document.documentElement.classList.add('modal-open'); document.body.classList.add('modal-open');
   }
   function closeModal(){ if(dlg.open) dlg.close(); }
   dlg.addEventListener('close', function(){
-    document.body.classList.remove('modal-open');
+    document.documentElement.classList.remove('modal-open'); document.body.classList.remove('modal-open');
     if(lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch(err){} }
   });
   document.addEventListener('click', function(e){
