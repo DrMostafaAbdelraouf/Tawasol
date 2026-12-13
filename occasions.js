@@ -160,7 +160,7 @@ window.TAWASOL_OCCASIONS = {
     return ymd(d);
   }
   /* نوافذ الشريط: bannerStart/bannerEnd (مصفوفة أو نص)، وإلا from/to */
-  function bannerRanges(it) {
+  function bannerRanges(it, noPad) {
     var rs = [];
     if (it.bannerStart) {
       var a = [].concat(it.bannerStart), b = [].concat(it.bannerEnd || it.bannerStart);
@@ -168,7 +168,7 @@ window.TAWASOL_OCCASIONS = {
     } else {
       rs.push([it.from, it.to || it.from]);
     }
-    if (it.hijri && D.hijriPadDays) {
+    if (it.hijri && D.hijriPadDays && !noPad) {
       rs = rs.map(function (r) { return [shift(r[0], -D.hijriPadDays), shift(r[1], D.hijriPadDays)]; });
     }
     return rs;
@@ -192,15 +192,16 @@ window.TAWASOL_OCCASIONS = {
   /* لو أكتر من مناسبة في نفس اليوم: الأولوية، وبعدين الأقصر نطاقًا (الأدق) */
   function pick(list, today) {
     if (!list.length) return null;
-    var best = list[0], bestP = -1, bestLen = 1e9;
+    var best = null, bE = -1, bP = -1, bL = 1e9;
     for (var i = 0; i < list.length; i++) {
       var it = list[i], rs = bannerRanges(it), len = 0;
       for (var j = 0; j < rs.length; j++) {
         var a = new Date(rs[j][0]), b = new Date(rs[j][1]);
         len += Math.round((b - a) / 86400000) + 1;
       }
+      var ex = inRanges(bannerRanges(it, true), today) ? 1 : 0;
       var pr = it.priority || 0;
-      if (pr > bestP || (pr === bestP && len < bestLen)) { best = it; bestP = pr; bestLen = len; }
+      if (ex > bE || (ex === bE && (pr > bP || (pr === bP && len < bL)))) { best = it; bE = ex; bP = pr; bL = len; }
     }
     return best;
   }
