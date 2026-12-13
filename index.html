@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
@@ -1992,7 +1992,7 @@
     var w = window.open(url, '_blank');
     if(w){
       try { w.opener = null; } catch(err){}
-      setTimeout(function(){ window.location.href = 'thank-you.html'; }, 700);
+      setTimeout(function(){ pushed = false; window.location.replace('thank-you.html'); }, 700);
     } else {
       if(warnLink) warnLink.href = url;
       if(warn){
@@ -2079,6 +2079,15 @@
   var card = wrap ? wrap.querySelector('.booking-card') : null;
   if(!dlg || !slot || !wrap || !card || typeof dlg.showModal !== 'function') return;
   var lastFocus = null;
+  /* زر الرجوع في المتصفح يقفل النافذة بس: بنحط حالة في التاريخ وقت الفتح،
+     والرجوع (popstate) بيقفل المودال. الرجوع التاني بيخرج من الصفحة عادي. */
+  var pushed = false;
+  function pushHist(){ try{ history.pushState({tawasolModal:true}, ''); pushed = true; }catch(err){} }
+  function dropHist(){
+    if(!pushed) return;
+    pushed = false;
+    try{ if(history.state && history.state.tawasolModal) history.back(); }catch(err){}
+  }
   function openModal(e){
     if(e) e.preventDefault();
     if(dlg.open) return;
@@ -2086,12 +2095,17 @@
     slot.appendChild(card);
     dlg.showModal();
     document.documentElement.classList.add('modal-open'); document.body.classList.add('modal-open');
+    pushHist();
   }
   function closeModal(){ if(dlg.open) dlg.close(); }
   dlg.addEventListener('close', function(){
+    dropHist();
     wrap.appendChild(card);
     document.documentElement.classList.remove('modal-open'); document.body.classList.remove('modal-open');
     if(lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(err){} }
+  });
+  window.addEventListener('popstate', function(){
+    if(dlg.open){ pushed = false; closeModal(); }
   });
   document.addEventListener('click', function(e){
     var t = e.target;
@@ -2136,7 +2150,7 @@
         </div>
         <fieldset class="bf-choice">
           <legend>الصفة</legend>
-          <div class="bf-choice-row bf-choice-3">
+          <div class="bf-choice-row bf-choice-4">
             <label class="bf-opt">
               <input type="radio" name="role" value="طالب" required>
               <span>طالب</span>
@@ -2148,6 +2162,10 @@
             <label class="bf-opt">
               <input type="radio" name="role" value="متخصص">
               <span>متخصص</span>
+            </label>
+            <label class="bf-opt">
+              <input type="radio" name="role" value="خريج">
+              <span>خريج</span>
             </label>
           </div>
         </fieldset>
@@ -2185,17 +2203,31 @@
   var warnLink = document.getElementById('training-wa-blocked-link');
   var WA = '201001369000';
   var lastFocus = null;
+  /* زر الرجوع في المتصفح يقفل النافذة بس: بنحط حالة في التاريخ وقت الفتح،
+     والرجوع (popstate) بيقفل المودال. الرجوع التاني بيخرج من الصفحة عادي. */
+  var pushed = false;
+  function pushHist(){ try{ history.pushState({tawasolModal:true}, ''); pushed = true; }catch(err){} }
+  function dropHist(){
+    if(!pushed) return;
+    pushed = false;
+    try{ if(history.state && history.state.tawasolModal) history.back(); }catch(err){}
+  }
   function openModal(e){
     if(e) e.preventDefault();
     if(dlg.open) return;
     lastFocus = document.activeElement;
     dlg.showModal();
     document.documentElement.classList.add('modal-open'); document.body.classList.add('modal-open');
+    pushHist();
   }
   function closeModal(){ if(dlg.open) dlg.close(); }
   dlg.addEventListener('close', function(){
+    dropHist();
     document.documentElement.classList.remove('modal-open'); document.body.classList.remove('modal-open');
     if(lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch(err){} }
+  });
+  window.addEventListener('popstate', function(){
+    if(dlg.open){ pushed = false; closeModal(); }
   });
   document.addEventListener('click', function(e){
     var t = e.target;

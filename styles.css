@@ -1072,6 +1072,8 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 @media (min-width:560px){.bf-row .bf-age{width:112px}}
 @media (min-width:560px){.bf-row.bf-row-2{grid-template-columns:1fr 1fr}}
 .bf-choice-row.bf-choice-3{grid-template-columns:repeat(3,1fr)}
+.bf-choice-row.bf-choice-4{grid-template-columns:repeat(2,1fr)}
+@media (min-width:560px){.bf-choice-row.bf-choice-4{grid-template-columns:repeat(4,1fr)}}
 .booking-form label{display:grid;gap:6px;font-size:.85rem;font-weight:700;color:var(--navy-ink)}
 .booking-form input,.booking-form select,.booking-form textarea{
   width:100%;font-family:inherit;font-size:.95rem;font-weight:500;color:var(--ink);
