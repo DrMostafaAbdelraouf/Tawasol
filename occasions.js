@@ -271,9 +271,11 @@ window.TAWASOL_OCCASIONS = {
   }
 
   /* ---- الدودل التفاعلي ---- */
-  var doodle = null, pop = null, canvas = null, doodleWrap = null;
+  var doodle = null, pop = null, canvas = null, doodleWrap = null, scrim = null;
   function removeDoodle() {
+    if (scrim && scrim.parentNode) scrim.parentNode.removeChild(scrim);
     if (pop && pop.parentNode) pop.parentNode.removeChild(pop);
+    scrim = null;
     var n = doodleWrap || doodle;
     if (n && n.parentNode) n.parentNode.removeChild(n);
     doodle = null; pop = null; canvas = null; doodleWrap = null;
@@ -308,6 +310,7 @@ window.TAWASOL_OCCASIONS = {
   function closePop() {
     if (!pop) return;
     pop.classList.remove('is-open');
+    if (scrim) scrim.classList.remove('is-open');
     if (doodle) doodle.setAttribute('aria-expanded', 'false');
   }
   function renderDoodle(list) {
@@ -338,8 +341,12 @@ window.TAWASOL_OCCASIONS = {
     canvas = document.createElement('canvas');
     canvas.className = 'occ-confetti';
     pop.appendChild(canvas); pop.appendChild(h); pop.appendChild(m); pop.appendChild(cl);
+    scrim = document.createElement('div');
+    scrim.className = 'occ-scrim';
+    scrim.addEventListener('click', closePop);
     doodle.addEventListener('click', function () {
       var open = pop.classList.toggle('is-open');
+      if (scrim) scrim.classList.toggle('is-open', open);
       doodle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) confetti(canvas);
     });
@@ -357,6 +364,7 @@ window.TAWASOL_OCCASIONS = {
       doodle.className += ' occ-doodle--float';
       hero.appendChild(doodle);
     }
+    document.body.appendChild(scrim);
     document.body.appendChild(pop);
   }
 

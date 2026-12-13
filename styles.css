@@ -1283,8 +1283,9 @@ body.lb-open{overflow:hidden}
 body.season-winter .hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(620px 320px at 82% 6%,rgba(127,168,217,.20),transparent 70%);pointer-events:none}
 body.season-ramadan .hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(560px 300px at 18% 2%,rgba(201,162,39,.18),transparent 72%);pointer-events:none}
 body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(560px 300px at 78% 4%,rgba(64,120,200,.14),transparent 72%);pointer-events:none}
+.occ-scrim{display:none}
 @media (max-width:899px){
-  .occ-pop::before{content:'';position:fixed;inset:0;background:rgba(18,34,74,.28);z-index:-1;opacity:0;transition:opacity .18s;pointer-events:none}
-  .occ-pop.is-open::before{opacity:1}
+  .occ-scrim{display:block;position:fixed;inset:0;background:rgba(18,34,74,.3);z-index:94;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+  .occ-scrim.is-open{opacity:1;visibility:visible}
   .occ-pop.is-open{bottom:96px}
 }
