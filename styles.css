@@ -462,6 +462,25 @@ section[id]{scroll-margin-top:96px}
 #booking{scroll-margin-top:104px}
 .nav a{white-space:nowrap}
 
+/* wide screens: one-line brand name + larger logo */
+@media (min-width:1200px){
+  .header-inner{gap:20px;min-height:88px}
+  .brand{gap:12px}
+  .brand-logo{width:64px;height:64px}
+  .brand-text strong{font-size:1.12rem;white-space:nowrap}
+  .brand-text span{font-size:.8rem;white-space:nowrap}
+  .nav{gap:clamp(10px,1.3vw,22px)}
+}
+
+/* mobile: phone / footer links at least 44px tall */
+@media (max-width:899px){
+  .branch-list li{display:flex;align-items:center;min-height:44px}
+  .branch-list li a, .contact-list a, .footer-col a, .footer-bottom a, .social-list a{display:inline-flex;align-items:center;min-height:44px}
+  .footer-col p{margin-block:2px}
+  .footer-social a{width:44px;height:44px}
+  .footer-social a svg{width:20px;height:20px}
+}
+
 @media (min-width:900px) and (max-width:1099px){
   .header-inner{gap:14px}
   .nav{gap:9px}
@@ -1120,3 +1139,9 @@ body.lb-open{overflow:hidden}
   background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer;
 }
 .lightbox .lb-close:hover{background:rgba(255,255,255,.28)}
+
+/* mobile: footer social icons meet the 44px touch target */
+@media (max-width:599px){
+  .footer-social a{width:44px;height:44px}
+  .footer-social a svg{width:20px;height:20px}
+}
