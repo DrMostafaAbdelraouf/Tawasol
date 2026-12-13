@@ -475,6 +475,7 @@
       <a href="#reception">Приём и обследование</a>
       <a href="#rooms">Кабинеты</a>
       <a href="#services">Услуги</a>
+      <a class="nav-mobile-only" href="#videos">Видео</a>
       <a class="nav-mobile-only" href="#reviews">Отзывы и рекомендации</a>
       <a class="nav-mobile-only" href="#faq">Вопросы родителей</a>
       <a class="nav-mobile-only" href="#articles">Статьи для родителей</a>
@@ -1556,6 +1557,19 @@
     </div>
   </section>
 
+  <!-- ================= VIDEOS ================= -->
+  <section class="section videos" id="videos" hidden>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot"></span> Видео</p>
+        <h2>Видео с нашего канала</h2>
+        <p class="section-sub">Последние ролики с нашего канала на YouTube, не уходя с сайта. Сами видео на арабском языке.</p>
+      </div>
+      <div class="vid-grid" id="vidGrid"></div>
+      <p class="vid-more"><a href="https://www.youtube.com/@Dr.MostafaAzoz" target="_blank" rel="noopener">Канал на YouTube →</a></p>
+    </div>
+  </section>
+
   <!-- ================= CENTER ================= -->
   <section class="section center" id="center">
     <div class="container">
@@ -2305,5 +2319,15 @@
   };
 })();
 </script>
+
+  <!-- مشغّل الفيديو: بيتفتح لما تدوس على كارت، والـ iframe بيتحمّل وقتها بس -->
+  <div class="vid-player" id="vidPlayer" hidden role="dialog" aria-modal="true" aria-label="Проигрыватель видео">
+    <div class="vp-inner">
+      <button type="button" class="vp-close" aria-label="Закрыть">×</button>
+      <div class="vp-frame" id="vpFrame"></div>
+      <a class="vp-link" id="vpLink" href="https://www.youtube.com/@Dr.MostafaAzoz" target="_blank" rel="noopener">Смотреть на YouTube</a>
+    </div>
+  </div>
+  <script src="videos.js?v=1"></script>
 </body>
 </html>

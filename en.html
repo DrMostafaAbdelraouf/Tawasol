@@ -476,6 +476,7 @@
       <a href="#reception">Reception and assessment</a>
       <a href="#rooms">Session rooms</a>
       <a href="#services">Services</a>
+      <a class="nav-mobile-only" href="#videos">Videos</a>
       <a class="nav-mobile-only" href="#reviews">Ratings and recommendations</a>
       <a class="nav-mobile-only" href="#faq">Questions families ask</a>
       <a class="nav-mobile-only" href="#articles">Articles for families</a>
@@ -1559,6 +1560,19 @@
     </div>
   </section>
 
+  <!-- ================= VIDEOS ================= -->
+  <section class="section videos" id="videos" hidden>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot"></span> Videos</p>
+        <h2>Videos from our channel</h2>
+        <p class="section-sub">The latest uploads from our YouTube channel, without leaving the site. The videos themselves are in Arabic.</p>
+      </div>
+      <div class="vid-grid" id="vidGrid"></div>
+      <p class="vid-more"><a href="https://www.youtube.com/@Dr.MostafaAzoz" target="_blank" rel="noopener">See the channel on YouTube →</a></p>
+    </div>
+  </section>
+
   <!-- ================= CENTER ================= -->
   <section class="section center" id="center">
     <div class="container">
@@ -2307,5 +2321,15 @@
   };
 })();
 </script>
+
+  <!-- مشغّل الفيديو: بيتفتح لما تدوس على كارت، والـ iframe بيتحمّل وقتها بس -->
+  <div class="vid-player" id="vidPlayer" hidden role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="vp-inner">
+      <button type="button" class="vp-close" aria-label="Close">×</button>
+      <div class="vp-frame" id="vpFrame"></div>
+      <a class="vp-link" id="vpLink" href="https://www.youtube.com/@Dr.MostafaAzoz" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+  </div>
+  <script src="videos.js?v=1"></script>
 </body>
 </html>
