@@ -1311,3 +1311,6 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
   .occ-pop.is-open{bottom:96px}
   .occ-doodle.is-behind-sheet{opacity:0;pointer-events:none}
 }
+
+/* أرقام التليفون تتعرض من الشمال لليمين مهما كانت اتجاه الصفحة */
+.num-ltr{direction:ltr;unicode-bidi:isolate}
