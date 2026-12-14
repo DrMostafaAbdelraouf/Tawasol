@@ -1,21 +1,17 @@
 /* قسم «فيديوهات»: بيقرا videos.json اللي GitHub Action بيكتبه من فيد قناة اليوتيوب.
-   لو الملف مش موجود أو لسه مفيهوش فيديوهات، القسم بيفضل مخفي خالص.
-   الـ iframe بتاع يوتيوب مبيتحمّلش غير لما حد يدوس على كارت. */
+   كل كارت بيفتح الفيديو على يوتيوب في تاب جديد.
+   لو الملف مش موجود أو لسه مفيهوش فيديوهات، القسم بيفضل مخفي خالص. */
 (function () {
   var sec = document.getElementById('videos');
   if (!sec) return;
   var grid = document.getElementById('vidGrid');
-  var player = document.getElementById('vidPlayer');
-  var frame = document.getElementById('vpFrame');
-  var vpLink = document.getElementById('vpLink');
-  var closeBtn = player ? player.querySelector('.vp-close') : null;
   if (!grid) return;
 
   var lang = (document.documentElement.lang || 'ar').slice(0, 2).toLowerCase();
   var TEXT = {
-    ar: { fallback: 'فيديو من القناة', locale: 'ar-EG', close: 'إغلاق الفيديو' },
-    en: { fallback: 'Video from the channel', locale: 'en-GB', close: 'Close video' },
-    ru: { fallback: 'Видео с канала', locale: 'ru-RU', close: 'Закрыть видео' }
+    ar: { fallback: 'فيديو من القناة', locale: 'ar-EG', open: 'افتح الفيديو على يوتيوب' },
+    en: { fallback: 'Video from the channel', locale: 'en-GB', open: 'Open the video on YouTube' },
+    ru: { fallback: 'Видео с канала', locale: 'ru-RU', open: 'Открыть видео на YouTube' }
   };
   var T = TEXT[lang] || TEXT.ar;
 
@@ -37,44 +33,13 @@
     }
   }
 
-  /* ===== مشغّل الفيديو (بيتسجّل مع twLayer عشان زر الرجوع يقفله) ===== */
-  var lastFocus = null;
-
-  function openPlayer(v) {
-    if (!player || !frame) {
-      window.open(v.url, '_blank', 'noopener');
-      return;
-    }
-    lastFocus = document.activeElement;
-    frame.innerHTML = '';
-    var ifr = document.createElement('iframe');
-    ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0&playsinline=1';
-    ifr.title = titleOf(v);
-    ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-    ifr.setAttribute('allowfullscreen', '');
-    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    frame.appendChild(ifr);
-    if (vpLink) vpLink.href = v.url;
-    player.hidden = false;
-    player.setAttribute('aria-label', titleOf(v));
-    document.body.classList.add('vp-open');
-    if (window.twLayer) window.twLayer.push(closePlayer);
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closePlayer() {
-    if (!player || player.hidden) return;
-    player.hidden = true;
-    frame.innerHTML = ''; /* بيمنع الفيديو إنه يفضل شغال في الخلفية */
-    document.body.classList.remove('vp-open');
-    if (window.twLayer) window.twLayer.drop(closePlayer);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
   function card(v) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'vid-card';
+    var a = document.createElement('a');
+    a.className = 'vid-card';
+    a.href = v.url || ('https://www.youtube.com/watch?v=' + encodeURIComponent(v.id));
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', titleOf(v) + ' (' + T.open + ')');
 
     var media = document.createElement('span');
     media.className = 'vid-media';
@@ -110,10 +75,9 @@
       body.appendChild(d);
     }
 
-    btn.appendChild(media);
-    btn.appendChild(body);
-    btn.addEventListener('click', function () { openPlayer(v); });
-    return btn;
+    a.appendChild(media);
+    a.appendChild(body);
+    return a;
   }
 
   function render(list) {
@@ -133,16 +97,6 @@
         render(list.slice(0, 6));
       })
       .catch(function () { /* فشل التحميل: القسم يفضل مخفي */ });
-  }
-
-  if (player) {
-    if (closeBtn) closeBtn.addEventListener('click', closePlayer);
-    player.addEventListener('click', function (e) {
-      if (!e.target.closest || !e.target.closest('.vp-inner')) closePlayer();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closePlayer();
-    });
   }
 
   if (document.readyState === 'loading') {

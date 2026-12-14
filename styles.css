@@ -1322,7 +1322,7 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .vid-grid{display:grid;gap:16px}
 @media (min-width:700px){.vid-grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1050px){.vid-grid{grid-template-columns:repeat(3,1fr)}}
-.vid-card{display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s}
+.vid-card{display:flex;flex-direction:column;text-decoration:none;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s}
 .vid-card:hover{transform:translateY(-2px);box-shadow:0 18px 30px -24px rgba(30,60,120,.5)}
 .vid-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vid-media{position:relative;display:block;aspect-ratio:16/9;background:#0E1B38;overflow:hidden}
@@ -1338,14 +1338,3 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .vid-more{margin:20px 0 0;text-align:center}
 .vid-more a{font-size:.9rem;font-weight:800;color:var(--navy);text-decoration:none}
 .vid-more a:hover{text-decoration:underline}
-/* مشغّل الفيديو: الـ iframe بيتحط هنا وقت الضغط بس */
-.vid-player{position:fixed;inset:0;z-index:1300;background:rgba(9,16,34,.88);display:flex;align-items:center;justify-content:center;padding:14px}
-.vid-player[hidden]{display:none}
-.vp-inner{position:relative;width:min(940px,100%);background:#0B1428;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.85)}
-.vp-frame{position:relative;aspect-ratio:16/9;background:#000}
-.vp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vp-close{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy-ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.vp-close:hover{background:#fff}
-.vp-link{display:block;padding:11px 14px;font-size:.84rem;font-weight:700;color:var(--gold-soft);text-align:center;text-decoration:none;background:#0B1428}
-.vp-link:hover{text-decoration:underline}
-body.vp-open{overflow:hidden}
