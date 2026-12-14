@@ -9,15 +9,20 @@
 
   var lang = (document.documentElement.lang || 'ar').slice(0, 2).toLowerCase();
   var TEXT = {
-    ar: { locale: 'ar-EG', open: 'افتح الفيديو على يوتيوب' },
-    en: { locale: 'en-GB', open: 'Open the video on YouTube' },
-    ru: { locale: 'ru-RU', open: 'Открыть видео на YouTube' }
+    ar: { fallback: 'فيديو من القناة', locale: 'ar-EG', open: 'افتح الفيديو على يوتيوب' },
+    en: { fallback: 'Video from the channel', locale: 'en-GB', open: 'Open the video on YouTube' },
+    ru: { fallback: 'Видео с канала', locale: 'ru-RU', open: 'Открыть видео на YouTube' }
   };
   var T = TEXT[lang] || TEXT.ar;
 
-  /* العنوان زي ما هو من يوتيوب، من غير أي تبديل */
+  /* العنوان زي ما هو من يوتيوب. لو العنوان مفيهوش ولا حرف (إيموجي بس أو فاضي أو علامات)
+     بنحط «فيديو من القناة» بداله. */
+  function hasLetters(s) {
+    return /[A-Za-z0-9\u0600-\u06FF\u0400-\u04FF]/.test(s || '');
+  }
   function titleOf(v) {
-    return (v.title || '').trim();
+    var t = (v.title || '').trim();
+    return hasLetters(t) ? t : T.fallback;
   }
   function dateOf(v) {
     if (!v.published) return '';
