@@ -286,7 +286,8 @@ html.js .rv.in{transform:none}
  .qrow{flex-direction:column;gap:10px}
  .ft-grid{grid-template-columns:1fr}
 }
-.eyebrow{display:inline-block}.eyebrow::before{display:inline-block;vertical-align:middle;margin-inline-end:9px;margin-top:0}.path p.path-2{font-size:.86rem;margin-top:4px;opacity:.78}</style>
+.eyebrow{display:inline-block}.eyebrow::before{display:inline-block;vertical-align:middle;margin-inline-end:9px;margin-top:0}.path p.path-2{font-size:.86rem;margin-top:4px;opacity:.78}
+.form-price{margin:0;font-size:.88rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.03);border:1px solid var(--line);border-radius:10px;padding:10px 12px}</style>
 </head>
 <body data-lang="ar">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -310,7 +311,7 @@ html.js .rv.in{transform:none}
       <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="د. مصطفى عبدالرؤوف عزوز" width="854" height="1280"></figure>
       <div>
         <span class="eyebrow">د. مصطفى عبدالرؤوف عزوز — دكتوراه اضطرابات التخاطب، جامعة بني سويف</span>
-        <h1>تقييم تخاطب أونلاين — للأطفال والكبار</h1>
+        <h1>استشارات وجلسات تخاطب أونلاين — للأطفال والكبار</h1>
         <p class="hero-stance">«بشرح للأهل اللي بيحصل بالظبط، وأديهم خطوات يعملوها بكره الصبح — من غير كلام كبير.»</p>
         <p class="hero-sub">جلسة فيديو معايا، من بيتك، وبتوقيت بلدك. للأطفال اللي اتأخر كلامهم، وللكبار اللي عندهم تلعثم أو بحة أو كلام بعد جلطة.</p>
         <div class="hero-actions">
@@ -412,11 +413,11 @@ html.js .rv.in{transform:none}
 </div></section>
 
 <section class="sec price" id="book"><div class="wrap">
-  <span class="eyebrow">الأسعار والحجز</span><h2 class="sec-h">إيه اللي هتدفعه بالظبط</h2><p class="sec-sub">سعر التقييم في مصر ٤٠٠ جنيه وثابت. برّه مصر، والمتابعة والبرنامج الشهري: السعر بيتحدد على واتساب قبل أي دفع.</p>
+  <span class="eyebrow">الأسعار والحجز</span><h2 class="sec-h">إيه اللي هتدفعه بالظبط</h2><p class="sec-sub">التقييم في مصر ٤٠٠ جنيه. برّه مصر: التقييم ٥٠ دولار والجلسة ٣٠ دولار — وكل دولة بتشوف سعرها بعملتها في فورم الحجز.</p>
   <div class="cards">
-      <article class="pcard hi"><span class="tag">الأنسب للبداية</span><h3>تقييم أونلاين</h3><p>جلسة فيديو للتقييم، وخطة علاجية مكتوبة.</p><div class="amount"><b>٤٠٠</b> <small>جنيه</small></div><p class="price-intl">برّه مصر: السعر بيتأكد على واتساب</p>
+      <article class="pcard hi"><span class="tag">الأنسب للبداية</span><h3>تقييم أونلاين</h3><p>أول خطوة — بنشوف الحالة ونحدد خطة العلاج. جلسة فيديو، وبرنامج علاجي مكتوب + جلسة شرح.</p><div class="amount"><b>٤٠٠</b> <small>جنيه</small></div><p class="price-intl">برّه مصر: ٥٠ دولار</p>
         <a class="btn btn-gold btn-sm" href="#book">احجز تقييم</a></article>
-      <article class="pcard"><h3>جلسة متابعة</h3><p>أراجع معاك التقدم، وأعدل الخطة والبرنامج المنزلي.</p><div class="amount"><small>حسب الخطة</small></div>
+      <article class="pcard"><h3>جلسة متابعة</h3><p>أراجع معاك التقدم، وأعدل الخطة والبرنامج المنزلي.</p><div class="amount"><b>٣٠</b> <small>دولار</small></div><p class="price-intl">برّه مصر</p>
         <a class="btn btn-line btn-sm" href="#book">احجز متابعة</a></article>
       <article class="pcard"><h3>برنامج أسري شهري</h3><p>متابعة أسبوعية، وتدريب الأسرة على الخطوات.</p><div class="amount"><small>حسب الخطة</small></div>
         <a class="btn btn-line btn-sm" href="#book">اسأل عن البرنامج</a></article></div>
@@ -436,6 +437,7 @@ html.js .rv.in{transform:none}
           <div class="f"><label for="fbranch">الفرع</label><select id="fbranch" name="branch"><option value="">—</option><option value="قنا">قنا</option><option value="دشنا">دشنا</option><option value="قوص">قوص</option><option value="الغردقة">الغردقة</option><option value="القاهرة">القاهرة</option></select></div>
           <div class="f"><label for="country">الدولة</label><select id="country" name="country" required data-other="دولة أخرى"><option value="">—</option><option value="مصر">مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="فلسطين">فلسطين</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="الصومال">الصومال</option><option value="جيبوتي">جيبوتي</option><option value="جزر القمر">جزر القمر</option><option value="دولة أخرى">دولة أخرى</option></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">اكتب اسم الدولة</label><input id="countryOther" name="countryOther"></div>
+          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-la="التقييم" data-ls="الجلسة" data-lp="باكدج ٨ جلسات"></p></div>
           <div class="f"><label for="ftz">توقيتك</label><select id="ftz" name="tz"><option>زي القاهرة</option><option>بعد القاهرة بساعة</option><option>بعد القاهرة بساعتين</option><option>بعد القاهرة بـ٣ ساعات أو أكتر</option><option>مش متأكد</option></select></div>
           <div class="f full"><label for="fmsg">أي حاجة تحب تقولها (اختياري)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
@@ -552,6 +554,22 @@ html.js .rv.in{transform:none}
       cow.style.display=isOther?'flex':'none';
       co.required=isOther; if(!isOther)co.value='';
     });
+  }
+  /* price by country */
+  var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice');
+  if(cs&&pw&&pEl){
+    var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
+    var DEF=['USD',50,30,200];
+    var updP=function(){
+      var v=cs.value, r=PR[v];
+      if(!r){ if(!v||v===cs.getAttribute('data-other')) r=DEF; }
+      if(!r){pw.style.display='none';return;}
+      var t=pEl.getAttribute('data-la')+' '+r[1]+' '+r[0];
+      if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+r[2]+' '+r[0];
+      if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+r[3]+' '+r[0];
+      pEl.textContent=t; pw.style.display='block';
+    };
+    cs.addEventListener('change',updP); updP();
   }
   /* quiz */
   var qz=d.getElementById('quiz');
