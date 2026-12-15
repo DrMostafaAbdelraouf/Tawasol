@@ -455,8 +455,7 @@
     if (c) lines.push(L.country + ': ' + (c === "Outside Egypt" ? ((d.get('countryOther') || '').trim() || c) : c));
     var m = (d.get('message') || '').trim();
     if (m) lines.push(L.message + ': ' + m);
-    return lines.join('
-');
+    return lines.join('\n');
   }
   function waUrl(){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText(new FormData(form))); }
 
