@@ -667,6 +667,9 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
  .gitem{flex:0 0 100%;padding-inline-end:0}
  .gitem::after{inset:0 0 34px 0}
 }
+
+.path p.path-2{font-size:.86rem;margin-top:4px;opacity:.78}
+.form-price{margin:0;font-size:.88rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.03);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 </style>
 </head>
 <body data-lang="ru">
@@ -690,7 +693,7 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Д-р Мустафа Абдельрауф — PhD по нарушениям речи и языка, университет Бени-Суэйф</span>
-        <h1><span class="h1-name">Онлайн-обследование речи и языка — для детей и взрослых</span><span class="h1-sub">Видеосессия со мной, из вашего дома, в вашем часовом поясе. Для детей с задержкой речи и для взрослых с заиканием, охриплостью или речью после инсульта.</span></h1>
+        <h1><span class="h1-name">Онлайн-консультации и занятия по речи — для детей и взрослых</span><span class="h1-sub">Видеосессия со мной, из вашего дома, в вашем часовом поясе. Для детей с задержкой речи и для взрослых с заиканием, охриплостью или речью после инсульта.</span></h1>
         <p class="hero-stance">«Я объясняю родителям, что происходит на самом деле, и даю шаги, с которых можно начать уже завтра утром — без сложных терминов.»</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#book">Записаться на онлайн-обследование</a>
@@ -792,11 +795,11 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
 </div></section>
 
 <section class="sec price" id="book"><div class="wrap">
-  <span class="eyebrow">Цены и запись</span><h2 class="sec-h">Сколько именно вы заплатите</h2><p class="sec-sub">Обследование в Египте — 400 EGP, фиксированно. За пределами Египта, а также повторная консультация и месячная программа: цену согласуем в WhatsApp до оплаты.</p>
+  <span class="eyebrow">Цены и запись</span><h2 class="sec-h">Сколько именно вы заплатите</h2><p class="sec-sub">Обследование в Египте — 400 EGP. За пределами Египта — $50, занятие — $30. В форме записи каждая страна видит цену в своей валюте.</p>
   <div class="cards">
-      <article class="pcard hi"><span class="tag">Лучший старт</span><h3>Онлайн-обследование</h3><p>Видеосессия обследования и письменный план работы.</p><div class="amount"><b>400</b> <small>EGP</small></div><p class="price-intl">За пределами Египта: стоимость подтверждаем в WhatsApp</p>
+      <article class="pcard hi"><span class="tag">Лучший старт</span><h3>Онлайн-обследование</h3><p>Первый шаг — смотрим случай и определяем план работы. Видеосессия, письменная программа работы и занятие с объяснением.</p><div class="amount"><b>400</b> <small>EGP</small></div><p class="price-intl">За пределами Египта: $50</p>
         <a class="btn btn-gold btn-sm" href="#book">Записаться на обследование</a></article>
-      <article class="pcard"><h3>Повторная консультация</h3><p>Вместе с вами проверяю прогресс и корректирую план и домашнюю программу.</p><div class="amount"><small>Зависит от программы</small></div>
+      <article class="pcard"><h3>Повторная консультация</h3><p>Вместе с вами проверяю прогресс и корректирую план и домашнюю программу.</p><div class="amount"><b>30</b> <small>USD</small></div><p class="price-intl">За пределами Египта</p>
         <a class="btn btn-line btn-sm" href="#book">Записаться на повторную</a></article>
       <article class="pcard"><h3>Месячная программа для семьи</h3><p>Еженедельное сопровождение, и обучение семьи на каждом шаге.</p><div class="amount"><small>Зависит от программы</small></div>
         <a class="btn btn-line btn-sm" href="#book">Спросить о программе</a></article></div>
@@ -816,6 +819,7 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
           <div class="f"><label for="fbranch">Филиал</label><select id="fbranch" name="branch"><option value="">—</option><option value="Кена">Кена</option><option value="Дишна">Дишна</option><option value="Кус">Кус</option><option value="Хургада">Хургада</option><option value="Каир">Каир</option></select></div>
           <div class="f"><label for="country">Страна</label><select id="country" name="country" required data-other="Другая страна"><option value="">—</option><option value="مصر">مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="فلسطين">فلسطين</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="الصومال">الصومال</option><option value="جيبوتي">جيبوتي</option><option value="جزر القمر">جزر القمر</option><option value="Другая страна">Другая страна</option></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Название страны</label><input id="countryOther" name="countryOther"></div>
+          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-la="Обследование" data-ls="Занятие" data-lp="Пакет из 8 занятий"></p></div>
           <div class="f"><label for="ftz">Ваш часовой пояс</label><select id="ftz" name="tz"><option>Как в Каире</option><option>Каир +1 час</option><option>Каир +2 часа</option><option>Каир +3 часа и больше</option><option>Не знаю</option></select></div>
           <div class="f full"><label for="fmsg">Всё, что хотите добавить (необязательно)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
@@ -956,6 +960,22 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
       cow.style.display=isOther?'flex':'none';
       co.required=isOther; if(!isOther)co.value='';
     });
+  }
+  /* price by country */
+  var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice');
+  if(cs&&pw&&pEl){
+    var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
+    var DEF=['USD',50,30,200];
+    var updP=function(){
+      var v=cs.value, r=PR[v];
+      if(!r){ if(!v||v===cs.getAttribute('data-other')) r=DEF; }
+      if(!r){pw.style.display='none';return;}
+      var t=pEl.getAttribute('data-la')+' '+r[1]+' '+r[0];
+      if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+r[2]+' '+r[0];
+      if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+r[3]+' '+r[0];
+      pEl.textContent=t; pw.style.display='block';
+    };
+    cs.addEventListener('change',updP); updP();
   }
   /* quiz */
   var qz=d.getElementById('quiz');

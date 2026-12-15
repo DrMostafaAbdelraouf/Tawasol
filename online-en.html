@@ -667,6 +667,9 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
  .gitem{flex:0 0 100%;padding-inline-end:0}
  .gitem::after{inset:0 0 34px 0}
 }
+
+.path p.path-2{font-size:.86rem;margin-top:4px;opacity:.78}
+.form-price{margin:0;font-size:.88rem;line-height:1.6;color:var(--muted);background:rgba(0,0,0,.03);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 </style>
 </head>
 <body data-lang="en">
@@ -690,7 +693,7 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Dr. Mostafa Abdelraouf — PhD in Speech-Language Disorders, Beni-Suef University</span>
-        <h1><span class="h1-name">Online speech and language assessment — for children and adults</span><span class="h1-sub">A video session with me, from your home, in your own time zone. For children whose speech is late, and for adults with stuttering, a hoarse voice, or speech after a stroke.</span></h1>
+        <h1><span class="h1-name">Online speech and language consultations — for children and adults</span><span class="h1-sub">A video session with me, from your home, in your own time zone. For children whose speech is late, and for adults with stuttering, a hoarse voice, or speech after a stroke.</span></h1>
         <p class="hero-stance">&quot;I explain to families what is actually happening, and give them steps to start tomorrow morning — without the jargon.&quot;</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#book">Book an online assessment</a>
@@ -792,11 +795,11 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
 </div></section>
 
 <section class="sec price" id="book"><div class="wrap">
-  <span class="eyebrow">Pricing and booking</span><h2 class="sec-h">What you will pay, exactly</h2><p class="sec-sub">The assessment in Egypt is 400 EGP and fixed. Outside Egypt, follow-up and the monthly programme: the price is agreed on WhatsApp before any payment.</p>
+  <span class="eyebrow">Pricing and booking</span><h2 class="sec-h">What you will pay, exactly</h2><p class="sec-sub">The assessment in Egypt is 400 EGP. Outside Egypt it is $50 and a session is $30 — every country sees its own price in the booking form.</p>
   <div class="cards">
-      <article class="pcard hi"><span class="tag">Best place to start</span><h3>Online assessment</h3><p>A video assessment session, and a written treatment plan.</p><div class="amount"><b>400</b> <small>EGP</small></div><p class="price-intl">Outside Egypt: the price is confirmed on WhatsApp</p>
+      <article class="pcard hi"><span class="tag">Best place to start</span><h3>Online assessment</h3><p>The first step — we look at the case and set the treatment plan. A video session, a written treatment programme, and a session to explain it.</p><div class="amount"><b>400</b> <small>EGP</small></div><p class="price-intl">Outside Egypt: $50</p>
         <a class="btn btn-gold btn-sm" href="#book">Book an assessment</a></article>
-      <article class="pcard"><h3>Follow-up session</h3><p>I review progress with you and adjust the plan and the home programme.</p><div class="amount"><small>Depends on the plan</small></div>
+      <article class="pcard"><h3>Follow-up session</h3><p>I review progress with you and adjust the plan and the home programme.</p><div class="amount"><b>30</b> <small>USD</small></div><p class="price-intl">Outside Egypt</p>
         <a class="btn btn-line btn-sm" href="#book">Book a follow-up</a></article>
       <article class="pcard"><h3>Monthly family programme</h3><p>Weekly follow-up, and family training on the steps.</p><div class="amount"><small>Depends on the plan</small></div>
         <a class="btn btn-line btn-sm" href="#book">Ask about the programme</a></article></div>
@@ -816,6 +819,7 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
           <div class="f"><label for="fbranch">Branch</label><select id="fbranch" name="branch"><option value="">—</option><option value="Qena">Qena</option><option value="Dishna">Dishna</option><option value="Qus">Qus</option><option value="Hurghada">Hurghada</option><option value="Cairo">Cairo</option></select></div>
           <div class="f"><label for="country">Country</label><select id="country" name="country" required data-other="Another country"><option value="">—</option><option value="مصر">مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="فلسطين">فلسطين</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="الصومال">الصومال</option><option value="جيبوتي">جيبوتي</option><option value="جزر القمر">جزر القمر</option><option value="Another country">Another country</option></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Type the country</label><input id="countryOther" name="countryOther"></div>
+          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-la="Assessment" data-ls="Session" data-lp="8-session package"></p></div>
           <div class="f"><label for="ftz">Your time zone</label><select id="ftz" name="tz"><option>Same as Cairo</option><option>One hour after Cairo</option><option>Two hours after Cairo</option><option>Three hours or more after Cairo</option><option>Not sure</option></select></div>
           <div class="f full"><label for="fmsg">Anything you would like to say (optional)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
@@ -956,6 +960,22 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
       cow.style.display=isOther?'flex':'none';
       co.required=isOther; if(!isOther)co.value='';
     });
+  }
+  /* price by country */
+  var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice');
+  if(cs&&pw&&pEl){
+    var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
+    var DEF=['USD',50,30,200];
+    var updP=function(){
+      var v=cs.value, r=PR[v];
+      if(!r){ if(!v||v===cs.getAttribute('data-other')) r=DEF; }
+      if(!r){pw.style.display='none';return;}
+      var t=pEl.getAttribute('data-la')+' '+r[1]+' '+r[0];
+      if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+r[2]+' '+r[0];
+      if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+r[3]+' '+r[0];
+      pEl.textContent=t; pw.style.display='block';
+    };
+    cs.addEventListener('change',updP); updP();
   }
   /* quiz */
   var qz=d.getElementById('quiz');
