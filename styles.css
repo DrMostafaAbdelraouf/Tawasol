@@ -635,13 +635,13 @@ section[id]{scroll-margin-top:96px}
 /* ===== branches ===== */
 .branches{background:#fff}
 .branch-grid{display:grid;gap:16px;align-items:stretch}
-.branch{background:var(--mist);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column}
+.branch{background:var(--mist);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;justify-content:center}
 .branch-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-bottom:14px}
 .branch h3{font-size:1.12rem;color:var(--navy-ink);margin-bottom:12px}
 .branch-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .branch-list li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:600;color:var(--navy)}
 .branch-addr{margin:10px 0 0;font-size:.9rem;font-weight:600;color:var(--navy);line-height:1.65}
-.branch-note{margin:auto 0 0;padding-top:14px;font-size:.84rem;color:var(--muted)}
+.branch-note{margin:14px 0 0;font-size:.84rem;color:var(--muted)}
 .branches-note{margin:18px 0 0;font-size:.88rem;color:var(--muted);text-align:center}
 .branches-line{margin:14px 0 0;font-size:.86rem;color:var(--muted)}
 .branches-line strong{color:var(--navy-ink);font-weight:800}
