@@ -646,7 +646,7 @@ section[id]{scroll-margin-top:96px}
 .branches-line{margin:14px 0 0;font-size:.86rem;color:var(--muted)}
 .branches-line strong{color:var(--navy-ink);font-weight:800}
 @media (min-width:600px){.branch-grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:900px){.branch-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
+@media (min-width:900px){.branch-grid{grid-template-columns:repeat(6,1fr);gap:20px}.branch{grid-column:span 2}.branch:nth-child(4),.branch:nth-child(5){grid-column:span 3}}
 
 /* ===== real photos: reception gallery ===== */
 .reception-gallery{display:grid;gap:14px}
