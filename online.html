@@ -399,6 +399,11 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
 .cur-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
 html[data-cur="eg"] .cur-intl{display:none!important}
 html[data-cur="intl"] .cur-eg{display:none!important}
+.cur-note{margin:14px 0 0;font-size:.9rem;line-height:1.75;color:var(--muted);max-width:660px}
+.cur-note a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.form-err{margin:0;font-size:.82rem;color:#B3261E;display:none}
+.form-err.on{display:block}
+.f input.bad{border-color:#B3261E}
 .pcard .cur-last{margin-bottom:18px}</style>
 </head>
 <body data-lang="ar">
@@ -526,6 +531,7 @@ html[data-cur="intl"] .cur-eg{display:none!important}
 <section class="sec price" id="book"><div class="wrap">
   <span class="eyebrow">الأسعار والحجز</span><h2 class="sec-h">إيه اللي هتدفعه بالظبط</h2><p class="sec-sub"><span class="cur-eg">التقييم في مصر ٤٠٠ جنيه، الجلسة ٣٠٠ جنيه، والبرنامج الأسري ١٢٠٠ جنيه شهريًا.</span><span class="cur-intl">بره مصر: التقييم ٥٠ دولار، الجلسة ٣٠ دولار، والبرنامج الأسري ١٢٠ دولار شهريًا — وكل دولة بتشوف سعرها بعملتها في فورم الحجز.</span></p>
   <div class="cur-switch" role="group" aria-label="العملة"><button type="button" class="cur-btn" data-cur-btn="eg" aria-pressed="true">مصر</button><button type="button" class="cur-btn" data-cur-btn="intl" aria-pressed="false">بره مصر</button></div>
+  <p class="cur-note" id="curNote" hidden>أسعار مصر للحجز من داخل مصر. لو إنت مصري وبتقيم بره مصر، <a href="https://wa.me/201004170404" target="_blank" rel="noopener">كلمني على واتساب</a>.</p>
   <div class="cards">
       <article class="pcard hi"><span class="tag">الأنسب للبداية</span><h3>تقييم أونلاين</h3><p>أول خطوة — بنشوف الحالة ونحدد خطة العلاج. جلسة فيديو، وبرنامج علاجي مكتوب + جلسة شرح.</p>
         <div class="amount cur-eg cur-last"><b>٤٠٠</b> <small>جنيه</small></div><div class="amount cur-intl cur-last"><b>٥٠</b> <small>دولار</small></div>
@@ -545,10 +551,10 @@ html[data-cur="intl"] .cur-eg{display:none!important}
       <form id="bookForm" data-action="https://script.google.com/macros/s/AKfycbxGjnzQwgDuSx5koNV5fqrKUM-lh4kJLGZRqVxUddAg5hMyy1EOi07R9UV_PRCpfpgY/exec" data-wa="https://wa.me/201001369000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86." data-lang="ar"
             data-k-time="الوقت" data-k-type="النوع" data-k-name="الاسم" data-k-phone="الموبايل"
             data-k-age="السن" data-k-branch="الفرع" data-k-country="الدولة" data-k-msg="الرسالة"
-            data-k-lang="اللغة" data-k-page="الصفحة">
+            data-k-ip="الدولة من الـIP" data-k-lang="اللغة" data-k-page="الصفحة">
         <div class="fields">
           <div class="f"><label for="fname">اسمك</label><input id="fname" name="name" required autocomplete="name"></div>
-          <div class="f"><label for="fphone">رقمك على واتساب</label><input id="fphone" name="phone" required inputmode="tel" dir="ltr"></div>
+          <div class="f"><label for="fphone">رقمك على واتساب</label><input id="fphone" name="phone" required inputmode="tel" dir="ltr"><p class="form-err" id="phoneErr">أسعار مصر محتاجة رقم موبايل مصري.</p></div>
           <div class="f"><label for="fage">سن الحالة</label><input id="fage" name="age" inputmode="numeric"></div>
           <div class="f"><label for="ftype">نوع الحجز</label><select id="ftype" name="type"><option>تقييم أونلاين</option><option>جلسة متابعة</option><option>برنامج أسري</option><option>سؤال قبل الحجز</option></select></div>
           <div class="f"><label for="fbranch">الفرع</label><select id="fbranch" name="branch"><option value="">—</option><option value="قنا">قنا</option><option value="دشنا">دشنا</option><option value="قوص">قوص</option><option value="الغردقة">الغردقة</option><option value="القاهرة">القاهرة</option></select></div>
@@ -749,11 +755,26 @@ html[data-cur="intl"] .cur-eg{display:none!important}
   /* form */
   var f=d.getElementById('bookForm');
   if(f){
+    function egMobile(v){
+      var s=String(v||'').replace(/\D/g,'');
+      if(s.slice(0,4)==='0020'){s='0'+s.slice(4);}
+      else if(s.length>11&&s.slice(0,2)==='20'){s='0'+s.slice(2);}
+      return /^01[0125][0-9]{8}$/.test(s);
+    }
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
       var g=function(k){var el=f.querySelector('[name="'+k+'"]');return el?el.value.trim():'';};
       var country=g('country');
       if(country===f.querySelector('[name="country"]').getAttribute('data-other'))country=g('countryOther');
+      var ipc=(window.twIPCountry&&window.twIPCountry())||'';
+      var ipLine=ipc?('\n'+f.getAttribute('data-k-ip')+': '+ipc):'';
+      var phEl=f.querySelector('[name="phone"]'), peEl=d.getElementById('phoneErr');
+      if(d.documentElement.getAttribute('data-cur')==='eg'&&!egMobile(g('phone'))){
+        if(peEl){peEl.classList.add('on');}
+        if(phEl){phEl.classList.add('bad');phEl.setAttribute('aria-invalid','true');phEl.focus();}
+        var okEl=d.getElementById('formOk'); if(okEl){okEl.classList.remove('on');}
+        return;
+      }
       var now=new Date();
       var stamp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
       var payload={};
@@ -764,6 +785,7 @@ html[data-cur="intl"] .cur-eg{display:none!important}
       payload[f.getAttribute('data-k-age')]=g('age');
       payload[f.getAttribute('data-k-branch')]=g('branch');
       payload[f.getAttribute('data-k-country')]=country;
+      payload[f.getAttribute('data-k-ip')]=ipc;
       payload[f.getAttribute('data-k-msg')]=g('msg');
       payload[f.getAttribute('data-k-lang')]=f.getAttribute('data-lang');
       payload[f.getAttribute('data-k-page')]=location.pathname;
@@ -772,9 +794,14 @@ html[data-cur="intl"] .cur-eg{display:none!important}
       }catch(e){}
       var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent(
         'الاسم: '+g('name')+'\nالموبايل: '+g('phone')+'\nالسن: '+g('age')+'\nنوع الحجز: '+g('type')+
-        '\nالفرع: '+g('branch')+'\nالدولة: '+country+'\nالتوقيت: '+g('tz')+'\nملاحظات: '+g('msg'));
+        '\nالفرع: '+g('branch')+'\nالدولة: '+country+ipLine+'\nالتوقيت: '+g('tz')+'\nملاحظات: '+g('msg'));
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
+    });
+    var phIn=f.querySelector('[name="phone"]'), peIn=d.getElementById('phoneErr');
+    if(phIn)phIn.addEventListener('input',function(){
+      phIn.classList.remove('bad'); phIn.removeAttribute('aria-invalid');
+      if(peIn){peIn.classList.remove('on');}
     });
   }
   /* year */
@@ -786,6 +813,11 @@ html[data-cur="intl"] .cur-eg{display:none!important}
 (function(){
   var h=document.documentElement, sw=document.querySelector('.cur-switch');
   if(!sw)return;
+  var note=document.getElementById('curNote'), ipCC=null, touched=false;
+  function syncNote(){
+    if(note){note.hidden=!(ipCC&&ipCC!=='EG'&&h.getAttribute('data-cur')==='eg');}
+  }
+  window.twIPCountry=function(){return ipCC||'';};
   function apply(c,fromUser){
     h.setAttribute('data-cur',c);
     [].forEach.call(sw.querySelectorAll('.cur-btn'),function(b){
@@ -798,10 +830,11 @@ html[data-cur="intl"] .cur-eg{display:none!important}
       else if(other){cs.value=other;}
       cs.dispatchEvent(new Event('change'));
     }
+    syncNote();
   }
   sw.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('.cur-btn'):null; if(!b)return;
-    apply(b.getAttribute('data-cur-btn'),true);
+    touched=true; apply(b.getAttribute('data-cur-btn'),true);
   });
   var eg=true;
   try{
@@ -810,6 +843,30 @@ html[data-cur="intl"] .cur-eg{display:none!important}
     if(tz){eg=/Cairo/i.test(tz);} else if(lg){eg=/^ar[-_]eg/i.test(lg);}
   }catch(err){eg=true;}
   apply(eg?'eg':'intl',eg);
+  /* country by IP: refines the default above; any failure leaves it exactly as it was */
+  var KEY='tw_ip_cc', cached=null;
+  try{cached=sessionStorage.getItem(KEY);}catch(e){}
+  function settle(cc){
+    ipCC=cc||null;
+    try{sessionStorage.setItem(KEY,cc||'');}catch(e){}
+    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);} else {syncNote();}
+  }
+  if(cached!==null){
+    ipCC=cached||null;
+    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);}
+    return;
+  }
+  var done=false, ctl=(window.AbortController?new AbortController():null);
+  var tm=setTimeout(function(){ if(ctl){try{ctl.abort();}catch(e){}} finish(null); },2500);
+  function finish(cc){if(done)return; done=true; clearTimeout(tm); settle(cc);}
+  var urls=['https://api.country.is/','https://get.geojs.io/v1/ip/country.json'];
+  (function step(i){
+    if(i>=urls.length){finish(null);return;}
+    fetch(urls[i],ctl?{signal:ctl.signal}:{}).then(function(r){return r.json();}).then(function(j){
+      var cc=String((j&&(j.country||j.country_code))||'').toUpperCase();
+      if(/^[A-Z]{2}$/.test(cc)){finish(cc);} else {step(i+1);}
+    }).catch(function(){step(i+1);});
+  })(0);
 })();
 </script>
 </body></html>
