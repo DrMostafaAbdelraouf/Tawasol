@@ -42,11 +42,16 @@ function doPost(e) {
   var ss = spreadsheet_();
   var tz = ss.getSpreadsheetTimeZone() || 'Africa/Cairo';
   var tab = ss.getSheetByName(TABS[kind].name) || ss.insertSheet(TABS[kind].name);
-  header_(tab, TABS[kind].cols);
+  var head = header_(tab, TABS[kind].cols);
 
-  var row = (kind === 'booking')
-    ? [stamp_(tz), 'حجز', p.name, p.phone, p.age, p.bookingType, p.branch, country_(p), p.message, p.lang, p.page]
-    : [stamp_(tz), 'تدريب', p.name, p.phone, p.residence, p.qualification, p.gradYear, p.role, p.specialty, p.trainingMode, p.lang, p.page];
+  var vals = (kind === 'booking')
+    ? {'الوقت': stamp_(tz), 'النوع': 'حجز', 'الاسم': p.name, 'الموبايل': p.phone, 'السن': p.age,
+       'نوع الحجز': p.bookingType, 'الفرع': p.branch, 'الدولة': country_(p), 'الرسالة': p.message,
+       'اللغة': p.lang, 'الصفحة': p.page}
+    : {'الوقت': stamp_(tz), 'النوع': 'تدريب', 'الاسم': p.name, 'الموبايل': p.phone, 'محل الإقامة': p.residence,
+       'المؤهل الدراسي': p.qualification, 'سنة التخرج': p.gradYear, 'الصفة': p.role, 'التخصص': p.specialty,
+       'طريقة التدريب': p.trainingMode, 'اللغة': p.lang, 'الصفحة': p.page};
+  var row = head.map(function(h){ return vals[h] === undefined || vals[h] === null ? '' : vals[h]; });
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -56,7 +61,7 @@ function doPost(e) {
     lock.releaseLock();
   }
 
-  if (NOTIFY) notify_(kind, row);
+  if (NOTIFY) notify_(kind, head, row);
   return ContentService.createTextOutput('ok');
 }
 
@@ -92,15 +97,31 @@ function spreadsheet_() {
 }
 
 function header_(tab, cols) {
-  if (tab.getLastRow() > 0) return;
-  tab.appendRow(cols);
-  tab.getRange(1, 1, 1, cols.length).setFontWeight('bold').setBackground('#1E3C78').setFontColor('#FFFFFF');
-  tab.setFrozenRows(1);
-  var phone = cols.indexOf('الموبايل') + 1;
+  if (tab.getLastRow() === 0) {
+    tab.appendRow(cols);
+    tab.getRange(1, 1, 1, cols.length).setFontWeight('bold').setBackground('#1E3C78').setFontColor('#FFFFFF');
+    tab.setFrozenRows(1);
+  } else {
+    // الشيت موجود بالفعل: نضيف أي عمود ناقص في آخر الشيت، من غير ما نلمس البيانات القديمة
+    var lastCol = tab.getLastColumn();
+    var head0 = lastCol > 0
+      ? tab.getRange(1, 1, 1, lastCol).getValues()[0].map(function(v){ return String(v).trim(); })
+      : [];
+    var missing = cols.filter(function(c){ return head0.indexOf(c) === -1; });
+    if (missing.length) {
+      tab.getRange(1, head0.length + 1, 1, missing.length).setValues([missing]);
+      tab.getRange(1, head0.length + 1, 1, missing.length)
+        .setFontWeight('bold').setBackground('#1E3C78').setFontColor('#FFFFFF');
+    }
+  }
+  var last = tab.getLastColumn();
+  var head = tab.getRange(1, 1, 1, last).getValues()[0].map(function(v){ return String(v).trim(); });
+  var phone = head.indexOf('الموبايل') + 1;
   if (phone > 0 && tab.getMaxRows() > 1) {
     tab.getRange(2, phone, tab.getMaxRows() - 1, 1).setNumberFormat('@');  // الموبايل يفضل نص بصفر في الأول
   }
-  tab.autoResizeColumns(1, cols.length);
+  tab.autoResizeColumns(1, head.length);
+  return head;
 }
 
 function stamp_(tz) {
@@ -108,16 +129,17 @@ function stamp_(tz) {
 }
 
 function country_(p) {
-  var c = p.country || '';
-  if (c === 'دولة أخرى') c = String(p.countryOther || '').trim() || 'دولة أخرى';
+  var c = String(p.country || '').trim();
+  if (c === 'دولة أخرى' || c === 'دولة تانية' || c === 'خارج مصر') {
+    c = String(p.countryOther || '').trim() || 'دولة أخرى';
+  }
   return c;
 }
 
-function notify_(kind, row) {
+function notify_(kind, cols, row) {
   try {
     var email = Session.getEffectiveUser().getEmail();
     if (!email) return;
-    var cols = TABS[kind].cols;
     var lines = [];
     for (var i = 0; i < cols.length; i++) {
       if (String(row[i] || '').trim()) lines.push(cols[i] + ': ' + row[i]);
