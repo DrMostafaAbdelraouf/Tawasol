@@ -521,9 +521,9 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
   <div class="cards">
       <article class="pcard hi"><span class="tag">الأنسب للبداية</span><h3>تقييم أونلاين</h3><p>أول خطوة — بنشوف الحالة ونحدد خطة العلاج. جلسة فيديو، وبرنامج علاجي مكتوب + جلسة شرح.</p><div class="amount"><b>٤٠٠</b> <small>جنيه</small></div><p class="price-intl">بره مصر: ٥٠ دولار</p>
         <a class="btn btn-gold btn-sm" href="#book">احجز تقييم</a></article>
-      <article class="pcard"><h3>جلسة متابعة</h3><p>أراجع معاك التقدم، وأعدل الخطة والبرنامج المنزلي.</p><div class="amount"><b>٣٠</b> <small>دولار</small></div><p class="price-intl">بره مصر</p><p class="price-intl">أو باكدج ٨ جلسات — ٢٠٠ دولار</p>
+      <article class="pcard"><h3>جلسة متابعة</h3><p>أراجع معاك التقدم، وأعدل الخطة والبرنامج المنزلي.</p><div class="amount"><b>٣٠</b> <small>دولار</small></div><p class="price-intl">بره مصر: ٣٠ دولار — وفي مصر: ٣٠٠ جنيه</p><p class="price-intl">أو باكدج ٨ جلسات — ٢٠٠ دولار</p>
         <a class="btn btn-line btn-sm" href="#book">احجز متابعة</a></article>
-      <article class="pcard"><h3>برنامج أسري شهري</h3><p>٤ جلسات شهرياً للأسرة — جلسة كل أسبوع. إرشادات وأساليب شغل بيتنفذوا في البيت، ومراجعة اللي اتنفذ.</p><p class="price-intl">متابعة واتساب يومية</p><div class="amount"><b>١٢٠</b> <small>دولار / شهر</small></div><p class="price-intl">بره مصر ١٢٠ دولار شهريًا — وفي مصر ١٠٠٠ جنيه شهريًا</p><p class="price-intl">٣ شهور مقدماً = الشهر الرابع هدية (٣٦٠ دولار)</p>
+      <article class="pcard"><h3>برنامج أسري شهري</h3><p>٤ جلسات شهرياً للأسرة — جلسة كل أسبوع. إرشادات وأساليب شغل بيتنفذوا في البيت، ومراجعة اللي اتنفذ.</p><p class="price-intl">متابعة واتساب يومية</p><div class="amount"><b>١٢٠</b> <small>دولار / شهر</small></div><p class="price-intl">بره مصر ١٢٠ دولار شهريًا — وفي مصر ١٢٠٠ جنيه شهريًا</p><p class="price-intl">٣ شهور مقدماً = الشهر الرابع هدية (٣٦٠ دولار بره مصر — ٣٦٠٠ جنيه في مصر)</p>
         <a class="btn btn-line btn-sm" href="#book">احجز البرنامج</a></article></div>
   <p class="price-note">البرنامج بيتحجز بعد التقييم، مش بدل التقييم.</p>
   <p class="price-note">متابعة واتساب: ابعت أسئلتك وقت ما تحب — الرد مرة واحدة يومياً في رسالة مجمعة (الجمعة إجازة).</p>
@@ -688,9 +688,9 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
   /* price by country + booking type */
   var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice'), tyS=d.getElementById('ftype');
   if(cs&&pw&&pEl){
-    var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
+    var PR={'مصر':['EGP',400,300],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
     var DEF=['USD',50,30,200];
-    var PRG={'مصر':['EGP',1000],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
+    var PRG={'مصر':['EGP',1200],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
     var PRGDEF=['USD',120];
     var updP=function(){
       var v=cs.value, other=cs.getAttribute('data-other');

@@ -546,9 +546,9 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
   <div class="cards">
       <article class="pcard hi"><span class="tag">Лучший старт</span><h3>Онлайн-обследование</h3><p>Первый шаг — смотрим случай и определяем план работы. Видеосессия, письменная программа работы и занятие с объяснением.</p><div class="amount"><b>400</b> <small>EGP</small></div><p class="price-intl">За пределами Египта: $50</p>
         <a class="btn btn-gold btn-sm" href="#book">Записаться на обследование</a></article>
-      <article class="pcard"><h3>Повторная консультация</h3><p>Вместе с вами проверяю прогресс и корректирую план и домашнюю программу.</p><div class="amount"><b>30</b> <small>USD</small></div><p class="price-intl">За пределами Египта</p><p class="price-intl">Или пакет из 8 занятий — $200</p>
+      <article class="pcard"><h3>Повторная консультация</h3><p>Вместе с вами проверяю прогресс и корректирую план и домашнюю программу.</p><div class="amount"><b>30</b> <small>USD</small></div><p class="price-intl">За пределами Египта: $30 — в Египте: 300 EGP</p><p class="price-intl">Или пакет из 8 занятий — $200</p>
         <a class="btn btn-line btn-sm" href="#book">Записаться на повторную</a></article>
-      <article class="pcard"><h3>Месячная программа для семьи</h3><p>Четыре занятия в месяц для семьи, одно в неделю: рекомендации и приёмы для работы дома, плюс разбор того, что уже применяется.</p><p class="price-intl">Ежедневная поддержка в WhatsApp</p><div class="amount"><b>$120</b> <small>/ месяц</small></div><p class="price-intl">За пределами Египта — $120 в месяц, в Египте — 1 000 EGP в месяц</p><p class="price-intl">Оплата за три месяца вперёд — четвёртый бесплатно ($360)</p>
+      <article class="pcard"><h3>Месячная программа для семьи</h3><p>Четыре занятия в месяц для семьи, одно в неделю: рекомендации и приёмы для работы дома, плюс разбор того, что уже применяется.</p><p class="price-intl">Ежедневная поддержка в WhatsApp</p><div class="amount"><b>$120</b> <small>/ месяц</small></div><p class="price-intl">За пределами Египта — $120 в месяц, в Египте — 1 200 EGP в месяц</p><p class="price-intl">Оплата за три месяца вперёд — четвёртый бесплатно ($360 за пределами Египта — 3 600 EGP в Египте)</p>
         <a class="btn btn-line btn-sm" href="#book">Записаться на программу</a></article></div>
   <p class="price-note">Программа оформляется после обследования, а не вместо него.</p>
   <p class="price-note">Поддержка в WhatsApp: пишите в любое время — один сводный ответ в день (пятница — выходной).</p>
@@ -713,9 +713,9 @@ html.js .rv{opacity:0;transform:translateY(12px);transition:opacity .42s var(--e
   /* price by country + booking type */
   var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice'), tyS=d.getElementById('ftype');
   if(cs&&pw&&pEl){
-    var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
+    var PR={'مصر':['EGP',400,300],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
     var DEF=['USD',50,30,200];
-    var PRG={'مصر':['EGP',1000],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
+    var PRG={'مصر':['EGP',1200],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
     var PRGDEF=['USD',120];
     var updP=function(){
       var v=cs.value, other=cs.getAttribute('data-other');
