@@ -66,18 +66,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ---------- header ---------- */
 .hd{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.82);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line-d)}
 .hd-in{position:relative;display:flex;align-items:center;gap:22px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:0 1 auto;min-width:0}
 .brand img{width:38px;height:38px;border-radius:50%}
-.brand b{display:block;font-size:.92rem;font-weight:800;line-height:1.25}
-.brand span{display:block;font-size:.72rem;color:var(--muted-d);line-height:1.3}
+.brand>span{min-width:0;overflow:hidden}
+.brand b{display:block;font-size:.92rem;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{display:block;font-size:.72rem;color:var(--muted-d);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{display:flex;gap:22px;margin-inline-start:auto}
 .nav a{color:#C6D0E0;text-decoration:none;font-size:.94rem;font-weight:600;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav a:hover{color:#fff;border-color:var(--gold)}
-.langs{display:flex;gap:6px}
+.langs{display:flex;gap:6px;flex:0 0 auto}
 .langs a{font-size:.78rem;font-weight:700;color:#9FAABD;text-decoration:none;padding:5px 9px;border-radius:999px;border:1px solid transparent}
 .langs a[aria-current]{color:var(--gold);border-color:rgba(214,181,102,.5)}
 .hd .btn{padding:11px 20px;font-size:.9rem}
-.menu{display:none;background:none;border:1px solid var(--line-d);border-radius:10px;width:42px;height:40px;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.menu{flex:0 0 auto;display:none;background:none;border:1px solid var(--line-d);border-radius:10px;width:42px;height:40px;color:#fff;cursor:pointer;align-items:center;justify-content:center}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:15px 28px;font-weight:800;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
@@ -270,6 +271,11 @@ body[data-lang="ar"] .ft-social span{letter-spacing:0;text-transform:none}
 }
 @media (max-width:600px){
   body{font-size:16px}
+  .hd-in{gap:8px;padding-inline:16px}
+  .brand img{width:34px;height:34px}
+  .brand b{font-size:.82rem}
+  .brand span{font-size:.64rem}
+  .langs a{padding:4px 6px;font-size:.7rem}
   .grid-cards{grid-template-columns:1fr}
   .frow2{grid-template-columns:1fr}
   .ft-grid{grid-template-columns:1fr}
