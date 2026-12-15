@@ -164,9 +164,7 @@ dialog.lb .x{position:absolute;top:10px;inset-inline-end:10px;background:rgba(25
 
 /* pricing + form */
 .price{background:#fff;border-block:1px solid var(--line)}
-.cur{display:inline-flex;gap:4px;background:#EFEBE1;border-radius:999px;padding:4px;margin-top:20px}
-.cur button{border:0;background:none;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.85rem;color:var(--muted);cursor:pointer;font-family:inherit}
-.cur button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.price-intl{margin-top:8px;font-size:.86rem;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .pcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
 .pcard.hi{border-color:var(--gold);background:#fff;box-shadow:0 22px 50px -34px rgba(11,18,32,.45)}
@@ -409,9 +407,8 @@ html.js .rv.in{transform:none}
 
 <section class="sec price" id="book"><div class="wrap">
   <span class="eyebrow">الأسعار والحجز</span><h2 class="sec-h">تقييم أونلاين</h2><p class="sec-sub">الأسعار واضحة، والسعر بيتأكد معاك على واتساب قبل الجلسة.</p>
-  <div class="cur" role="group" aria-label="العملة"><button type="button" data-cur="EGP" aria-pressed="true">EGP</button><button type="button" data-cur="SAR" aria-pressed="false">SAR</button><button type="button" data-cur="AED" aria-pressed="false">AED</button><button type="button" data-cur="USD" aria-pressed="false">USD</button></div>
   <div class="cards">
-      <article class="pcard hi"><span class="tag">الأنسب للبداية</span><h3>تقييم أونلاين</h3><p>جلسة تقييم بالفيديو + تقرير مكتوب + خطة.</p><div class="amount"><span class="pv" data-egp="400" data-sar="30" data-aed="29" data-usd="8">400</span> <small class="cu">EGP</small></div>
+      <article class="pcard hi"><span class="tag">الأنسب للبداية</span><h3>تقييم أونلاين</h3><p>جلسة تقييم بالفيديو + خطة علاجية.</p><div class="amount"><b>400</b> <small>EGP</small></div><p class="price-intl">برّه مصر: السعر بيتأكد على واتساب</p>
         <a class="btn btn-gold btn-sm" href="#book">احجز تقييم</a></article>
       <article class="pcard"><h3>جلسة متابعة</h3><p>مراجعة التقدم وتعديل الخطة والبرنامج المنزلي.</p><div class="amount"><small>حسب الخطة</small></div>
         <a class="btn btn-line btn-sm" href="#book">احجز تقييم</a></article>
@@ -443,7 +440,7 @@ html.js .rv.in{transform:none}
     </div>
     <div class="side rv">
       <h3>تعرف إيه بالظبط</h3>
-      <ul class="trust-list"><li><span class="ic">✓</span><div><b>تقرير مكتوب</b><span>بعد التقييم بتاخد تقرير مكتوب فيه نوع الاضطراب والخطة.</span></div></li><li><span class="ic">✓</span><div><b>مدة الجلسة</b><span>جلسة التقييم ٤٥–٦٠ دقيقة، وجلسة المتابعة أقصر.</span></div></li><li><span class="ic">✓</span><div><b>إلغاء واسترجاع</b><span>لو محتاج تلغي، بلغني قبل الميعاد بـ٢٤ ساعة.</span></div></li><li><span class="ic">✓</span><div><b>مش تشخيص طبي</b><span>التقييم أونلاين بيحدد الاضطراب والخطة، ومش بديل عن فحص طبي.</span></div></li></ul>
+      <ul class="trust-list"><li><span class="ic">✓</span><div><b>مش تشخيص طبي</b><span>التقييم أونلاين بيحدد الاضطراب والخطة، ومش بديل عن فحص طبي.</span></div></li><li><span class="ic">✓</span><div><b>التفاصيل قبل الحجز</b><span>مدة الجلسة والتسليمات بتتأكد على واتساب قبل الحجز.</span></div></li><li><span class="ic">✓</span><div><b>مفيش دفع على الموقع</b><span>مفيش أي دفع على الموقع؛ الدفع بيتفق عليه على واتساب.</span></div></li></ul>
     </div>
   </div>
 </div></section>
@@ -547,17 +544,6 @@ html.js .rv.in{transform:none}
     lb.addEventListener('click',function(ev){if(ev.target===lb)lb.close();});
     var x=lb.querySelector('.x'); if(x)x.addEventListener('click',function(){lb.close();});
   }
-  /* currency */
-  var curBtns=[].slice.call(d.querySelectorAll('.cur button'));
-  function setCur(c){
-    curBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cur')===c?'true':'false');});
-    [].forEach.call(d.querySelectorAll('.pv'),function(p){
-      var v=p.getAttribute('data-'+c.toLowerCase());
-      p.textContent=Number(v).toLocaleString('en-US');
-      var u=p.parentNode.querySelector('.cu'); if(u)u.textContent=c;
-    });
-  }
-  curBtns.forEach(function(b){b.addEventListener('click',function(){setCur(b.getAttribute('data-cur'));});});
   /* country other */
   var cs=d.getElementById('country'), co=d.getElementById('countryOther'), cow=d.getElementById('countryOtherWrap');
   if(cs&&co){
