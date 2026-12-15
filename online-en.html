@@ -369,9 +369,9 @@ body[data-lang="en"] .btag,body[data-lang="ru"] .btag,
 body[data-lang="en"] .gcap,body[data-lang="ru"] .gcap,
 body[data-lang="en"] .cover,body[data-lang="ru"] .cover,
 body[data-lang="en"] .auth b,body[data-lang="ru"] .auth b{font-family:var(--mono)}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow{display:inline-block;font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.8rem}
-.eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.55}
+.eyebrow::before{content:"";display:inline-block;vertical-align:middle;width:24px;height:1px;background:currentColor;opacity:.55;margin-inline-end:9px}
 .sec{padding-block:clamp(56px,7vw,96px)}
 .sec--dense{padding-block:clamp(44px,5vw,64px)}
 .sec-h{margin-block:12px 0;max-width:26ch}
