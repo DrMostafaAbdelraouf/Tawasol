@@ -713,11 +713,15 @@ section[id]{scroll-margin-top:96px}
 
 /* ===== continuing education and certificates ===== */
 .ce{background:var(--mist);padding-block:48px}
-.ce-list{list-style:none;margin:0;padding:0;max-width:760px}
-.ce-list li{position:relative;padding:11px 0 11px 24px;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:600;color:var(--navy);line-height:1.55}
-.ce-list li:last-child{border-bottom:0}
-.ce-list li::before{content:"";position:absolute;left:2px;top:1.15em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.ce-note{margin:14px 0 0;max-width:760px;font-size:.82rem;line-height:1.7;color:var(--muted)}
+.cert-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cert-link{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:inherit;transition:border-color .15s ease,box-shadow .15s ease}
+.cert-link:hover{border-color:var(--gold);box-shadow:var(--shadow-sm)}
+.cert-ico{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--mist);border:1px solid var(--line);display:grid;place-items:center;color:var(--navy)}
+.cert-body{display:block;min-width:0}
+.cert-title{display:block;font-size:.95rem;font-weight:700;color:var(--navy);line-height:1.5;text-align:start}
+.cert-meta{display:block;margin-top:6px;font-size:.8rem;color:var(--muted);line-height:1.6}
+.cert-open{display:block;margin-top:7px;font-size:.8rem;font-weight:700;color:var(--gold-deep)}
+@media (min-width:900px){.cert-list{grid-template-columns:1fr 1fr;gap:14px}}
 
 /* ===== published research ===== */
 .research{margin-top:34px}
