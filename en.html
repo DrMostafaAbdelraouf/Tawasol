@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=23">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
@@ -2143,15 +2143,6 @@
   var box = document.getElementById('lightbox');
   if(!box) return;
   var big = box.querySelector('img');
-  var stage = box.querySelector('.lb-stage');
-  function rotated(){
-    return window.matchMedia('(max-width:599px) and (orientation:portrait)').matches;
-  }
-  function resetStage(){
-    if(!stage || !box.classList.contains('lb-cert') || !rotated()) return;
-    stage.scrollTop = 0;
-    stage.scrollLeft = 0;
-  }
   function open(src, alt, isCert){
     if(!src) return;
     big.src = src;
@@ -2160,9 +2151,6 @@
     box.classList.toggle('lb-cert', !!isCert);
     box.hidden = false;
     document.body.classList.add('lb-open');
-    if(big.complete) resetStage();
-    else big.addEventListener('load', resetStage, {once:true});
-    setTimeout(resetStage, 400);
     if(window.twLayer) window.twLayer.push(close);
   }
   function close(){
@@ -2187,7 +2175,6 @@
   big.addEventListener('click', function(e){
     if(!box.classList.contains('lb-cert')) return;
     e.stopPropagation();
-    if(rotated()) return; /* the rotated sheet already fills the screen: no zoom toggle */
     box.classList.toggle('lb-zoom');
   });
   box.addEventListener('click', close);
