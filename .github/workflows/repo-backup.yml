@@ -1,0 +1,44 @@
+# نسخة احتياطية أسبوعية للريبو كله (بكل الفروع والتاريخ) في مستودع خاص منفصل،
+# عشان أي تغيير غلط أو حذف للريبو مايضيّعش الموقع.
+name: نسخة احتياطية أسبوعية للريبو
+
+on:
+  schedule:
+    - cron: "0 3 * * 5" # كل جمعة 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الريبو بكل تاريخه
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: تجهيز مفتاح النسخ الاحتياطي
+        env:
+          BACKUP_SSH_KEY: ${{ secrets.BACKUP_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_SSH_KEY:-}" ]; then echo "BACKUP_SSH_KEY secret is missing"; exit 1; fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$BACKUP_SSH_KEY" > ~/.ssh/backup_key
+          chmod 600 ~/.ssh/backup_key
+
+      - name: دفع نسخة مطابقة للمستودع الاحتياطي
+        env:
+          GIT_SSH_COMMAND: ssh -i ~/.ssh/backup_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new
+        run: |
+          set -euo pipefail
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*' --prune --tags
+          git remote add backup git@github.com:DrMostafaAbdelraouf/Tawasol-backup.git
+          git push --prune backup 'refs/remotes/origin/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+          echo "backup done: $(git rev-parse --short origin/main)"
