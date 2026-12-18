@@ -1,0 +1,54 @@
+# مِرور الموقع إلى Netlify: كل دفعة على main بتتنشر كمان على نتليفاي،
+# عشان النسخة العامة على نتليفاي تفضل مطابقة لجيت هوب ومتتقادمش.
+name: مِرور الموقع إلى Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الريبو
+        uses: actions/checkout@v4
+
+      - name: تجهيز نسخة الموقع
+        run: |
+          set -euo pipefail
+          zip -qr /tmp/site.zip *.html articles assets styles.css sitemap.xml robots.txt videos.json videos.js occasions.js -x '*.DS_Store'
+          ls -lh /tmp/site.zip
+
+      - name: النشر على Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: d9148916-fceb-4e6c-8c4b-af9df3bd679b
+        run: |
+          set -euo pipefail
+          if [ -z "${NETLIFY_AUTH_TOKEN:-}" ]; then echo "NETLIFY_AUTH_TOKEN secret is missing"; exit 1; fi
+          resp=$(curl -sS -X POST \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            -H "Content-Type: application/zip" \
+            --data-binary @/tmp/site.zip \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID/deploys")
+          id=$(printf '%s' "$resp" | jq -r '.id // empty')
+          if [ -z "$id" ]; then echo "deploy failed: $resp"; exit 1; fi
+          echo "deploy id: $id"
+          for i in $(seq 1 40); do
+            st=$(curl -sS -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/deploys/$id" | jq -r '.state')
+            echo "state: $st"
+            case "$st" in
+              ready) echo "published: https://tawasol-centers.netlify.app"; exit 0 ;;
+              error) echo "deploy errored"; exit 1 ;;
+            esac
+            sleep 5
+          done
+          echo "deploy timed out"; exit 1
