@@ -1405,3 +1405,13 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 
 /* الصفحة الحالية في الهيدر: الزرار الذهبي بياخد إطار خفيف */
 .header-cta[aria-current="page"]{box-shadow:0 0 0 3px rgba(30,60,120,.18)}
+
+/* ===== شريط الثقة تحت الهيرو ===== */
+.trust-bar{background:#fff;border-top:1px solid #E7EDF7;border-bottom:1px solid #E7EDF7}
+.tb-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 0}
+.tb-item{display:flex;flex-direction:column;gap:3px;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none}
+.tb-item strong{font-size:.92rem;font-weight:800;color:var(--navy)}
+.tb-item span{font-size:.76rem;color:var(--muted);line-height:1.6}
+.tb-link{background:#F7FAFF;border:1px solid #E1EAF8}
+.tb-link:hover{border-color:var(--gold)}
+@media(max-width:760px){.tb-inner{grid-template-columns:repeat(2,1fr);gap:8px;padding:14px 0}.tb-item strong{font-size:.86rem}.tb-item span{font-size:.72rem}}
