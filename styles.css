@@ -975,6 +975,8 @@ section[id]{scroll-margin-top:96px}
 .online-card h2{color:#fff;font-size:clamp(1.3rem,3.6vw,1.85rem);margin:12px 0 8px;line-height:1.5}
 .online-card .eyebrow{color:var(--gold)}
 .online-card .eyebrow .dot{background:var(--gold)}
+.online-card .eyebrow .dot-live{animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.35}}
 .online-lead{color:rgba(255,255,255,.82);font-size:1rem;margin:0}
 .online-intro{color:#fff;font-weight:800;margin:0 0 12px;font-size:.98rem}
 .online-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
