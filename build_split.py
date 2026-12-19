@@ -40,7 +40,7 @@ def esc(s):
 
 LANGS = {
  'ar': dict(
-   src='index.html', home='index.html',
+   src='/tmp/src-index.html', home='index.html',
    pages={'about': 'about.html', 'services': 'services.html', 'branches': 'branches.html', 'booking': 'booking.html'},
    online='online.html',
    nav=[('index', '{home}', 'الرئيسية'), ('about', 'about.html', 'عن الدكتور'),
@@ -58,7 +58,7 @@ LANGS = {
      'booking': 'احجز موعدك — أرقام التواصل وواتساب | مراكز تواصل'},
  ),
  'en': dict(
-   src='en.html', home='en.html',
+   src='/tmp/src-en.html', home='en.html',
    pages={'about': 'about-en.html', 'services': 'services-en.html', 'branches': 'branches-en.html', 'booking': 'booking-en.html'},
    online='online-en.html',
    nav=[('index', '{home}', 'Home'), ('about', 'about-en.html', 'About the doctor'),
@@ -76,7 +76,7 @@ LANGS = {
      'booking': 'Book your appointment — phone numbers and WhatsApp | Tawasol Centers'},
  ),
  'ru': dict(
-   src='ru.html', home='ru.html',
+   src='/tmp/src-ru.html', home='ru.html',
    pages={'about': 'about-ru.html', 'services': 'services-ru.html', 'branches': 'branches-ru.html', 'booking': 'booking-ru.html'},
    online='online-ru.html',
    nav=[('index', '{home}', 'Главная'), ('about', 'about-ru.html', 'О докторе'),
@@ -177,7 +177,7 @@ def build(lang):
         body = body.replace('href="#booking"', 'href="%s"' % cfg['pages']['booking'])
         return body
 
-    hero = sec.get('class:hero', '')
+    hero = sec.get('top') or sec.get('class:hero', '')
     band = sec.get('class:booking-band', '')
     about, edu, ce = sec['about'], sec['education'], sec['ce']
     reception, rooms, services_b, conditions = sec['reception'], sec['rooms'], sec['services'], sec['conditions']
