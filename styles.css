@@ -445,6 +445,11 @@ body{padding-bottom:76px}
 .bio-list li:last-child{border-bottom:0;padding-bottom:0}
 .bio-list strong{font-weight:700}
 
+/* team */
+.team{margin-top:22px;border:2px dashed #D9DEE8;border-radius:18px;padding:16px 18px;background:#FCFCFD}
+.team-title{font-size:.82rem;font-weight:800;color:var(--muted);margin:0 0 10px}
+.team p{margin:0;font-size:.93rem;color:#3D4A63;line-height:1.85}
+
 /* ===== reception & assessment ===== */
 .reception{background:#fff}
 .steps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:14px}
