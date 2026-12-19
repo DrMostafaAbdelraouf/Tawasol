@@ -1188,6 +1188,12 @@ html.modal-open,body.modal-open{overflow:hidden}
 .thanks-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .thanks-attach{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:10px;justify-items:center}
 .thanks-attach p{font-size:.85rem;color:var(--muted);line-height:1.75;margin:0}
+/* ===== بلوك «إيه اللي هيحصل بعد كده» في صفحة الشكر ===== */
+.thanks-next{margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line);text-align:start}
+.thanks-next h2{font-size:1.02rem;color:var(--navy-ink);margin:0 0 12px}
+.thanks-next ol{margin:0;padding-inline-start:0;list-style:none;display:grid;gap:10px;counter-reset:tn}
+.thanks-next li{position:relative;padding-inline-start:34px;font-size:.9rem;color:var(--muted);line-height:1.75;counter-increment:tn}
+.thanks-next li::before{content:counter(tn);position:absolute;inset-inline-start:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:#7A5B12;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 .thanks-attach .btn{max-width:100%;white-space:normal;text-align:center}
 
 /* ===== language switch (AR <-> EN) ===== */

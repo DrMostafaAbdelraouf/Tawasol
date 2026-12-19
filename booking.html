@@ -241,6 +241,30 @@
             <label id="country-other-field" hidden>اسم الدولة
               <input type="text" name="countryOther" placeholder="اكتب اسم الدولة">
             </label>
+            <label>نوع الخدمة
+              <select name="serviceType">
+                <option value="">اختار نوع الخدمة</option>
+                <option>تخاطب</option>
+                <option>تعديل سلوك</option>
+                <option>تنمية مهارات</option>
+                <option>مش متأكد</option>
+              </select>
+            </label>
+            <fieldset class="bf-choice">
+              <legend>مين الحالة؟</legend>
+              <div class="bf-choice-row">
+                <label class="bf-opt"><input type="radio" name="caseType" value="طفل"><span>طفل</span></label>
+                <label class="bf-opt"><input type="radio" name="caseType" value="بالغ"><span>بالغ</span></label>
+              </div>
+            </fieldset>
+            <div class="bf-row bf-row-2">
+              <label>تاريخ مفضّل (اختياري)
+                <input type="date" name="prefDate">
+              </label>
+              <label>وقت مفضّل (اختياري)
+                <input type="time" name="prefTime">
+              </label>
+            </div>
             <label>الرسالة أو المشكلة
               <textarea name="message" rows="3" placeholder="اكتب الشكوى، وأي تفاصيل تحب تضيفها"></textarea>
             </label>
@@ -382,6 +406,10 @@
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة: ' + m);
+    if(d.get('serviceType')) lines.push('نوع الخدمة: ' + d.get('serviceType'));
+    if(d.get('caseType')) lines.push('الحالة: ' + d.get('caseType'));
+    var pd=(d.get('prefDate')||'').trim(), pt=(d.get('prefTime')||'').trim();
+    if(pd||pt) lines.push('ميعاد مفضّل: ' + (pd+' '+pt).trim());
     if(d.get('hasReports')) lines.push('معايا تقارير هبعتها هنا');
     return lines.join('\n');
   }

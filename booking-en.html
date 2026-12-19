@@ -241,6 +241,30 @@
             <label id="country-other-field" hidden>Country name
               <input type="text" name="countryOther" placeholder="Write the country name">
             </label>
+            <label>Service type
+              <select name="serviceType">
+                <option value="">Choose a service</option>
+                <option>Speech and language</option>
+                <option>Behavior modification</option>
+                <option>Skills development</option>
+                <option>Not sure</option>
+              </select>
+            </label>
+            <fieldset class="bf-choice">
+              <legend>Who is the case?</legend>
+              <div class="bf-choice-row">
+                <label class="bf-opt"><input type="radio" name="caseType" value="Child"><span>Child</span></label>
+                <label class="bf-opt"><input type="radio" name="caseType" value="Adult"><span>Adult</span></label>
+              </div>
+            </fieldset>
+            <div class="bf-row bf-row-2">
+              <label>Preferred date (optional)
+                <input type="date" name="prefDate">
+              </label>
+              <label>Preferred time (optional)
+                <input type="time" name="prefTime">
+              </label>
+            </div>
             <label>Message or problem
               <textarea name="message" rows="3" placeholder="Write the complaint, and any details you would like to add"></textarea>
             </label>
@@ -382,6 +406,10 @@
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('Message: ' + m);
+    if(d.get('serviceType')) lines.push('Service type: ' + d.get('serviceType'));
+    if(d.get('caseType')) lines.push('The case is: ' + d.get('caseType'));
+    var pd=(d.get('prefDate')||'').trim(), pt=(d.get('prefTime')||'').trim();
+    if(pd||pt) lines.push('Preferred time: ' + (pd+' '+pt).trim());
     if(d.get('hasReports')) lines.push('I have reports to send here.');
     return lines.join('\n');
   }

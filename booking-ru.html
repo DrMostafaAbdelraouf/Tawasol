@@ -241,6 +241,30 @@
             <label id="country-other-field" hidden>Название страны
               <input type="text" name="countryOther" placeholder="Укажите страну">
             </label>
+            <label>Тип услуги
+              <select name="serviceType">
+                <option value="">Выберите услугу</option>
+                <option>Логопедия и речь</option>
+                <option>Коррекция поведения</option>
+                <option>Развитие навыков</option>
+                <option>Не уверен(а)</option>
+              </select>
+            </label>
+            <fieldset class="bf-choice">
+              <legend>Кто пациент?</legend>
+              <div class="bf-choice-row">
+                <label class="bf-opt"><input type="radio" name="caseType" value="Ребёнок"><span>Ребёнок</span></label>
+                <label class="bf-opt"><input type="radio" name="caseType" value="Взрослый"><span>Взрослый</span></label>
+              </div>
+            </fieldset>
+            <div class="bf-row bf-row-2">
+              <label>Удобная дата (необязательно)
+                <input type="date" name="prefDate">
+              </label>
+              <label>Удобное время (необязательно)
+                <input type="time" name="prefTime">
+              </label>
+            </div>
             <label>Сообщение или проблема
               <textarea name="message" rows="3" placeholder="Опишите жалобу и любые подробности, которые хотите добавить"></textarea>
             </label>
@@ -383,6 +407,10 @@
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة / Сообщение: ' + m);
+    if(d.get('serviceType')) lines.push('نوع الخدمة / Тип услуги: ' + d.get('serviceType'));
+    if(d.get('caseType')) lines.push('الحالة / Кто пациент: ' + d.get('caseType'));
+    var pd=(d.get('prefDate')||'').trim(), pt=(d.get('prefTime')||'').trim();
+    if(pd||pt) lines.push('ميعاد مفضّل / Удобное время: ' + (pd+' '+pt).trim());
     if(d.get('hasReports')) lines.push('У меня есть заключения, пришлю их здесь.');
     return lines.join('\n');
   }
