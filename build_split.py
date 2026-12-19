@@ -9,16 +9,15 @@ def strip_tags(h):
     return re.sub(r'\s+', ' ', h).strip()
 
 def sections(html):
-    """يرجّع dict: مفتاح = id أو class، قيمة = بلوك <section> كامل."""
+    """يرجّع dict: مفتاح = id أو class، قيمة = بلوك <section> كامل (بدون تعليقات)."""
     out = {}
-    for m in re.finditer(r'(?:[ \t]*<!--.*?-->\s*)?<section\b[^>]*>.*?</section>', html, re.S):
-        blk = m.group(0)
-        tag = re.match(r'(?:[ \t]*<!--.*?-->\s*)?<section\b[^>]*>', blk, re.S).group(0)
-        mid = re.search(r'id="([^"]+)"', tag)
-        mcl = re.search(r'class="([^"]+)"', tag)
+    for m in re.finditer(r'<section\b([^>]*)>(.*?)</section>', html, re.S):
+        attrs = m.group(1)
+        mid = re.search(r'id="([^"]+)"', attrs)
+        mcl = re.search(r'class="([^"]+)"', attrs)
         key = mid.group(1) if mid else ('class:' + mcl.group(1).split()[0] if mcl else None)
         if key:
-            out[key] = blk.strip('\n')
+            out[key] = m.group(0)
     return out
 
 def first_para(block):
