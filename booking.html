@@ -244,6 +244,10 @@
             <label>الرسالة أو المشكلة
               <textarea name="message" rows="3" placeholder="اكتب الشكوى، وأي تفاصيل تحب تضيفها"></textarea>
             </label>
+            <div class="bf-attach">
+              <p class="bf-attach-title">مرفقات (اختياري)</p>
+              <p>معاك تقرير أو اختبار أو مقياس؟ بعد ما تبعت الطلب، ابعت الملفات على نفس محادثة واتساب.</p>
+            </div>
             <button class="btn btn-gold btn-block" type="button" id="booking-submit">ابعت الطلب</button>
             <p class="bf-note">بياناتك بتوصل للمركز، ومش بتظهر لحد تاني.</p>
           </form>
@@ -377,6 +381,7 @@
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة: ' + m);
+    lines.push('معايا تقارير هبعتها هنا');
     return lines.join('\n');
   }
   function waUrl(){

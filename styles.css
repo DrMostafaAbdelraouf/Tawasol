@@ -1139,6 +1139,9 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 }
 .booking-form textarea{resize:vertical;min-height:84px}
 .bf-note{font-size:.78rem;color:var(--muted);margin:0;text-align:center}
+.bf-attach{margin:16px 0 0;padding:13px 16px;border:1px dashed #D7E1F2;border-radius:14px;background:#F7FAFF;display:grid;gap:3px}
+.bf-attach .bf-attach-title{margin:0;font-size:.88rem;font-weight:800;color:var(--navy)}
+.bf-attach p{margin:0;font-size:.84rem;line-height:1.75;color:var(--muted)}
 .bf-hint{font-size:.8rem;color:var(--navy);background:#F3F7FF;border:1px solid #D8E3F6;border-radius:12px;padding:9px 12px;margin:0;text-align:center;line-height:1.7}
 /* ===== سطر «مستعجل؟» تحت فورم الحجز ===== */
 .booking-card > p.bf-quick{font-size:.82rem;color:var(--muted);margin:14px 0 0;text-align:center;line-height:1.8}
@@ -1177,6 +1180,9 @@ html.modal-open,body.modal-open{overflow:hidden}
 .thanks-card p{color:var(--muted);font-size:.96rem;line-height:1.8;margin:0 0 18px}
 .thanks-card .thanks-hint{font-size:.85rem;color:var(--navy);background:#F3F7FF;border:1px solid #D8E3F6;border-radius:12px;padding:10px 14px;margin:16px 0 0}
 .thanks-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.thanks-attach{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:10px;justify-items:center}
+.thanks-attach p{font-size:.85rem;color:var(--muted);line-height:1.75;margin:0}
+.thanks-attach .btn{max-width:100%;white-space:normal;text-align:center}
 
 /* ===== language switch (AR <-> EN) ===== */
 .lang-switch{
