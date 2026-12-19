@@ -737,6 +737,7 @@ section[id]{scroll-margin-top:96px}
 .cert-body{display:block;min-width:0}
 .cert-title{display:block;font-size:.95rem;font-weight:700;color:var(--navy);line-height:1.5;text-align:start}
 .cert-meta{display:block;margin-top:6px;font-size:.8rem;color:var(--muted);line-height:1.6}
+@media (max-width:640px){.cert-meta.cert-multi{font-size:.72rem;line-height:1.55}}
 .cert-open{display:block;margin-top:7px;font-size:.8rem;font-weight:700;color:var(--gold-deep)}
 @media (min-width:900px){.cert-list{grid-template-columns:1fr 1fr;gap:14px}.cert-list>li.cert-wide{grid-column:1/-1}}
 
