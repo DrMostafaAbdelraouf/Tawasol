@@ -969,8 +969,8 @@ section[id]{scroll-margin-top:96px}
 .online{background:#fff}
 .online-photo{position:relative;margin:0 0 28px;border-radius:22px;overflow:hidden;background:var(--mist);box-shadow:var(--shadow-sm);animation:photoPulse 2.2s ease-in-out infinite}
 @keyframes photoPulse{
-  0%,100%{box-shadow:var(--shadow-sm),0 0 0 2px rgba(255,246,229,.2),0 0 12px 2px rgba(255,246,229,.2)}
-  50%{box-shadow:var(--shadow-sm),0 0 0 5px rgba(255,246,229,.7),0 0 24px 6px rgba(255,246,229,.55)}
+  0%,100%{box-shadow:var(--shadow-sm),0 0 0 2px rgba(201,169,76,.25),0 0 18px 3px rgba(201,169,76,.25)}
+  50%{box-shadow:var(--shadow-sm),0 0 0 4px rgba(201,169,76,.6),0 0 22px 7px rgba(201,169,76,.55)}
 }
 /* ===== هالة «رنين» حوالين شاشة الموبايل في صورة الجلسة الأونلاين ===== */
 .online-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
