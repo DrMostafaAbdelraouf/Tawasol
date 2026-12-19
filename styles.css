@@ -1194,6 +1194,8 @@ html.modal-open,body.modal-open{overflow:hidden}
 .thanks-next ol{margin:0;padding-inline-start:0;list-style:none;display:grid;gap:10px;counter-reset:tn}
 .thanks-next li{position:relative;padding-inline-start:34px;font-size:.9rem;color:var(--muted);line-height:1.75;counter-increment:tn}
 .thanks-next li::before{content:counter(tn);position:absolute;inset-inline-start:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:#7A5B12;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.thanks-card .thanks-promise{display:inline-block;margin:0 auto 16px;padding:7px 16px;border-radius:999px;background:var(--gold-soft);color:#7A5B12;font-size:.86rem;font-weight:800;line-height:1.6}
+.thanks-next .thanks-next-note{margin:14px 0 0;font-size:.88rem;font-weight:800;color:var(--navy)}
 .thanks-attach .btn{max-width:100%;white-space:normal;text-align:center}
 
 /* ===== language switch (AR <-> EN) ===== */
