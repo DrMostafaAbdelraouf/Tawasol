@@ -1386,3 +1386,23 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .vid-more{margin:20px 0 0;text-align:center}
 .vid-more a{font-size:.9rem;font-weight:800;color:var(--navy);text-decoration:none}
 .vid-more a:hover{text-decoration:underline}
+
+
+/* الهيدر: تصغير بسيط للمسافات وحجم خط القائمة على الشاشات المتوسطة
+   عشان مبدّل اللغة ما يتقصّش ويختفي السكرول الأفقي */
+@media (min-width:1000px) and (max-width:1539px){
+  .header-inner{gap:6px}
+  .nav{padding:0;gap:4px}
+  .nav a{padding:12px 3px;font-size:.86rem}
+  .en-page .nav a{font-size:.76rem}
+  .ru-page .nav a{font-size:.72rem}
+  .brand-logo{width:48px;height:48px}
+  .brand-text strong{font-size:.93rem}
+  .brand-text span{font-size:.72rem}
+}
+@media (min-width:1000px) and (max-width:1199px){
+  .nav{gap:2px}
+  .nav a{padding:12px 2px}
+  .en-page .nav a{font-size:.72rem}
+  .ru-page .nav a{font-size:.68rem}
+}
