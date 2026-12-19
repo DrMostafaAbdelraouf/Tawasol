@@ -1047,10 +1047,12 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
   padding:12px 16px;border-radius:999px;text-decoration:none;
   background:#25D366;color:#08321b;font-weight:800;font-size:.9rem;
   box-shadow:0 10px 24px rgba(9,60,34,.28);
-  transition:transform .15s ease,box-shadow .15s ease;
+  transition:transform .15s ease,box-shadow .15s ease,opacity .2s ease,visibility .2s ease;
 }
 .wa-fab:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(9,60,34,.32)}
 .wa-fab svg{flex:0 0 auto}
+/* بيختفي وهو فوق الهيرو عشان ما يغطّيش أزراره */
+.wa-fab.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 /* زرار الواتساب العايم بيختفي وقت فتح فورم الحجز عشان ما يغطّيش زرار «ابعت الطلب» */
 .modal-open .wa-fab{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:899px){
