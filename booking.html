@@ -247,6 +247,7 @@
             <div class="bf-attach">
               <p class="bf-attach-title">مرفقات (اختياري)</p>
               <p>معاك تقرير أو اختبار أو مقياس؟ بعد ما تبعت الطلب، ابعت الملفات على نفس محادثة واتساب.</p>
+              <label class="bf-attach-check"><input type="checkbox" name="hasReports" value="1"> معايا تقارير هبعتها على واتساب</label>
             </div>
             <button class="btn btn-gold btn-block" type="button" id="booking-submit">ابعت الطلب</button>
             <p class="bf-note">بياناتك بتوصل للمركز، ومش بتظهر لحد تاني.</p>
@@ -381,7 +382,7 @@
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة: ' + m);
-    lines.push('معايا تقارير هبعتها هنا');
+    if(d.get('hasReports')) lines.push('معايا تقارير هبعتها هنا');
     return lines.join('\n');
   }
   function waUrl(){

@@ -247,6 +247,7 @@
             <div class="bf-attach">
               <p class="bf-attach-title">Attachments (optional)</p>
               <p>Have a report, test or assessment? After you send the request, send the files in the same WhatsApp chat.</p>
+              <label class="bf-attach-check"><input type="checkbox" name="hasReports" value="1"> I have reports to send on WhatsApp</label>
             </div>
             <button class="btn btn-gold btn-block" type="button" id="booking-submit">Send the request</button>
             <p class="bf-note">Your details go to the center and are not shown to anyone else.</p>
@@ -381,7 +382,7 @@
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('Message: ' + m);
-    lines.push('I have reports to send here.');
+    if(d.get('hasReports')) lines.push('I have reports to send here.');
     return lines.join('\n');
   }
   function waUrl(){

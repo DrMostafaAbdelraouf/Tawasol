@@ -247,6 +247,7 @@
             <div class="bf-attach">
               <p class="bf-attach-title">Вложения (необязательно)</p>
               <p>Есть заключение, тест или результаты обследования? После отправки заявки пришлите файлы в том же чате WhatsApp.</p>
+              <label class="bf-attach-check"><input type="checkbox" name="hasReports" value="1"> У меня есть заключения, пришлю их в WhatsApp</label>
             </div>
             <button class="btn btn-gold btn-block" type="button" id="booking-submit">Отправить заявку</button>
             <p class="bf-note">Ваши данные поступают в центр и никому больше не видны.</p>
@@ -382,7 +383,7 @@
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة / Сообщение: ' + m);
-    lines.push('У меня есть заключения, пришлю их здесь.');
+    if(d.get('hasReports')) lines.push('У меня есть заключения, пришлю их здесь.');
     return lines.join('\n');
   }
   function waUrl(){

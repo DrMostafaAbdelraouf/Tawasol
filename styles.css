@@ -1142,6 +1142,8 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .bf-attach{margin:16px 0 0;padding:13px 16px;border:1px dashed #D7E1F2;border-radius:14px;background:#F7FAFF;display:grid;gap:3px}
 .bf-attach .bf-attach-title{margin:0;font-size:.88rem;font-weight:800;color:var(--navy)}
 .bf-attach p{margin:0;font-size:.84rem;line-height:1.75;color:var(--muted)}
+.booking-form .bf-attach label.bf-attach-check{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-size:.84rem;font-weight:700;color:var(--navy);line-height:1.7;cursor:pointer}
+.booking-form .bf-attach label.bf-attach-check input{width:16px;height:16px;flex:0 0 auto;margin:0;accent-color:#0F7A3C;cursor:pointer}
 .bf-hint{font-size:.8rem;color:var(--navy);background:#F3F7FF;border:1px solid #D8E3F6;border-radius:12px;padding:9px 12px;margin:0;text-align:center;line-height:1.7}
 /* ===== سطر «مستعجل؟» تحت فورم الحجز ===== */
 .booking-card > p.bf-quick{font-size:.82rem;color:var(--muted);margin:14px 0 0;text-align:center;line-height:1.8}
