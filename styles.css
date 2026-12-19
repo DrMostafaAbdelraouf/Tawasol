@@ -1303,10 +1303,8 @@ body.lb-open{overflow:hidden}
 @media (min-width:900px){
   .en-page .nav{gap:clamp(8px,1.05vw,18px)}
   .en-page .nav a{font-size:.9rem}
-  .en-page .header-cta{display:none}
   .ru-page .nav{gap:clamp(6px,0.8vw,14px)}
   .ru-page .nav a{font-size:.86rem}
-  .ru-page .header-cta{display:none}
   .ru-page .brand-text strong{font-size:1.05rem}
   .ru-page .brand-text span{font-size:.74rem}
 }
@@ -1393,3 +1391,6 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
   .nav{gap:2px}
   .nav a{padding:12px 2px}
 }
+
+/* الصفحة الحالية في الهيدر: الزرار الذهبي بياخد إطار خفيف */
+.header-cta[aria-current="page"]{box-shadow:0 0 0 3px rgba(30,60,120,.18)}
