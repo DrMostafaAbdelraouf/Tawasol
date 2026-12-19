@@ -965,7 +965,11 @@ section[id]{scroll-margin-top:96px}
 
 /* online sessions */
 .online{background:#fff}
-.online-photo{margin:0 0 28px;border-radius:22px;overflow:hidden;background:var(--mist);box-shadow:var(--shadow-sm)}
+.online-photo{position:relative;margin:0 0 28px;border-radius:22px;overflow:hidden;background:var(--mist);box-shadow:var(--shadow-sm)}
+/* ===== هالة «رنين» حوالين شاشة الموبايل في صورة الجلسة الأونلاين ===== */
+.online-photo .phone-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.online-photo .phone-ring polygon{fill:none;stroke:rgba(37,211,102,.6);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(37,211,102,.5));animation:phoneRing 2.2s ease-in-out infinite}
+@keyframes phoneRing{0%,100%{opacity:.28}50%{opacity:.92}}
 .online-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .online-card{
   background:linear-gradient(135deg,#1E3C78,#12224A);
