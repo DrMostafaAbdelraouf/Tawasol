@@ -249,6 +249,12 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
   width:100%;border-radius:26px;object-fit:cover;aspect-ratio:4/5;object-position:50% 0;
   box-shadow:var(--shadow);
 }
+.about-copy h2{margin-bottom:0}
+.about-copy h2::after{
+  content:"";display:block;width:48px;height:3px;border-radius:999px;
+  background:var(--gold-deep);margin:12px 0 14px;
+  margin-inline-start:0;margin-inline-end:auto;
+}
 .role{
   display:block;background:none;color:var(--navy-ink);
   font-weight:700;font-size:.95rem;padding:0;border-radius:0;margin:0 0 14px;
