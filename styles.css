@@ -232,6 +232,7 @@ h1{
 .section-head{max-width:640px;margin-bottom:30px}
 h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;font-weight:900;line-height:1.4;text-wrap:balance}
 .section-sub{color:var(--muted);font-size:1rem;margin:0}
+.section-head .section-sub + .section-sub{margin-top:10px}
 
 /* about */
 .about{background:#fff}
