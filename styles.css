@@ -760,6 +760,7 @@ section[id]{scroll-margin-top:96px}
 .cert-meta{display:block;margin-top:6px;font-size:.8rem;color:var(--muted);line-height:1.6}
 @media (max-width:640px){.cert-meta.cert-multi{font-size:.72rem;line-height:1.55}.cert-meta.cert-multi .cert-org{display:block}.cert-meta.cert-multi .cert-sep{display:none}}
 .cert-open{display:block;margin-top:7px;font-size:.8rem;font-weight:700;color:var(--gold-deep)}
+.cert-note{margin:14px 0 0;font-size:.8rem;line-height:1.75;color:var(--muted)}
 @media (min-width:900px){.cert-list{grid-template-columns:1fr 1fr;gap:14px}.cert-list>li.cert-wide{grid-column:1/-1}}
 
 /* ===== published research ===== */
