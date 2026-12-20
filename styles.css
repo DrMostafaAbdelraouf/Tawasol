@@ -233,8 +233,7 @@ h1{
 h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;font-weight:900;line-height:1.4;text-wrap:balance}
 .section-sub{color:var(--muted);font-size:1rem;margin:0}
 .section-head .section-sub + .section-sub{margin-top:10px}
-.ce-line{margin:8px 0 0;font-size:1rem;color:var(--muted);line-height:1.85}
-.ce-line .ce-country{color:var(--navy);font-weight:800}
+.ce-country{color:var(--navy)}
 
 /* about */
 .about{background:#fff}
