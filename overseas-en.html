@@ -447,30 +447,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     if(tz){eg=/Cairo/i.test(tz);} else if(lg){eg=/^ar[-_]eg/i.test(lg);}
   }catch(err){eg=true;}
   apply(eg?'eg':'intl',eg);
-  /* country by IP: refines the default above; any failure leaves it exactly as it was */
-  var KEY='tw_ip_cc', cached=null;
-  try{cached=sessionStorage.getItem(KEY);}catch(e){}
-  function settle(cc){
-    ipCC=cc||null;
-    try{sessionStorage.setItem(KEY,cc||'');}catch(e){}
-    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);} else {syncNote();}
-  }
-  if(cached!==null){
-    ipCC=cached||null;
-    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);}
-    return;
-  }
-  var done=false, ctl=(window.AbortController?new AbortController():null);
-  var tm=setTimeout(function(){ if(ctl){try{ctl.abort();}catch(e){}} finish(null); },2500);
-  function finish(cc){if(done)return; done=true; clearTimeout(tm); settle(cc);}
-  var urls=['https://api.country.is/','https://get.geojs.io/v1/ip/country.json'];
-  (function step(i){
-    if(i>=urls.length){finish(null);return;}
-    fetch(urls[i],ctl?{signal:ctl.signal}:{}).then(function(r){return r.json();}).then(function(j){
-      var cc=String((j&&(j.country||j.country_code))||'').toUpperCase();
-      if(/^[A-Z]{2}$/.test(cc)){finish(cc);} else {step(i+1);}
-    }).catch(function(){step(i+1);});
-  })(0);
+  /* تحديد الدولة بالـIP اتشال (خصوصية): الافتراضي من توقيت الجهاز/اللغة، والزائر بيغيّر العملة بنفسه من الزرار فوق */
 })();
 </script>
 <script>

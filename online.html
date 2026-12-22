@@ -286,16 +286,17 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <h3>احجز تقييم</h3><p>املا البيانات، وهيفتح واتساب برسالة جاهزة — ابعتها وأنا أرد عليك وأأكد الميعاد.</p>
       <form id="bookForm" data-action="https://script.google.com/macros/s/AKfycbxGjnzQwgDuSx5koNV5fqrKUM-lh4kJLGZRqVxUddAg5hMyy1EOi07R9UV_PRCpfpgY/exec" data-wa="https://wa.me/201001369000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86." data-lang="ar"
             data-k-time="الوقت" data-k-type="النوع" data-k-name="الاسم" data-k-phone="الموبايل"
-            data-k-age="السن" data-k-branch="الفرع" data-k-country="الدولة" data-k-msg="الرسالة"
+            data-k-age="السن" data-k-branch="الفرع" data-k-country="الدولة" data-k-gov="المحافظة" data-k-msg="الرسالة"
             data-k-ip="الدولة من الـIP" data-k-lang="اللغة" data-k-page="الصفحة">
         <div class="fields">
           <div class="f"><label for="fname">اسمك</label><input id="fname" name="name" required autocomplete="name"></div>
           <div class="f"><label for="fphone">رقمك على واتساب</label><input id="fphone" name="phone" required inputmode="tel" dir="ltr"><p class="form-err" id="phoneErr">أسعار مصر محتاجة رقم موبايل مصري.</p></div>
           <div class="f"><label for="fage">سن الحالة</label><input id="fage" name="age" inputmode="numeric"></div>
-          <div class="f"><label for="ftype">نوع الحجز</label><select id="ftype" name="type"><option>تقييم أونلاين</option><option>جلسة متابعة</option><option>برنامج أسري</option><option>سؤال قبل الحجز</option></select></div>
+          <div class="f"><label for="ftype">نوع الحجز</label><select id="ftype" name="type"><option>تقييم أونلاين</option><option>جلسة متابعة</option><option>برنامج أسري</option><option>إرشاد أسري</option><option>سؤال قبل الحجز</option></select></div>
           <div class="f"><label for="fbranch">الفرع</label><select id="fbranch" name="branch"><option value="">—</option><option value="قنا">قنا</option><option value="دشنا">دشنا</option><option value="قوص">قوص</option><option value="الغردقة">الغردقة</option><option value="القاهرة">القاهرة</option></select></div>
           <div class="f"><label for="country">الدولة</label><select id="country" name="country" required data-other="دولة أخرى"><option value="">—</option><option value="مصر">مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="فلسطين">فلسطين</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="الصومال">الصومال</option><option value="جيبوتي">جيبوتي</option><option value="جزر القمر">جزر القمر</option><option value="دولة أخرى">دولة أخرى</option></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">اكتب اسم الدولة</label><input id="countryOther" name="countryOther"></div>
+          <div class="f" id="govWrap" style="display:none"><label for="gov">المحافظة</label><select id="gov" name="gov"><option value="">—</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option></select></div>
           <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-hint="اختار بلدك يظهرلك سعرك" data-la="التقييم" data-ls="الجلسة" data-lp="باكدج ٨ جلسات" data-prog="برنامج أسري" data-lprog="البرنامج الأسري الشهري"></p></div>
           <div class="f"><label for="ftz">توقيتك</label><select id="ftz" name="tz"><option>زي القاهرة</option><option>بعد القاهرة بساعة</option><option>بعد القاهرة بساعتين</option><option>بعد القاهرة بـ٣ ساعات أو أكتر</option><option>مش متأكد</option></select></div>
           <div class="f full"><label for="fmsg">أي حاجة تحب تقولها (اختياري)</label><textarea id="fmsg" name="msg"></textarea></div>
@@ -458,13 +459,21 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   }
   /* country other */
   var cs=d.getElementById('country'), co=d.getElementById('countryOther'), cow=d.getElementById('countryOtherWrap');
+  var gvW=d.getElementById('govWrap'), gvS=d.getElementById('gov');
+  function syncGov(){
+    var isEg=!!(cs&&cs.value==='مصر');
+    if(gvW)gvW.style.display=isEg?'flex':'none';
+    if(gvS){gvS.required=isEg; if(!isEg)gvS.value='';}
+  }
   if(cs&&co){
     var lab=cs.getAttribute('data-other');
     cs.addEventListener('change',function(){
       var isOther=cs.value===lab;
       cow.style.display=isOther?'flex':'none';
       co.required=isOther; if(!isOther)co.value='';
+      syncGov();
     });
+    syncGov();
   }
   /* price by country + booking type */
   var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice'), tyS=d.getElementById('ftype');
@@ -519,6 +528,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   /* form */
   var f=d.getElementById('bookForm');
   if(f){
+    var loadedAt=Date.now();
     function egMobile(v){
       var s=String(v||'').replace(/\D/g,'');
       if(s.slice(0,4)==='0020'){s='0'+s.slice(4);}
@@ -541,24 +551,23 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       }
       var now=new Date();
       var stamp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-      var payload={};
-      payload[f.getAttribute('data-k-time')]=stamp;
-      payload[f.getAttribute('data-k-type')]=g('type');
-      payload[f.getAttribute('data-k-name')]=g('name');
-      payload[f.getAttribute('data-k-phone')]=g('phone');
-      payload[f.getAttribute('data-k-age')]=g('age');
-      payload[f.getAttribute('data-k-branch')]=g('branch');
-      payload[f.getAttribute('data-k-country')]=country;
-      payload[f.getAttribute('data-k-ip')]=ipc;
-      payload[f.getAttribute('data-k-msg')]=g('msg');
-      payload[f.getAttribute('data-k-lang')]=f.getAttribute('data-lang');
-      payload[f.getAttribute('data-k-page')]=location.pathname;
+      var payload={form:'booking',ts:String(loadedAt),sentAt:new Date().toISOString(),
+        lang:((d.documentElement.getAttribute('lang')||'ar')).slice(0,2),page:location.pathname};
+      payload.name=g('name');
+      payload.phone=g('phone');
+      payload.age=g('age');
+      payload.bookingType=g('type');
+      payload.branch=g('branch');
+      payload.country=g('country');
+      payload.countryOther=(country!==g('country'))?country:'';
+      payload.gov=g('gov');
+      payload.message=g('msg');
       try{
         fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       }catch(e){}
       var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent(
         'الاسم: '+g('name')+'\nالموبايل: '+g('phone')+'\nالسن: '+g('age')+'\nنوع الحجز: '+g('type')+
-        '\nالفرع: '+g('branch')+'\nالدولة: '+country+ipLine+'\nالتوقيت: '+g('tz')+'\nملاحظات: '+g('msg'));
+        '\nالفرع: '+g('branch')+'\nالدولة: '+country+(g('gov')?('\nالمحافظة: '+g('gov')):'')+ipLine+'\nالتوقيت: '+g('tz')+'\nملاحظات: '+g('msg'));
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
     });
@@ -607,30 +616,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     if(tz){eg=/Cairo/i.test(tz);} else if(lg){eg=/^ar[-_]eg/i.test(lg);}
   }catch(err){eg=true;}
   apply(eg?'eg':'intl',eg);
-  /* country by IP: refines the default above; any failure leaves it exactly as it was */
-  var KEY='tw_ip_cc', cached=null;
-  try{cached=sessionStorage.getItem(KEY);}catch(e){}
-  function settle(cc){
-    ipCC=cc||null;
-    try{sessionStorage.setItem(KEY,cc||'');}catch(e){}
-    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);} else {syncNote();}
-  }
-  if(cached!==null){
-    ipCC=cached||null;
-    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);}
-    return;
-  }
-  var done=false, ctl=(window.AbortController?new AbortController():null);
-  var tm=setTimeout(function(){ if(ctl){try{ctl.abort();}catch(e){}} finish(null); },2500);
-  function finish(cc){if(done)return; done=true; clearTimeout(tm); settle(cc);}
-  var urls=['https://api.country.is/','https://get.geojs.io/v1/ip/country.json'];
-  (function step(i){
-    if(i>=urls.length){finish(null);return;}
-    fetch(urls[i],ctl?{signal:ctl.signal}:{}).then(function(r){return r.json();}).then(function(j){
-      var cc=String((j&&(j.country||j.country_code))||'').toUpperCase();
-      if(/^[A-Z]{2}$/.test(cc)){finish(cc);} else {step(i+1);}
-    }).catch(function(){step(i+1);});
-  })(0);
+  /* تحديد الدولة بالـIP اتشال (خصوصية): الافتراضي من توقيت الجهاز/اللغة، والزائر بيغيّر العملة بنفسه من الزرار فوق */
 })();
 </script>
 <script>

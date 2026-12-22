@@ -285,16 +285,17 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <h3>Book an assessment</h3><p>Fill this in and WhatsApp opens with the message ready. Send it, and I will reply and confirm the time.</p>
       <form id="bookForm" data-action="https://script.google.com/macros/s/AKfycbxGjnzQwgDuSx5koNV5fqrKUM-lh4kJLGZRqVxUddAg5hMyy1EOi07R9UV_PRCpfpgY/exec" data-wa="https://wa.me/201001369000?text=Hello%20Dr.%20Mostafa%2C%20I%20would%20like%20to%20book%20an%20online%20assessment." data-lang="en"
             data-k-time="الوقت" data-k-type="النوع" data-k-name="الاسم" data-k-phone="الموبايل"
-            data-k-age="السن" data-k-branch="الفرع" data-k-country="الدولة" data-k-msg="الرسالة"
+            data-k-age="السن" data-k-branch="الفرع" data-k-country="الدولة" data-k-gov="المحافظة" data-k-msg="الرسالة"
             data-k-ip="الدولة من الـIP" data-k-lang="اللغة" data-k-page="الصفحة">
         <div class="fields">
           <div class="f"><label for="fname">Your name</label><input id="fname" name="name" required autocomplete="name"></div>
           <div class="f"><label for="fphone">Your WhatsApp number</label><input id="fphone" name="phone" required inputmode="tel" dir="ltr"><p class="form-err" id="phoneErr">Egypt pricing needs an Egyptian mobile number.</p></div>
           <div class="f"><label for="fage">Age of the person</label><input id="fage" name="age" inputmode="numeric"></div>
-          <div class="f"><label for="ftype">Booking type</label><select id="ftype" name="type"><option>Online assessment</option><option>Follow-up session</option><option>Family programme</option><option>A question before booking</option></select></div>
+          <div class="f"><label for="ftype">Booking type</label><select id="ftype" name="type"><option>Online assessment</option><option>Follow-up session</option><option>Family programme</option><option>Family counselling</option><option>A question before booking</option></select></div>
           <div class="f"><label for="fbranch">Branch</label><select id="fbranch" name="branch"><option value="">—</option><option value="Qena">Qena</option><option value="Dishna">Dishna</option><option value="Qus">Qus</option><option value="Hurghada">Hurghada</option><option value="Cairo">Cairo</option></select></div>
           <div class="f"><label for="country">Country</label><select id="country" name="country" required data-other="Another country"><option value="">—</option><option value="مصر">Egypt</option><option value="السعودية">Saudi Arabia</option><option value="الإمارات">UAE</option><option value="الكويت">Kuwait</option><option value="قطر">Qatar</option><option value="البحرين">Bahrain</option><option value="عمان">Oman</option><option value="الأردن">Jordan</option><option value="لبنان">Lebanon</option><option value="سوريا">Syria</option><option value="العراق">Iraq</option><option value="فلسطين">Palestine</option><option value="اليمن">Yemen</option><option value="السودان">Sudan</option><option value="ليبيا">Libya</option><option value="تونس">Tunisia</option><option value="الجزائر">Algeria</option><option value="المغرب">Morocco</option><option value="موريتانيا">Mauritania</option><option value="الصومال">Somalia</option><option value="جيبوتي">Djibouti</option><option value="جزر القمر">Comoros</option><option value="Another country">Another country</option></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Type the country</label><input id="countryOther" name="countryOther"></div>
+          <div class="f" id="govWrap" style="display:none"><label for="gov">Governorate</label><select id="gov" name="gov"><option value="">—</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Qalyubia</option><option>Sharqia</option><option>Dakahlia</option><option>Beheira</option><option>Monufia</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Damietta</option><option>Port Said</option><option>Ismailia</option><option>Suez</option><option>North Sinai</option><option>South Sinai</option><option>Beni Suef</option><option>Fayoum</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>New Valley</option><option>Matrouh</option></select></div>
           <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-hint="Choose your country to see your price" data-la="Assessment" data-ls="Session" data-lp="8-session package" data-prog="Family programme" data-lprog="Monthly family programme"></p></div>
           <div class="f"><label for="ftz">Your time zone</label><select id="ftz" name="tz"><option>Same as Cairo</option><option>One hour after Cairo</option><option>Two hours after Cairo</option><option>Three hours or more after Cairo</option><option>Not sure</option></select></div>
           <div class="f full"><label for="fmsg">Anything you would like to say (optional)</label><textarea id="fmsg" name="msg"></textarea></div>
@@ -458,13 +459,21 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   }
   /* country other */
   var cs=d.getElementById('country'), co=d.getElementById('countryOther'), cow=d.getElementById('countryOtherWrap');
+  var gvW=d.getElementById('govWrap'), gvS=d.getElementById('gov');
+  function syncGov(){
+    var isEg=!!(cs&&cs.value==='مصر');
+    if(gvW)gvW.style.display=isEg?'flex':'none';
+    if(gvS){gvS.required=isEg; if(!isEg)gvS.value='';}
+  }
   if(cs&&co){
     var lab=cs.getAttribute('data-other');
     cs.addEventListener('change',function(){
       var isOther=cs.value===lab;
       cow.style.display=isOther?'flex':'none';
       co.required=isOther; if(!isOther)co.value='';
+      syncGov();
     });
+    syncGov();
   }
   /* price by country + booking type */
   var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice'), tyS=d.getElementById('ftype');
@@ -519,6 +528,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   /* form */
   var f=d.getElementById('bookForm');
   if(f){
+    var loadedAt=Date.now();
     function egMobile(v){
       var s=String(v||'').replace(/\D/g,'');
       if(s.slice(0,4)==='0020'){s='0'+s.slice(4);}
@@ -541,24 +551,23 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       }
       var now=new Date();
       var stamp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-      var payload={};
-      payload[f.getAttribute('data-k-time')]=stamp;
-      payload[f.getAttribute('data-k-type')]=g('type');
-      payload[f.getAttribute('data-k-name')]=g('name');
-      payload[f.getAttribute('data-k-phone')]=g('phone');
-      payload[f.getAttribute('data-k-age')]=g('age');
-      payload[f.getAttribute('data-k-branch')]=g('branch');
-      payload[f.getAttribute('data-k-country')]=country;
-      payload[f.getAttribute('data-k-ip')]=ipc;
-      payload[f.getAttribute('data-k-msg')]=g('msg');
-      payload[f.getAttribute('data-k-lang')]=f.getAttribute('data-lang');
-      payload[f.getAttribute('data-k-page')]=location.pathname;
+      var payload={form:'booking',ts:String(loadedAt),sentAt:new Date().toISOString(),
+        lang:((d.documentElement.getAttribute('lang')||'ar')).slice(0,2),page:location.pathname};
+      payload.name=g('name');
+      payload.phone=g('phone');
+      payload.age=g('age');
+      payload.bookingType=g('type');
+      payload.branch=g('branch');
+      payload.country=g('country');
+      payload.countryOther=(country!==g('country'))?country:'';
+      payload.gov=g('gov');
+      payload.message=g('msg');
       try{
         fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       }catch(e){}
       var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent(
         'الاسم: '+g('name')+'\nالموبايل: '+g('phone')+'\nالسن: '+g('age')+'\nنوع الحجز: '+g('type')+
-        '\nالفرع: '+g('branch')+'\nالدولة: '+country+ipLine+'\nالتوقيت: '+g('tz')+'\nملاحظات: '+g('msg'));
+        '\nالفرع: '+g('branch')+'\nالدولة: '+country+(g('gov')?('\nGovernorate: '+g('gov')):'')+ipLine+'\nالتوقيت: '+g('tz')+'\nملاحظات: '+g('msg'));
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
     });
@@ -607,30 +616,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     if(tz){eg=/Cairo/i.test(tz);} else if(lg){eg=/^ar[-_]eg/i.test(lg);}
   }catch(err){eg=true;}
   apply(eg?'eg':'intl',eg);
-  /* country by IP: refines the default above; any failure leaves it exactly as it was */
-  var KEY='tw_ip_cc', cached=null;
-  try{cached=sessionStorage.getItem(KEY);}catch(e){}
-  function settle(cc){
-    ipCC=cc||null;
-    try{sessionStorage.setItem(KEY,cc||'');}catch(e){}
-    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);} else {syncNote();}
-  }
-  if(cached!==null){
-    ipCC=cached||null;
-    if(!touched&&ipCC){apply(ipCC==='EG'?'eg':'intl',true);}
-    return;
-  }
-  var done=false, ctl=(window.AbortController?new AbortController():null);
-  var tm=setTimeout(function(){ if(ctl){try{ctl.abort();}catch(e){}} finish(null); },2500);
-  function finish(cc){if(done)return; done=true; clearTimeout(tm); settle(cc);}
-  var urls=['https://api.country.is/','https://get.geojs.io/v1/ip/country.json'];
-  (function step(i){
-    if(i>=urls.length){finish(null);return;}
-    fetch(urls[i],ctl?{signal:ctl.signal}:{}).then(function(r){return r.json();}).then(function(j){
-      var cc=String((j&&(j.country||j.country_code))||'').toUpperCase();
-      if(/^[A-Z]{2}$/.test(cc)){finish(cc);} else {step(i+1);}
-    }).catch(function(){step(i+1);});
-  })(0);
+  /* تحديد الدولة بالـIP اتشال (خصوصية): الافتراضي من توقيت الجهاز/اللغة، والزائر بيغيّر العملة بنفسه من الزرار فوق */
 })();
 </script>
 <script>
