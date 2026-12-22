@@ -264,7 +264,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </div></section>
 
 <section class="sec price" id="book"><div class="wrap">
-  <span class="eyebrow">Pricing and booking</span><h2 class="sec-h">What you will pay, exactly</h2><p class="sec-sub"><span class="cur-eg">In Egypt the assessment is 400 EGP, a session is 300 EGP, and the monthly family programme is 1,200 EGP.</span><span class="cur-intl">Outside Egypt: the assessment is $50, a session is $30, and the monthly family programme is $120 — every country sees its own price in the booking form.</span></p>
+  <span class="eyebrow">Pricing and booking</span><h2 class="sec-h">What you will pay, exactly</h2><p class="sec-sub"><span class="cur-eg">In Egypt the assessment and a session are 400 EGP, and the monthly family programme is 1,200 EGP.</span><span class="cur-intl">Outside Egypt: the assessment is $50, a session is $30, and the monthly family programme is $120 — every country sees its own price in the booking form.</span></p>
   <div class="cur-switch" role="group" aria-label="Currency"><button type="button" class="cur-btn" data-cur-btn="eg" aria-pressed="true">Egypt</button><button type="button" class="cur-btn" data-cur-btn="intl" aria-pressed="false">Outside Egypt</button></div>
   <p class="cur-note" id="curNote" hidden>Egypt pricing is for sessions inside Egypt. If you are Egyptian and living abroad, <a href="https://wa.me/201001369000" target="_blank" rel="noopener">message me on WhatsApp</a>.</p>
   <div class="cards">
@@ -272,7 +272,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <div class="amount cur-eg cur-last"><b>400</b> <small>EGP</small></div><div class="amount cur-intl cur-last"><b>50</b> <small>USD</small></div>
         <a class="btn btn-gold btn-sm" href="#book">Book an assessment</a></article>
       <article class="pcard"><h3>Follow-up session</h3><p>I review progress with you and adjust the plan and the home programme.</p>
-        <div class="amount cur-eg"><b>300</b> <small>EGP</small></div><div class="amount cur-intl"><b>30</b> <small>USD</small></div><p class="price-intl">Session length: 30 minutes</p><p class="price-intl cur-eg cur-last">Or an 8-session package — price on WhatsApp</p><p class="price-intl cur-intl cur-last">Or an 8-session package — $200</p>
+        <div class="amount cur-eg"><b>400</b> <small>EGP</small></div><div class="amount cur-intl"><b>30</b> <small>USD</small></div><p class="price-intl">Session length: 30 minutes</p><p class="price-intl cur-eg cur-last">Or an 8-session package — price on WhatsApp</p><p class="price-intl cur-intl cur-last">Or an 8-session package — $200</p>
         <a class="btn btn-line btn-sm" href="#book">Book a follow-up</a></article>
       <article class="pcard"><h3>Monthly family programme</h3><p>Four sessions a month for the family, one every week: guidance and techniques to use at home, plus a review of what was applied.</p>
         <p class="price-intl">Daily WhatsApp follow-up</p><div class="amount cur-eg"><b>1,200</b> <small>EGP / month</small></div><div class="amount cur-intl"><b>$120</b> <small>/ month</small></div><p class="price-intl cur-eg cur-last">Pay for three months up front and the fourth is free (3,600 EGP)</p><p class="price-intl cur-intl cur-last">Pay for three months up front and the fourth is free ($360)</p>
@@ -297,7 +297,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <div class="f"><label for="country">Country</label><select id="country" name="country" required data-other="Another country"><option value="مصر" selected>Egypt</option><option disabled>──────────────</option><optgroup label="Gulf countries"><option value="السعودية">Saudi Arabia</option><option value="الإمارات">UAE</option><option value="الكويت">Kuwait</option><option value="قطر">Qatar</option><option value="البحرين">Bahrain</option><option value="عمان">Oman</option></optgroup><optgroup label="Arab countries"><option value="الأردن">Jordan</option><option value="لبنان">Lebanon</option><option value="سوريا">Syria</option><option value="العراق">Iraq</option><option value="فلسطين">Palestine</option><option value="اليمن">Yemen</option><option value="السودان">Sudan</option><option value="ليبيا">Libya</option><option value="تونس">Tunisia</option><option value="الجزائر">Algeria</option><option value="المغرب">Morocco</option><option value="موريتانيا">Mauritania</option><option value="الصومال">Somalia</option><option value="جيبوتي">Djibouti</option><option value="جزر القمر">Comoros</option></optgroup><optgroup label="Other countries"><option value="Another country">Another country</option></optgroup></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Type the country</label><input id="countryOther" name="countryOther"></div>
           <div class="f" id="govWrap" style="display:none"><label for="gov">Governorate</label><select id="gov" name="gov"><option value="">Select governorate</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Qalyubia</option><option>Sharqia</option><option>Dakahlia</option><option>Beheira</option><option>Monufia</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Damietta</option><option>Port Said</option><option>Ismailia</option><option>Suez</option><option>North Sinai</option><option>South Sinai</option><option>Beni Suef</option><option>Fayoum</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>New Valley</option><option>Matrouh</option></select></div><div class="f" id="cityWrap" style="display:none"><label for="fcity">City</label><input id="fcity" name="city" type="text" placeholder="Enter city"></div>
-          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-hint="Choose your country to see your price" data-la="Assessment" data-ls="Session" data-lp="8-session package" data-prog="Family programme" data-lprog="Monthly family programme"></p></div>
+          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="Assessment and session" data-hint="Choose your country to see your price" data-la="Assessment" data-ls="Session" data-lp="8-session package" data-prog="Family programme" data-lprog="Monthly family programme"></p></div>
           <div class="f"><label for="ftz">Your time zone</label><select id="ftz" name="tz"><option data-off="0">Same as Cairo</option><option data-off="60">One hour after Cairo</option><option data-off="120">Two hours after Cairo</option><option data-off="180">Three hours or more after Cairo</option><option>Not sure</option></select></div><div class="f"><label for="fday">Preferred day (optional)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">Preferred time (optional)</label><input id="ftime" name="prefTime" type="time"></div>
           <div class="f full"><label for="fmsg">Anything you would like to say (optional)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
@@ -484,7 +484,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   /* price by country + booking type */
   var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice'), tyS=d.getElementById('ftype');
   if(cs&&pw&&pEl){
-    var PR={'مصر':['EGP',400,300],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
+    var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
     var DEF=['USD',50,30,200];
     var PRG={'مصر':['EGP',1200],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
     var PRGDEF=['USD',120];
@@ -500,7 +500,8 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       }else{
         r=PR[v]||(v===other?DEF:null);
         if(!r){pw.style.display='none';return;}
-        t=pEl.getAttribute('data-la')+' '+r[1]+' '+r[0];
+        var lab=(r.length===2&&pEl.getAttribute('data-lap'))?pEl.getAttribute('data-lap'):pEl.getAttribute('data-la');
+        t=lab+' '+r[1]+' '+r[0];
         if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+r[2]+' '+r[0];
         if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+r[3]+' '+r[0];
       }
