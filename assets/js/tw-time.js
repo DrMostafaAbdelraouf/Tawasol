@@ -3,13 +3,13 @@
   var EG = 'Africa/Cairo';
   var LOC = {ar:'ar-EG', en:'en-GB', ru:'ru-RU'};
   var L = {
-    ar: {eg:'بتوقيت مصر',
+    ar: {eg:'بتوقيت مصر', self:'بتوقيتك', unknown:'(توقيتك مش محدد)',
          full:function(t,n){ return t + ' بتوقيت ' + n; },
          lab:function(n){ return 'بتوقيت ' + n; }},
-    en: {eg:'Egypt time',
+    en: {eg:'Egypt time', self:'your time', unknown:'(time zone not specified)',
          full:function(t,n){ return t + ' ' + n + ' time'; },
          lab:function(n){ return n + ' time'; }},
-    ru: {eg:'по времени Египта',
+    ru: {eg:'по времени Египта', self:'ваше время', unknown:'(часовой пояс не указан)',
          full:function(t,n){ return 'у клиента ' + t + ', ' + n; },
          lab:function(n){ return 'у клиента, ' + n; }}
   };
@@ -47,6 +47,18 @@
     if(ms === null) return dateStr;
     return date(EG, ms, lang);
   }
+
+  function wallTime(dateStr, timeStr, lang){
+    var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+    var tm = /^(\d{1,2}):(\d{2})/.exec(timeStr || '');
+    if(!tm) return timeStr || '';
+    return time('UTC', Date.UTC(dm ? +dm[1] : 2000, dm ? +dm[2]-1 : 0, dm ? +dm[3] : 1, +tm[1], +tm[2]), lang);
+  }
+  function wallDate(dateStr, lang){
+    var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+    if(!dm) return dateStr || '';
+    return date('UTC', Date.UTC(+dm[1], +dm[2]-1, +dm[3], 12, 0), lang);
+  }
   function line(dateStr, timeStr, clientTz, clientName, lang, label){
     lang = L[lang] ? lang : 'ar';
     var d = (dateStr||'').trim(), t = (timeStr||'').trim();
@@ -70,5 +82,28 @@
     var tail = (clD === egD) ? clT : (clD + ' ' + clT);
     return head + ' (' + L[lang].full(tail, clientName) + ')';
   }
-  window.TWTime = {line: line};
+
+  /* نفس السطر لكن بفرق ساعات معروف (زي حقل «توقيتك» في صفحة الأونلاين) */
+  function lineOffset(dateStr, timeStr, offsetMin, clientName, lang, label){
+    lang = L[lang] ? lang : 'ar';
+    var d = (dateStr||'').trim(), t = (timeStr||'').trim();
+    if(!d && !t) return '';
+    var wD = wallDate(d, lang), wT = wallTime(d, t, lang);
+    if(d && !t) return label + ': ' + wD;
+    if(!d) return label + ': ' + wT + ' ' + (offsetMin ? (clientName ? L[lang].lab(clientName) : L[lang].self) : L[lang].eg);
+    if(offsetMin === null || offsetMin === undefined || isNaN(offsetMin)){
+      return label + ': ' + wD + ' ' + wT + ' ' + L[lang].unknown;
+    }
+    if(!offsetMin) return label + ': ' + wD + ' ' + wT;
+    var msEgWall = wallToUtc(d, t, EG);
+    if(msEgWall === null) return label + ': ' + wD + ' ' + wT;
+    var ms = msEgWall - offsetMin*60000;
+    var egD = date(EG, ms, lang), egT = time(EG, ms, lang);
+    var head = label + ': ' + egD + ' ' + egT + ' ' + L[lang].eg;
+    var tail = (egD === wD) ? wT : (wD + ' ' + wT);
+    var inner = clientName ? L[lang].full(tail, clientName) : (tail + ' ' + L[lang].self);
+    return head + ' (' + inner + ')';
+  }
+
+  window.TWTime = {line: line, lineOffset: lineOffset};
 })();

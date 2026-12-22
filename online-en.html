@@ -298,7 +298,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Type the country</label><input id="countryOther" name="countryOther"></div>
           <div class="f" id="govWrap" style="display:none"><label for="gov">Governorate</label><select id="gov" name="gov"><option value="">—</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Qalyubia</option><option>Sharqia</option><option>Dakahlia</option><option>Beheira</option><option>Monufia</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Damietta</option><option>Port Said</option><option>Ismailia</option><option>Suez</option><option>North Sinai</option><option>South Sinai</option><option>Beni Suef</option><option>Fayoum</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>New Valley</option><option>Matrouh</option></select></div>
           <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-hint="Choose your country to see your price" data-la="Assessment" data-ls="Session" data-lp="8-session package" data-prog="Family programme" data-lprog="Monthly family programme"></p></div>
-          <div class="f"><label for="ftz">Your time zone</label><select id="ftz" name="tz"><option>Same as Cairo</option><option>One hour after Cairo</option><option>Two hours after Cairo</option><option>Three hours or more after Cairo</option><option>Not sure</option></select></div>
+          <div class="f"><label for="ftz">Your time zone</label><select id="ftz" name="tz"><option data-off="0">Same as Cairo</option><option data-off="60">One hour after Cairo</option><option data-off="120">Two hours after Cairo</option><option data-off="180">Three hours or more after Cairo</option><option>Not sure</option></select></div><div class="f"><label for="fday">Preferred day (optional)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">Preferred time (optional)</label><input id="ftime" name="prefTime" type="time"></div>
           <div class="f full"><label for="fmsg">Anything you would like to say (optional)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
         <button class="btn btn-gold btn-block" type="submit">Send the request on WhatsApp</button>
@@ -396,6 +396,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   <a class="mb-btn mb-wa" href="#book">Book</a>
   <a class="mb-btn mb-call" href="tel:+201001369000">Call</a>
 </div>
+<script src="assets/js/tw-time.js?v=1"></script>
 <script>
 (function(){
   var d=document, h=d.documentElement;
@@ -562,11 +563,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       payload.country=g('country');
       payload.countryOther=(country!==g('country'))?country:'';
       payload.gov=g('gov');
+      payload.prefDay=g('prefDay');
+      payload.prefTime=g('prefTime');
       payload.message=g('msg');
       try{
         fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       }catch(e){}
-      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('Governorate',g('gov'));}else if(country){add('الدولة',country);}if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('ملاحظات',g('msg'));return L2.join('\n');})());
+      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('Governorate',g('gov'));}else if(country){add('الدولة',country);}if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);var pdT=g('prefDay'),ptT=g('prefTime');if(pdT||ptT){var offEl=tzEl&&tzEl.options?tzEl.options[tzEl.selectedIndex]:null,offRaw=offEl?offEl.getAttribute('data-off'):'',offV=(offRaw===null||offRaw==='')?null:+offRaw,cSel=f.querySelector('[name="country"]'),cRaw=cSel?cSel.value:'',cOther=cSel?cSel.getAttribute('data-other'):'',cNm='';if(country&&country!=='مصر'){cNm=(cRaw&&cRaw!==cOther&&cSel&&cSel.selectedIndex>=0)?cSel.options[cSel.selectedIndex].text.trim():country;}L2.push(window.TWTime?TWTime.lineOffset(pdT,ptT,offV,cNm,'en','Preferred time'):('Preferred time: '+(pdT+' '+ptT).trim()));}add('ملاحظات',g('msg'));return L2.join('\n');})());
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
     });

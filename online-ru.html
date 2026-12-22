@@ -319,7 +319,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Название страны</label><input id="countryOther" name="countryOther"></div>
           <div class="f" id="govWrap" style="display:none"><label for="gov">Мухафаза (регион)</label><select id="gov" name="gov"><option value="">—</option><option>Каир</option><option>Гиза</option><option>Александрия</option><option>Кальюбия</option><option>Шаркия</option><option>Дакахлия</option><option>Бехейра</option><option>Менуфия</option><option>Гарбия</option><option>Кафр-эш-Шейх</option><option>Дамиетта</option><option>Порт-Саид</option><option>Исмаилия</option><option>Суэц</option><option>Северный Синай</option><option>Южный Синай</option><option>Бени-Суэф</option><option>Файюм</option><option>Минья</option><option>Асьют</option><option>Сохаг</option><option>Кена</option><option>Луксор</option><option>Асуан</option><option>Красное море</option><option>Новая Долина</option><option>Матрух</option></select></div>
           <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-hint="Выберите страну, чтобы увидеть цену" data-la="Обследование" data-ls="Занятие" data-lp="Пакет из 8 занятий" data-prog="Программа для семьи" data-lprog="Месячная программа для семьи"></p></div>
-          <div class="f"><label for="ftz">Ваш часовой пояс</label><select id="ftz" name="tz"><option>Как в Каире</option><option>Каир +1 час</option><option>Каир +2 часа</option><option>Каир +3 часа и больше</option><option>Не знаю</option></select></div>
+          <div class="f"><label for="ftz">Ваш часовой пояс</label><select id="ftz" name="tz"><option data-off="0">Как в Каире</option><option data-off="60">Каир +1 час</option><option data-off="120">Каир +2 часа</option><option data-off="180">Каир +3 часа и больше</option><option>Не знаю</option></select></div><div class="f"><label for="fday">Желаемый день (необязательно)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">Желаемое время (необязательно)</label><input id="ftime" name="prefTime" type="time"></div>
           <div class="f full"><label for="fmsg">Всё, что хотите добавить (необязательно)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
         <button class="btn btn-gold btn-block" type="submit">Отправить заявку в WhatsApp</button>
@@ -417,6 +417,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   <a class="mb-btn mb-wa" href="#book">Запись</a>
   <a class="mb-btn mb-call" href="tel:+201001369000">Позвонить</a>
 </div>
+<script src="assets/js/tw-time.js?v=1"></script>
 <script>
 (function(){
   var d=document, h=d.documentElement;
@@ -583,11 +584,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       payload.country=g('country');
       payload.countryOther=(country!==g('country'))?country:'';
       payload.gov=g('gov');
+      payload.prefDay=g('prefDay');
+      payload.prefTime=g('prefTime');
       payload.message=g('msg');
       try{
         fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       }catch(e){}
-      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('Мухафаза',g('gov'));}else if(country){add('الدولة',country);}if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('ملاحظات',g('msg'));return L2.join('\n');})());
+      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('Мухафаза',g('gov'));}else if(country){add('الدولة',country);}if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);var pdT=g('prefDay'),ptT=g('prefTime');if(pdT||ptT){var offEl=tzEl&&tzEl.options?tzEl.options[tzEl.selectedIndex]:null,offRaw=offEl?offEl.getAttribute('data-off'):'',offV=(offRaw===null||offRaw==='')?null:+offRaw,cSel=f.querySelector('[name="country"]'),cRaw=cSel?cSel.value:'',cOther=cSel?cSel.getAttribute('data-other'):'',cNm='';if(country&&country!=='مصر'){cNm=(cRaw&&cRaw!==cOther&&cSel&&cSel.selectedIndex>=0)?cSel.options[cSel.selectedIndex].text.trim():country;}L2.push(window.TWTime?TWTime.lineOffset(pdT,ptT,offV,cNm,'ru','Желаемое время'):('Желаемое время: '+(pdT+' '+ptT).trim()));}add('ملاحظات',g('msg'));return L2.join('\n');})());
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
     });
