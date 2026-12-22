@@ -1,11 +1,12 @@
 /* زرار الواتساب العايم: بيختفي وهو على الهيرو عشان ما يعدّيش على أزراره أو كلامه،
    وبيختفي كمان وهو على كارت الفورم عشان ما يغطيش أي خانة أو سهم فيها،
+   وعلى سيكشن صور المركز عشان ما يغطيش الصور،
    وبيرجع أول ما تنزل تحت. لو الجافاسكريبت مشتغلش، الزرار بيفضل ظاهر عادي. */
 (function () {
   var fab = document.querySelector('.wa-fab');
   var hero = document.querySelector('.hero');
   if (!fab || !hero) return;
-  var forms = [].slice.call(document.querySelectorAll('.form-card, #bookStart'));
+  var forms = [].slice.call(document.querySelectorAll('.form-card, #bookStart, #gallery, #center'));
   function coversForm() {
     var vh = window.innerHeight || 0;
     for (var i = 0; i < forms.length; i++) {
