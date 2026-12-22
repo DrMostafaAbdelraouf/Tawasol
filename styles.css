@@ -786,6 +786,13 @@ section[id]{scroll-margin-top:96px}
 .cert-courses li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold-deep)}
 
 /* معرض الشهادات: شبكة بصور مصغّرة، كل شهادة تفتح بالحجم الكامل */
+.cert-toggles>[hidden]{display:none!important}
+.cert-toggle{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;margin-top:7px;padding:0;background:none;border:0;font-family:inherit;font-size:.8rem;font-weight:700;color:var(--gold-text);cursor:pointer;text-align:start}
+.cert-toggle::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s ease}
+.cert-toggle[aria-expanded="true"]::after{transform:rotate(-135deg)}
+.cert-toggle .lbl-open{display:none}
+.cert-toggle[aria-expanded="true"] .lbl-closed{display:none}
+.cert-toggle[aria-expanded="true"] .lbl-open{display:inline}
 .cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 10px;margin-inline-start:-52px}
 @media (min-width:640px){.cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){.cert-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

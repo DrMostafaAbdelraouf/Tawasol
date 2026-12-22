@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=51">
+<link rel="stylesheet" href="styles.css?v=52">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
@@ -437,9 +437,10 @@
             <span class="cert-meta">دورات تعليم مستمر من المركز الوطني لاضطراب ما بعد الصدمة التابع لوزارة شؤون المحاربين القدامى الأمريكية (<bdi dir="ltr">VA</bdi>)، مكتملة على منصة <bdi dir="ltr">VHA TRAIN</bdi>، ومعتمدة لساعات تعليم مستمر من <bdi dir="ltr">ACCME</bdi> و<bdi dir="ltr">NBCC</bdi>.</span>
 
               
-            <details class="cert-more">
-              <summary class="cert-open"><span class="lbl-closed">اعرض الدورات</span><span class="lbl-open">اخفِ الدورات</span></summary>
-              <ul class="cert-courses">
+                        <div class="cert-toggles">
+              <button type="button" class="cert-open cert-toggle" aria-expanded="false" aria-controls="certCourses"><span class="lbl-closed">اعرض الدورات</span><span class="lbl-open">اخفِ الدورات</span></button>
+              <button type="button" class="cert-open cert-toggle" aria-expanded="false" aria-controls="certGallery"><span class="lbl-closed">شوف الشهادات</span><span class="lbl-open">اخفِ الشهادات</span></button>
+              <ul class="cert-courses" id="certCourses" hidden>
                 <li><bdi dir="ltr">Cognitive-Behavioral Conjoint Therapy for PTSD</bdi></li>
                 <li><bdi dir="ltr">Clinical Practice Guideline for PTSD 2023: Complimentary, Integrative and Alternative Approaches</bdi></li>
                 <li><bdi dir="ltr">A Precision Medicine Approach to Prazosin for PTSD and Its Comorbidities: An Update</bdi></li>
@@ -454,10 +455,7 @@
                 <li><bdi dir="ltr">Moral Distress in Healthcare: Taking Care of Yourself and Supporting Colleagues</bdi></li>
                 <li><bdi dir="ltr">Avoiding Avoidance in PTSD Treatment: How to Stop Colluding and Promote New Learning with Compassion</bdi></li>
               </ul>
-            </details>
-            <details class="cert-more cert-gallery">
-                <summary class="cert-open"><span class="lbl-closed">شوف الشهادات</span><span class="lbl-open">اخفِ الشهادات</span></summary>
-                <div class="cert-grid">
+              <div class="cert-grid" id="certGallery" hidden>
                   <img src="certificates/ptsd-2026/thumb/c-01.jpg" alt="شهادة ١" width="397" height="562" loading="lazy" decoding="async">
                   <img src="certificates/ptsd-2026/thumb/c-02.jpg" alt="شهادة ٢" width="397" height="562" loading="lazy" decoding="async">
                   <img src="certificates/ptsd-2026/thumb/c-03.jpg" alt="شهادة ٣" width="397" height="562" loading="lazy" decoding="async">
@@ -472,7 +470,7 @@
                   <img src="certificates/ptsd-2026/thumb/c-12.jpg" alt="شهادة ١٢" width="397" height="562" loading="lazy" decoding="async">
                   <img src="certificates/ptsd-2026/thumb/c-13.jpg" alt="شهادة ١٣" width="397" height="562" loading="lazy" decoding="async">
                 </div>
-              </details>
+            </div>
           </span>
         </div>
       </li>
@@ -982,6 +980,19 @@
   window.addEventListener('resize',upd);
   window.addEventListener('load',upd);
   upd();
+})();
+</script>
+<script>
+/* التوجلز: الزرارين تحت بعض فوق، واللي يتفتح محتواه بيظهر تحت الاتنين */
+(function(){
+  [].forEach.call(document.querySelectorAll('.cert-toggle'),function(b){
+    b.addEventListener('click',function(){
+      var p=document.getElementById(b.getAttribute('aria-controls')); if(!p) return;
+      var open=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded', open?'false':'true');
+      p.hidden=open;
+    });
+  });
 })();
 </script>
 </body>
