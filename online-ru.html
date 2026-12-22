@@ -587,9 +587,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       try{
         fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       }catch(e){}
-      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent(
-        'الاسم: '+g('name')+'\nالموبايل: '+g('phone')+'\nالسن: '+g('age')+'\nنوع الحجز: '+g('type')+
-        '\nالفرع: '+g('branch')+'\nالدولة: '+country+(g('gov')?('\nМухафаза: '+g('gov')):'')+ipLine+'\nالتوقيت: '+g('tz')+'\nملاحظات: '+g('msg'));
+      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country)add('الدولة',country);if(g('gov'))add('Мухафаза',g('gov'));if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('ملاحظات',g('msg'));return L2.join('\n');})());
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
     });
