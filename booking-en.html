@@ -232,6 +232,9 @@
               </div>
               <span class="cp-hint">Times are compared with Egypt and include daylight saving.</span>
             </label>
+            <label id="zone-field" hidden>Time zone
+              <select name="zone" id="zoneSel"></select>
+            </label>
             <label>Service type
               <select name="serviceType">
                 <option value="">Choose a service</option>
@@ -340,8 +343,9 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="assets/js/countries.js?v=2"></script>
-<script src="assets/js/country-picker.js?v=3"></script>
+<script src="assets/js/country-picker.js?v=4"></script>
 <script src="assets/js/tw-time.js?v=1"></script>
+<script src="assets/js/tw-zones.js?v=1"></script>
 <script>
 /* Booking form: all the logic lives here. The button is type="button", so nothing is sent without JavaScript. */
 (function(){
@@ -374,11 +378,30 @@
     if(countryField) countryField.hidden = !online;
     if(window.TWCountry) window.TWCountry.setRequired(online);
   }
+  /* المنطقة الزمنية للدول اللي عندها أكتر من منطقة */
+  var zoneField = document.getElementById('zone-field'), zoneSel = document.getElementById('zoneSel');
+  var zLang = (function(){var l=(document.documentElement.getAttribute('lang')||'ar').toLowerCase().slice(0,2);return l==='en'?2:(l==='ru'?3:1);})();
+  function syncZone(){
+    if(!zoneField || !zoneSel) return;
+    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
+    var list = (window.TW_ZONES && window.TW_ZONES[iso]) || null;
+    var cur = zoneSel.value;
+    zoneSel.innerHTML = '';
+    if(!list){ zoneField.hidden = true; zoneSel.required = false; return; }
+    for(var i=0;i<list.length;i++){
+      var o=document.createElement('option'); o.value=list[i][0]; o.textContent=list[i][zLang]; zoneSel.appendChild(o);
+    }
+    if(cur){ for(var j=0;j<zoneSel.options.length;j++){ if(zoneSel.options[j].value===cur){ zoneSel.selectedIndex=j; break; } } }
+    zoneField.hidden = false; zoneSel.required = true;
+  }
+  document.addEventListener('tw-country', syncZone);
+  syncZone();
   function syncAll(){ syncBranch(); syncCountry(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
   syncAll();
 
   function waText(d){
+    var zSel=form.querySelector('select[name="zone"]'), zV=zSel?String(zSel.value||'').trim():'', zLab=(zV&&zSel.selectedIndex>=0)?zSel.options[zSel.selectedIndex].text.trim():'';
     var lines = ['Hello, I would like to book an assessment with Dr. Mostafa Abdelraouf at Tawasol Centers.', ''];
     if(d.get('name'))        lines.push('Name: ' + d.get('name'));
     if(d.get('phone'))       lines.push('Mobile: ' + d.get('phone'));
@@ -389,13 +412,14 @@
       var country = d.get('country') || '';
       if(country === 'other') country = (d.get('countryOther') || '').trim() || 'Another country';
       if(country) lines.push('Country: ' + country);
+      if(zV&&zLab) lines.push('Time zone: ' + zLab);
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('Message: ' + m);
     if(d.get('serviceType')) lines.push('Service type: ' + d.get('serviceType'));
     if(d.get('caseType')) lines.push('The case is: ' + d.get('caseType'));
     var pd=(d.get('prefDate')||'').trim(), pt=(d.get('prefTime')||'').trim();
-    if(pd||pt) lines.push((window.TWTime ? TWTime.line(pd, pt, (window.TWCountry ? TWCountry.tz() : ''), (window.TWCountry ? TWCountry.name() : ''), 'en', 'Preferred time') : ('Preferred time: ' + (pd+' '+pt).trim())));
+    if(pd||pt) lines.push((window.TWTime ? TWTime.line(pd, pt, (zV || (window.TWCountry ? TWCountry.tz() : '')), (zLab || (window.TWCountry ? TWCountry.name() : '')), 'en', 'Preferred time') : ('Preferred time: ' + (pd+' '+pt).trim())));
     if(d.get('hasReports')) lines.push('I have reports to send here.');
     return lines.join('\n');
   }

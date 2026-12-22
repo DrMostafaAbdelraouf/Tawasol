@@ -187,6 +187,7 @@
     opts.forEach(function(o){ o.setAttribute('aria-selected', o===li ? 'true' : 'false'); });
     input.setCustomValidity('');
     closeList();
+    try{ document.dispatchEvent(new CustomEvent('tw-country')); }catch(e){}
     if(phone){
       var cur = phone.value.trim();
       if(r.dial === '+20'){
@@ -237,9 +238,11 @@
       hidden.value = ''; input.value = ''; input.setCustomValidity(''); selected = null;
       opts.forEach(function(o){ o.setAttribute('aria-selected','false'); });
       closeList();
+      try{ document.dispatchEvent(new CustomEvent('tw-country')); }catch(e){}
       if(phone && phone.getAttribute('data-cp-auto')){ phone.value=''; phone.removeAttribute('data-cp-auto'); }
     },
     value: function(){ return hidden.value; },
+    iso: function(){ return selected ? selected.iso : ''; },
     tz: function(){ return selected ? selected.tz : ''; },
     name: function(){ return selected ? selected.name : ''; }
   };
