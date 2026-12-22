@@ -80,7 +80,7 @@
     }
     li.appendChild(m);
     li.addEventListener('mousedown', function(ev){ ev.preventDefault(); });
-    li.addEventListener('click', function(){ pick(i); });
+    li.addEventListener('click', function(ev){ ev.preventDefault(); pick(i); });
     li._row = r;
     frag.appendChild(li);
   });
@@ -95,8 +95,25 @@
       .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىي]/g,'ي')
       .replace(/[^0-9a-z\u0400-\u04FF\u0600-\u06FF+]/g,'');
   }
+  var lockY = 0, locked = false;
+  function lockScroll(){
+    if(locked) return;
+    lockY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    locked = true;
+  }
+  function unlockScroll(){
+    if(!locked) return;
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    locked = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if(Math.abs(y - lockY) > 1){ try{ window.scrollTo(0, lockY); }catch(e){} }
+  }
   function openList(){
     if(open) return;
+    lockScroll();
     list.hidden = false; open = true;
     input.setAttribute('aria-expanded','true');
     var r = input.getBoundingClientRect(), need = 300;
@@ -109,6 +126,7 @@
     input.setAttribute('aria-expanded','false');
     input.removeAttribute('aria-activedescendant');
     active = -1;
+    unlockScroll();
   }
   function setActive(i){
     if(active >= 0 && visible[active]) visible[active].classList.remove('cp-active');
@@ -200,9 +218,18 @@
       closeList();
     }
   });
-  document.addEventListener('mousedown', function(e){
-    if(open && !root.contains(e.target)) closeList();
-  });
+  list.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  /* أول ضغطة برّه القايمة بتقفل بس — مش بتنفّذ حاجة تانية ومش بتنقل الصفحة */
+  function outside(e){
+    if(!open) return;
+    if(root.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    closeList();
+  }
+  document.addEventListener('touchstart', outside, {capture:true, passive:false});
+  document.addEventListener('mousedown', outside, {capture:true});
+  document.addEventListener('click', outside, {capture:true});
 
   window.TWCountry = {
     setRequired: function(on){ required = !!on; if(!on){ input.setCustomValidity(''); } else { validity(); } },
