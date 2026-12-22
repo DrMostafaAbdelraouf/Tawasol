@@ -908,6 +908,7 @@
 (function(){
   var meta = document.querySelector('meta[name="form-store"]');
   var endpoint = meta ? (meta.getAttribute('content') || '').trim() : '';
+  var loadedAt = Date.now();
   window.tawasolSave = function(form, kind){
     try{
       if(!endpoint || endpoint.indexOf('https://') !== 0 || !form) return;
@@ -918,6 +919,7 @@
       body.append('lang', (document.documentElement.lang || '').slice(0, 2));
       body.append('page', location.pathname);
       body.append('sentAt', new Date().toISOString());
+      body.append('ts', String(loadedAt));
       d.forEach(function(v, k){
         if(k !== 'bot-field' && String(v).trim()) body.append(k, v);
       });
