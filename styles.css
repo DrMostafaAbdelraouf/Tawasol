@@ -240,6 +240,7 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 
 /* about */
 .about{background:#fff}
+.about + .section{padding-block-start:0}
 .about-grid{display:grid;gap:28px;align-items:center}
 .about-media{position:relative;max-width:380px;margin-inline:auto;width:100%;isolation:isolate}
 .about-media::before{
@@ -477,11 +478,11 @@ body:has(.mobile-bar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .bio-list strong{font-weight:700}
 
 /* team */
-.team{margin-top:22px;border:2px dashed #D9DEE8;border-radius:18px;padding:16px 18px;background:#FCFCFD}
-.team-title{font-size:.82rem;font-weight:800;color:var(--muted);margin:0 0 10px}
+.team{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.team p.team-title{font-size:1.02rem;font-weight:800;color:var(--navy);margin:0 0 8px;line-height:1.5}
 .team p{margin:0;font-size:.93rem;color:#3D4A63;line-height:1.85}
 .team-roles{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;justify-content:flex-start}
-.team-roles li{font-size:.78rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;line-height:1.5}
+.team-roles li{font-size:.78rem;font-weight:600;color:var(--navy);background:var(--mist);border:0;border-radius:999px;padding:6px 12px;line-height:1.5}
 .aud-lead{margin:14px 0 0;font-size:1rem;color:#3D4A63;line-height:1.85}
 .aud-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
 .aud-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:.95rem;color:#3D4A63;line-height:1.85}
