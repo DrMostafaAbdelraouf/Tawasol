@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Центры «Тавасуль» для расстройств речи и языка">
@@ -450,7 +450,8 @@
                 <li><bdi dir="ltr">Moral Distress in Healthcare: Taking Care of Yourself and Supporting Colleagues</bdi></li>
                 <li><bdi dir="ltr">Avoiding Avoidance in PTSD Treatment: How to Stop Colluding and Promote New Learning with Compassion</bdi></li>
               </ul>
-              <div class="cert-grid" id="certGallery" hidden>
+              <div id="certGallery" hidden>
+                <div class="cert-grid">
                   <img src="certificates/ptsd-2026/thumb/c-01.jpg" alt="Сертификат 1" width="397" height="562" loading="lazy" decoding="async">
                   <img src="certificates/ptsd-2026/thumb/c-02.jpg" alt="Сертификат 2" width="397" height="562" loading="lazy" decoding="async">
                   <img src="certificates/ptsd-2026/thumb/c-03.jpg" alt="Сертификат 3" width="397" height="562" loading="lazy" decoding="async">
@@ -465,6 +466,8 @@
                   <img src="certificates/ptsd-2026/thumb/c-12.jpg" alt="Сертификат 12" width="397" height="562" loading="lazy" decoding="async">
                   <img src="certificates/ptsd-2026/thumb/c-13.jpg" alt="Сертификат 13" width="397" height="562" loading="lazy" decoding="async">
                 </div>
+                <button type="button" class="cert-open cert-toggle cert-toggle-up" data-close="certGallery"><span class="lbl-open">Скрыть сертификаты</span></button>
+              </div>
             </div>
           </span>
         </div>
@@ -987,6 +990,18 @@
       var open=b.getAttribute('aria-expanded')==='true';
       b.setAttribute('aria-expanded', open?'false':'true');
       p.hidden=open;
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-close]'),function(b){
+    b.addEventListener('click',function(){
+      var p=document.getElementById(b.getAttribute('data-close')); if(!p) return;
+      p.hidden=true;
+      var t=document.querySelector('.cert-toggle[aria-controls="'+b.getAttribute('data-close')+'"]');
+      if(t) t.setAttribute('aria-expanded','false');
+      requestAnimationFrame(function(){
+        var box=t||p, r=box.getBoundingClientRect();
+        if(r.top<8||r.bottom>window.innerHeight-8) box.scrollIntoView({block:'center'});
+      });
     });
   });
 })();
