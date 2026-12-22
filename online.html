@@ -299,7 +299,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">اكتب اسم الدولة</label><input id="countryOther" name="countryOther"></div>
           <div class="f" id="zoneWrap" style="display:none"><label for="fzone">المنطقة الزمنية</label><select id="fzone" name="zone"></select></div>
           <div class="f" id="govWrap" style="display:none"><label for="gov">المحافظة</label><select id="gov" name="gov"><option value="">اختر المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option></select></div><div class="f" id="cityWrap" style="display:none"><label for="fcity">المدينة</label><input id="fcity" name="city" type="text" placeholder="اكتب المدينة"></div>
-          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="التقييم والجلسة" data-hint="اختار بلدك يظهرلك سعرك" data-la="التقييم" data-ls="الجلسة" data-lp="باكدج 8 جلسات" data-prog="برنامج أسري" data-lprog="البرنامج الأسري الشهري"></p></div>
+          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="التقييم والجلسة" data-hint="اختار بلدك يظهرلك سعرك" data-la="التقييم" data-ls="الجلسة" data-prog="برنامج أسري" data-lprog="البرنامج الأسري الشهري"></p></div>
           <div class="f"><label for="ftz">توقيتك</label><select id="ftz" name="tz"><option data-off="0">زي القاهرة</option><option data-off="60">بعد القاهرة بساعة</option><option data-off="120">بعد القاهرة بساعتين</option><option data-off="180">بعد القاهرة بـ٣ ساعات أو أكتر</option><option>مش متأكد</option></select></div><div class="f"><label for="fday">اليوم المفضّل (اختياري)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">الساعة المفضّلة (اختياري)</label><input id="ftime" name="prefTime" type="time"></div>
           <div class="f full"><label for="fmsg">أي حاجة تحب تقولها (اختياري)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
@@ -537,7 +537,6 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         var lab=(r.length===2&&pEl.getAttribute('data-lap'))?pEl.getAttribute('data-lap'):pEl.getAttribute('data-la');
         t=lab+' '+fmt(r[1])+' '+r[0];
         if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+fmt(r[2])+' '+r[0];
-        if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+fmt(r[3])+' '+r[0];
       }
       pEl.textContent=t; pw.style.display='block';
     };
