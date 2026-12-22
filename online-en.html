@@ -296,6 +296,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <div class="f"><label for="fbranch">Branch</label><select id="fbranch" name="branch"><option value="">Select branch</option><option value="Qena">Qena</option><option value="Dishna">Dishna</option><option value="Qus">Qus</option><option value="Hurghada">Hurghada</option><option value="Cairo">Cairo</option></select></div>
           <div class="f"><label for="country">Country</label><select id="country" name="country" required data-other="Another country"><option value="مصر" selected>Egypt</option><option disabled>──────────────</option><optgroup label="Gulf countries"><option value="السعودية">Saudi Arabia</option><option value="الإمارات">UAE</option><option value="الكويت">Kuwait</option><option value="قطر">Qatar</option><option value="البحرين">Bahrain</option><option value="عمان">Oman</option></optgroup><optgroup label="Arab countries"><option value="الأردن">Jordan</option><option value="لبنان">Lebanon</option><option value="سوريا">Syria</option><option value="العراق">Iraq</option><option value="فلسطين">Palestine</option><option value="اليمن">Yemen</option><option value="السودان">Sudan</option><option value="ليبيا">Libya</option><option value="تونس">Tunisia</option><option value="الجزائر">Algeria</option><option value="المغرب">Morocco</option><option value="موريتانيا">Mauritania</option><option value="الصومال">Somalia</option><option value="جيبوتي">Djibouti</option><option value="جزر القمر">Comoros</option></optgroup><optgroup label="Other countries"><option value="Another country">Another country</option></optgroup></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Type the country</label><input id="countryOther" name="countryOther"></div>
+          <div class="f" id="zoneWrap" style="display:none"><label for="fzone">Time zone</label><select id="fzone" name="zone"></select></div>
           <div class="f" id="govWrap" style="display:none"><label for="gov">Governorate</label><select id="gov" name="gov"><option value="">Select governorate</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Qalyubia</option><option>Sharqia</option><option>Dakahlia</option><option>Beheira</option><option>Monufia</option><option>Gharbia</option><option>Kafr El Sheikh</option><option>Damietta</option><option>Port Said</option><option>Ismailia</option><option>Suez</option><option>North Sinai</option><option>South Sinai</option><option>Beni Suef</option><option>Fayoum</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>New Valley</option><option>Matrouh</option></select></div><div class="f" id="cityWrap" style="display:none"><label for="fcity">City</label><input id="fcity" name="city" type="text" placeholder="Enter city"></div>
           <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="Assessment and session" data-hint="Choose your country to see your price" data-la="Assessment" data-ls="Session" data-lp="8-session package" data-prog="Family programme" data-lprog="Monthly family programme"></p></div>
           <div class="f"><label for="ftz">Your time zone</label><select id="ftz" name="tz"><option data-off="0">Same as Cairo</option><option data-off="60">One hour after Cairo</option><option data-off="120">Two hours after Cairo</option><option data-off="180">Three hours or more after Cairo</option><option>Not sure</option></select></div><div class="f"><label for="fday">Preferred day (optional)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">Preferred time (optional)</label><input id="ftime" name="prefTime" type="time"></div>
@@ -398,6 +399,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </div>
 <script src="assets/js/countries.js?v=2"></script>
 <script src="assets/js/tw-time.js?v=1"></script>
+<script src="assets/js/tw-zones.js?v=1"></script>
 <script>
 (function(){
   var d=document, h=d.documentElement;
@@ -481,6 +483,37 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     });
     syncGov();
   }
+  /* المنطقة الزمنية للدول اللي عندها أكتر من منطقة (أمريكا، روسيا، كندا…) */
+  var zw=d.getElementById('zoneWrap'), zs=d.getElementById('fzone'), tzSel=d.getElementById('ftz');
+  var zLang=(function(){var l=(d.documentElement.getAttribute('lang')||'ar').toLowerCase().slice(0,2);return l==='en'?2:(l==='ru'?3:1);})();
+  function countryISO(v){
+    v=String(v||'').trim(); if(!v||!window.TW_COUNTRIES)return '';
+    var q=v.toLowerCase();
+    for(var i=0;i<TW_COUNTRIES.length;i++){var r=TW_COUNTRIES[i];
+      if(r[1]===v||String(r[2]).toLowerCase()===q||String(r[3]).toLowerCase()===q||String(r[0]).toLowerCase()===q)return r[0];}
+    return '';
+  }
+  function pickedCountry(){
+    var v=cs?cs.value:'';
+    if(cs&&v===cs.getAttribute('data-other')) return co?co.value.trim():'';
+    return v;
+  }
+  function syncZone(){
+    if(!zw||!zs)return;
+    var list=(window.TW_ZONES&&window.TW_ZONES[countryISO(pickedCountry())])||null;
+    var cur=zs.value;
+    zs.innerHTML='';
+    if(!list){ zw.style.display='none'; zs.required=false; if(tzSel)tzSel.parentNode.style.display=''; return; }
+    for(var i=0;i<list.length;i++){
+      var o=d.createElement('option'); o.value=list[i][0]; o.textContent=list[i][zLang]; zs.appendChild(o);
+    }
+    if(cur){for(var k=0;k<zs.options.length;k++){if(zs.options[k].value===cur){zs.selectedIndex=k;break;}}}
+    zw.style.display='flex'; zs.required=true;
+    if(tzSel){ tzSel.selectedIndex=0; tzSel.parentNode.style.display='none'; }
+  }
+  if(cs){ cs.addEventListener('change',syncZone); }
+  if(co){ co.addEventListener('input',syncZone); co.addEventListener('change',syncZone); }
+  syncZone();
   /* price by country + booking type */
   var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice'), tyS=d.getElementById('ftype');
   if(cs&&pw&&pEl){
@@ -568,14 +601,14 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       payload.country=g('country');
       payload.countryOther=(country!==g('country'))?country:'';
       payload.gov=g('gov');
-      payload.city=g('city');
+      payload.city=g('city');payload.zone=(f.querySelector('[name="zone"]')||{}).value||'';
       payload.prefDay=g('prefDay');
       payload.prefTime=g('prefTime');
       payload.message=g('msg');
       try{
         fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       }catch(e){}
-      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('Governorate',g('gov'));}else if(country){add('الدولة',country);}if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('City',g('city'));var pdT=g('prefDay'),ptT=g('prefTime');if(pdT||ptT){var offEl=tzEl&&tzEl.options?tzEl.options[tzEl.selectedIndex]:null,offRaw=offEl?offEl.getAttribute('data-off'):'',offV=(offRaw===null||offRaw==='')?null:+offRaw,cSel=f.querySelector('[name="country"]'),cRaw=cSel?cSel.value:'',cOther=cSel?cSel.getAttribute('data-other'):'',isOther=!!(cRaw&&cOther&&cRaw===cOther),cNm='',tzI='';if(country&&country!=='مصر'){cNm=(cRaw&&!isOther&&cSel&&cSel.selectedIndex>=0)?cSel.options[cSel.selectedIndex].text.trim():country;}if(country&&country!=='مصر'&&window.TW_COUNTRIES){var qc=String(country).trim().toLowerCase();for(var ci=0;ci<TW_COUNTRIES.length;ci++){var rw=TW_COUNTRIES[ci];if(rw[1]===country||String(rw[2]).toLowerCase()===qc||String(rw[3]).toLowerCase()===qc){tzI=rw[5];cNm=rw[2];break;}}}if(tzI){for(var lj=L2.length-1;lj>=0;lj--){if(String(L2[lj]).indexOf('التوقيت:')===0){L2.splice(lj,1);}}}var tline='';if(window.TWTime){if(country==='مصر'){tline=TWTime.line(pdT,ptT,'Africa/Cairo','','en','Preferred time');}else if(tzI){tline=TWTime.line(pdT,ptT,tzI,cNm,'en','Preferred time');}else{tline=TWTime.lineOffset(pdT,ptT,offV,cNm,'en','Preferred time');}}else{tline='Preferred time: '+(pdT+' '+ptT).trim();}L2.push(tline);}add('ملاحظات',g('msg'));return L2.join('\n');})());
+      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';var zSel=f.querySelector('[name="zone"]'),zV=zSel?String(zSel.value||'').trim():'',zLab=(zV&&zSel.selectedIndex>=0)?zSel.options[zSel.selectedIndex].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('Governorate',g('gov'));}else if(country){add('الدولة',country);}if(zV&&zLab)add('Time zone',zLab);if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('City',g('city'));var pdT=g('prefDay'),ptT=g('prefTime');if(pdT||ptT){var offEl=tzEl&&tzEl.options?tzEl.options[tzEl.selectedIndex]:null,offRaw=offEl?offEl.getAttribute('data-off'):'',offV=(offRaw===null||offRaw==='')?null:+offRaw,cSel=f.querySelector('[name="country"]'),cRaw=cSel?cSel.value:'',cOther=cSel?cSel.getAttribute('data-other'):'',isOther=!!(cRaw&&cOther&&cRaw===cOther),cNm='',tzI='';if(country&&country!=='مصر'){cNm=(cRaw&&!isOther&&cSel&&cSel.selectedIndex>=0)?cSel.options[cSel.selectedIndex].text.trim():country;}if(!zV&&country&&country!=='مصر'&&window.TW_COUNTRIES){var qc=String(country).trim().toLowerCase();for(var ci=0;ci<TW_COUNTRIES.length;ci++){var rw=TW_COUNTRIES[ci];if(rw[1]===country||String(rw[2]).toLowerCase()===qc||String(rw[3]).toLowerCase()===qc){tzI=rw[5];cNm=rw[2];break;}}}if(zV){tzI=zV;cNm=zLab;}if(tzI){for(var lj=L2.length-1;lj>=0;lj--){if(String(L2[lj]).indexOf('التوقيت:')===0){L2.splice(lj,1);}}}var tline='';if(window.TWTime){if(country==='مصر'){tline=TWTime.line(pdT,ptT,'Africa/Cairo','','en','Preferred time');}else if(tzI){tline=TWTime.line(pdT,ptT,tzI,cNm,'en','Preferred time');}else{tline=TWTime.lineOffset(pdT,ptT,offV,cNm,'en','Preferred time');}}else{tline='Preferred time: '+(pdT+' '+ptT).trim();}L2.push(tline);}add('ملاحظات',g('msg'));return L2.join('\n');})());
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
     });
