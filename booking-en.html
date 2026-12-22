@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=56">
+<link rel="stylesheet" href="styles.css?v=57">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
@@ -225,13 +225,12 @@
               </select>
             </label>
             <label id="country-field" hidden>Country
-              <select name="country">
-                <option value="Egypt">Egypt</option>
-                <option value="other">Another country</option>
-              </select>
-            </label>
-            <label id="country-other-field" hidden>Country name
-              <input type="text" name="countryOther" placeholder="Write the country name">
+              <div class="cp" data-cp data-lang="en">
+                <input class="cp-input" type="text" placeholder="Type a country or dialling code" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="countryList" aria-autocomplete="list" aria-haspopup="listbox">
+                <input type="hidden" name="country" value="">
+                <ul class="cp-list" id="countryList" role="listbox" aria-label="Country list" hidden></ul>
+              </div>
+              <span class="cp-hint">Times are compared with Egypt and include daylight saving.</span>
             </label>
             <label>Service type
               <select name="serviceType">
@@ -340,6 +339,8 @@
   });
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+<script src="assets/js/countries.js?v=1"></script>
+<script src="assets/js/country-picker.js?v=1"></script>
 <script>
 /* Booking form: all the logic lives here. The button is type="button", so nothing is sent without JavaScript. */
 (function(){
@@ -350,9 +351,6 @@
   var branchField = document.getElementById('branch-field');
   var branchSel = form.querySelector('select[name="branch"]');
   var countryField = document.getElementById('country-field');
-  var countrySel = form.querySelector('select[name="country"]');
-  var countryOtherField = document.getElementById('country-other-field');
-  var countryOtherInput = form.querySelector('input[name="countryOther"]');
   var warn = document.getElementById('wa-blocked');
   var warnLink = document.getElementById('wa-blocked-link');
   var types = form.querySelectorAll('input[name="bookingType"]');
@@ -373,17 +371,10 @@
   function syncCountry(){
     var online = chosenType() === 'Online';
     if(countryField) countryField.hidden = !online;
-    if(countrySel){
-      countrySel.required = online;
-      if(!online) countrySel.value = 'Egypt';
-    }
-    var other = online && countrySel && countrySel.value === 'other';
-    if(countryOtherField) countryOtherField.hidden = !other;
-    if(countryOtherInput && !other) countryOtherInput.value = '';
+    if(window.TWCountry) window.TWCountry.setRequired(online);
   }
   function syncAll(){ syncBranch(); syncCountry(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
-  if(countrySel) countrySel.addEventListener('change', syncCountry);
   syncAll();
 
   function waText(d){
