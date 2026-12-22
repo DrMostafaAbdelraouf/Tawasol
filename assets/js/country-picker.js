@@ -54,7 +54,7 @@
   var NAME = function(r){ return lang==='ar' ? r[1] : (lang==='ru' ? r[3] : r[2]); };
   var rows = window.TW_COUNTRIES.map(function(r){
     var off = offMin(r[5], now);
-    return {iso:r[0], name:NAME(r), alt:(lang==='en' ? r[1] : r[2]), dial:r[4],
+    return {iso:r[0], name:NAME(r), alt:(lang==='en' ? r[1] : r[2]), dial:r[4], tz:r[5],
             off:off, utc:utcText(off), rel:(off==null||EG==null) ? '' : relText(off-EG),
             key:(r[1]+' '+r[2]+' '+r[3]+' '+r[4]).toLowerCase()};
   }).sort(function(a,b){ return a.name.localeCompare(b.name, lang==='ar'?'ar':lang); });
@@ -87,7 +87,7 @@
   list.appendChild(frag);
   var opts = Array.prototype.slice.call(list.children);
 
-  var visible = opts.slice(), active = -1, required = false, open = false;
+  var visible = opts.slice(), active = -1, required = false, open = false, selected = null;
 
   function norm(s){
     return String(s||'').toLowerCase()
@@ -163,6 +163,7 @@
     var li = opts[i] || visible[i];
     if(!li) return;
     var r = li._row;
+    selected = r;
     hidden.value = r.name;
     input.value = r.name;
     opts.forEach(function(o){ o.setAttribute('aria-selected', o===li ? 'true' : 'false'); });
@@ -206,11 +207,13 @@
   window.TWCountry = {
     setRequired: function(on){ required = !!on; if(!on){ input.setCustomValidity(''); } else { validity(); } },
     reset: function(){
-      hidden.value = ''; input.value = ''; input.setCustomValidity('');
+      hidden.value = ''; input.value = ''; input.setCustomValidity(''); selected = null;
       opts.forEach(function(o){ o.setAttribute('aria-selected','false'); });
       closeList();
       if(phone && phone.getAttribute('data-cp-auto')){ phone.value=''; phone.removeAttribute('data-cp-auto'); }
     },
-    value: function(){ return hidden.value; }
+    value: function(){ return hidden.value; },
+    tz: function(){ return selected ? selected.tz : ''; },
+    name: function(){ return selected ? selected.name : ''; }
   };
 })();

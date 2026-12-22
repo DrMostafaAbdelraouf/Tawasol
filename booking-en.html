@@ -340,7 +340,8 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="assets/js/countries.js?v=2"></script>
-<script src="assets/js/country-picker.js?v=1"></script>
+<script src="assets/js/country-picker.js?v=2"></script>
+<script src="assets/js/tw-time.js?v=1"></script>
 <script>
 /* Booking form: all the logic lives here. The button is type="button", so nothing is sent without JavaScript. */
 (function(){
@@ -394,7 +395,7 @@
     if(d.get('serviceType')) lines.push('Service type: ' + d.get('serviceType'));
     if(d.get('caseType')) lines.push('The case is: ' + d.get('caseType'));
     var pd=(d.get('prefDate')||'').trim(), pt=(d.get('prefTime')||'').trim();
-    if(pd||pt) lines.push('Preferred time: ' + (pd+' '+pt).trim());
+    if(pd||pt) lines.push((window.TWTime ? TWTime.line(pd, pt, (window.TWCountry ? TWCountry.tz() : ''), (window.TWCountry ? TWCountry.name() : ''), 'en', 'Preferred time') : ('Preferred time: ' + (pd+' '+pt).trim())));
     if(d.get('hasReports')) lines.push('I have reports to send here.');
     return lines.join('\n');
   }

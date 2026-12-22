@@ -340,7 +340,8 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="assets/js/countries.js?v=2"></script>
-<script src="assets/js/country-picker.js?v=1"></script>
+<script src="assets/js/country-picker.js?v=2"></script>
+<script src="assets/js/tw-time.js?v=1"></script>
 <script>
 /* طلب الحجز: كل المنطق هنا. الزرار type="button" فمفيش أي إرسال من غير جافاسكريبت. */
 (function(){
@@ -394,7 +395,7 @@
     if(d.get('serviceType')) lines.push('نوع الخدمة: ' + d.get('serviceType'));
     if(d.get('caseType')) lines.push('الحالة: ' + d.get('caseType'));
     var pd=(d.get('prefDate')||'').trim(), pt=(d.get('prefTime')||'').trim();
-    if(pd||pt) lines.push('ميعاد مفضّل: ' + (pd+' '+pt).trim());
+    if(pd||pt) lines.push((window.TWTime ? TWTime.line(pd, pt, (window.TWCountry ? TWCountry.tz() : ''), (window.TWCountry ? TWCountry.name() : ''), 'ar', 'ميعاد مفضّل') : ('ميعاد مفضّل: ' + (pd+' '+pt).trim())));
     if(d.get('hasReports')) lines.push('معايا تقارير هبعتها هنا');
     return lines.join('\n');
   }

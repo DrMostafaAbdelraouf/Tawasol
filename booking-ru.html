@@ -340,7 +340,8 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="assets/js/countries.js?v=2"></script>
-<script src="assets/js/country-picker.js?v=1"></script>
+<script src="assets/js/country-picker.js?v=2"></script>
+<script src="assets/js/tw-time.js?v=1"></script>
 <script>
 /* Booking form: all the logic lives here. The button is type="button", so nothing is sent without JavaScript. */
 (function(){
@@ -395,7 +396,7 @@
     if(d.get('serviceType')) lines.push('نوع الخدمة / Тип услуги: ' + d.get('serviceType'));
     if(d.get('caseType')) lines.push('الحالة / Кто пациент: ' + d.get('caseType'));
     var pd=(d.get('prefDate')||'').trim(), pt=(d.get('prefTime')||'').trim();
-    if(pd||pt) lines.push('ميعاد مفضّل / Удобное время: ' + (pd+' '+pt).trim());
+    if(pd||pt) lines.push((window.TWTime ? TWTime.line(pd, pt, (window.TWCountry ? TWCountry.tz() : ''), (window.TWCountry ? TWCountry.name() : ''), 'ru', 'Желаемое время') : ('Желаемое время: ' + (pd+' '+pt).trim())));
     if(d.get('hasReports')) lines.push('У меня есть заключения, пришлю их здесь.');
     return lines.join('\n');
   }
