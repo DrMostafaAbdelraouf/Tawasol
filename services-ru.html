@@ -1352,5 +1352,26 @@
 </script>
 
   <script src="videos.js?v=4"></script>
+<script>
+/* شريط الأزرار تحت: بيختفي لما الزائر ينزل بالصفحة ويرجع لما يطلع — عشان ما يغطّيش أزرار المحتوى */
+(function(){
+  var bar=document.querySelector('.mobile-bar'); if(!bar) return;
+  var last=window.scrollY, hidden=false;
+  bar.style.willChange='transform';
+  bar.style.transition='transform .22s ease';
+  function set(h){
+    if(h===hidden) return;
+    hidden=h;
+    bar.style.transform=h?'translateY(115%)':'translateY(0)';
+  }
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    if(y<=2||y>=max-120){ set(false); last=y; return; }
+    if(y>last+8){ set(true); last=y; }
+    else if(y<last-8){ set(false); last=y; }
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
