@@ -264,7 +264,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </div></section>
 
 <section class="sec price" id="book"><div class="wrap">
-  <span class="eyebrow">الأسعار والحجز</span><h2 class="sec-h">إيه اللي هتدفعه بالظبط</h2><p class="sec-sub"><span class="cur-eg">التقييم والجلسة 400 جنيه، والبرنامج الأسري 1,200 جنيه شهريًا.</span><span class="cur-intl">بره مصر: التقييم 50 دولار، الجلسة 30 دولار، والبرنامج الأسري 120 دولار شهريًا — وكل دولة بتشوف سعرها بعملتها في فورم الحجز.</span></p>
+  <span class="eyebrow">الأسعار والحجز</span><h2 class="sec-h">إيه اللي هتدفعه بالظبط</h2><p class="sec-sub"><span class="cur-eg">التقييم والجلسة 400 جنيه، والبرنامج الأسري 1,400 جنيه شهريًا.</span><span class="cur-intl">بره مصر: التقييم 50 دولار، الجلسة 30 دولار، والبرنامج الأسري 120 دولار شهريًا — وكل دولة بتشوف سعرها بعملتها في فورم الحجز.</span></p>
   <div class="cur-switch" role="group" aria-label="العملة"><button type="button" class="cur-btn" data-cur-btn="eg" aria-pressed="true">مصر</button><button type="button" class="cur-btn" data-cur-btn="intl" aria-pressed="false">بره مصر</button></div>
   <p class="cur-note" id="curNote" hidden>أسعار مصر للحجز من داخل مصر. لو إنت مصري وبتقيم بره مصر، <a href="https://wa.me/201001369000" target="_blank" rel="noopener">كلمني على واتساب</a>.</p>
   <div class="cards">
@@ -276,7 +276,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <div class="amount cur-eg"><b>400</b> <small>جنيه</small></div><div class="amount cur-intl"><b>30</b> <small>دولار</small></div><p class="price-intl">مدة الجلسة 30 دقيقة</p><p class="price-intl cur-eg cur-last">أو باكدج 8 جلسات — السعر على واتساب</p><p class="price-intl cur-intl cur-last">أو باكدج 8 جلسات — 200 دولار</p>
         <a class="btn btn-line btn-sm" href="#book">احجز متابعة</a></article>
       <article class="pcard"><h3>برنامج أسري شهري</h3><p>4 جلسات شهرياً للأسرة — جلسة كل أسبوع. إرشادات وأساليب شغل بيتنفذوا في البيت، ومراجعة اللي اتنفذ.</p>
-        <p class="price-intl">متابعة واتساب يومية</p><div class="amount cur-eg"><b>1,200</b> <small>جنيه / شهر</small></div><div class="amount cur-intl"><b>120</b> <small>دولار / شهر</small></div><p class="price-intl cur-eg cur-last">3 شهور مقدماً = الشهر الرابع هدية (3,600 جنيه)</p><p class="price-intl cur-intl cur-last">3 شهور مقدماً = الشهر الرابع هدية (360 دولار)</p>
+        <p class="price-intl">متابعة واتساب يومية</p><div class="amount cur-eg"><b>1,400</b> <small>جنيه / شهر</small></div><div class="amount cur-intl"><b>120</b> <small>دولار / شهر</small></div><p class="price-intl cur-eg cur-last">3 شهور مقدماً = الشهر الرابع هدية (4,200 جنيه)</p><p class="price-intl cur-intl cur-last">3 شهور مقدماً = الشهر الرابع هدية (360 دولار)</p>
         <a class="btn btn-line btn-sm" href="#book">احجز البرنامج</a></article></div>
   <p class="price-note">البرنامج بيتحجز بعد التقييم، مش بدل التقييم.</p>
   <p class="price-note">متابعة واتساب: ابعت أسئلتك وقت ما تحب — الرد مرة واحدة يومياً في رسالة مجمعة (الجمعة إجازة).</p>
@@ -519,8 +519,9 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   if(cs&&pw&&pEl){
     var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
     var DEF=['USD',50,30,200];
-    var PRG={'مصر':['EGP',1200],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
+    var PRG={'مصر':['EGP',1400],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
     var PRGDEF=['USD',120];
+    var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');};
     var updP=function(){
       var v=cs.value, other=cs.getAttribute('data-other');
       if(!v){pEl.textContent=pEl.getAttribute('data-hint')||'';pw.style.display='block';return;}
@@ -529,14 +530,14 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       if(isProg){
         r=PRG[v]||(v===other?PRGDEF:null);
         if(!r){pw.style.display='none';return;}
-        t=pEl.getAttribute('data-lprog')+' '+r[1]+' '+r[0];
+        t=pEl.getAttribute('data-lprog')+' '+fmt(r[1])+' '+r[0];
       }else{
         r=PR[v]||(v===other?DEF:null);
         if(!r){pw.style.display='none';return;}
         var lab=(r.length===2&&pEl.getAttribute('data-lap'))?pEl.getAttribute('data-lap'):pEl.getAttribute('data-la');
-        t=lab+' '+r[1]+' '+r[0];
-        if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+r[2]+' '+r[0];
-        if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+r[3]+' '+r[0];
+        t=lab+' '+fmt(r[1])+' '+r[0];
+        if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+fmt(r[2])+' '+r[0];
+        if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+fmt(r[3])+' '+r[0];
       }
       pEl.textContent=t; pw.style.display='block';
     };

@@ -285,7 +285,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </div></section>
 
 <section class="sec price" id="book"><div class="wrap">
-  <span class="eyebrow">Цены и запись</span><h2 class="sec-h">Сколько именно вы заплатите</h2><p class="sec-sub"><span class="cur-eg">В Египте обследование и занятие — 400 EGP, месячная программа для семьи — 1 200 EGP.</span><span class="cur-intl">За пределами Египта: обследование — $50, занятие — $30, месячная программа — $120. В форме записи каждая страна видит цену в своей валюте.</span></p>
+  <span class="eyebrow">Цены и запись</span><h2 class="sec-h">Сколько именно вы заплатите</h2><p class="sec-sub"><span class="cur-eg">В Египте обследование и занятие — 400 EGP, месячная программа для семьи — 1 400 EGP.</span><span class="cur-intl">За пределами Египта: обследование — $50, занятие — $30, месячная программа — $120. В форме записи каждая страна видит цену в своей валюте.</span></p>
   <div class="cur-switch" role="group" aria-label="Валюта"><button type="button" class="cur-btn" data-cur-btn="eg" aria-pressed="true">Египет</button><button type="button" class="cur-btn" data-cur-btn="intl" aria-pressed="false">За пределами Египта</button></div>
   <p class="cur-note" id="curNote" hidden>Цены для Египта действуют для занятий внутри Египта. Если вы из Египта и живёте за границей, <a href="https://wa.me/201001369000" target="_blank" rel="noopener">напишите мне в WhatsApp</a>.</p>
   <div class="cards">
@@ -296,7 +296,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <div class="amount cur-eg"><b>400</b> <small>EGP</small></div><div class="amount cur-intl"><b>30</b> <small>USD</small></div><p class="price-intl">Длительность занятия: 30 минут</p><p class="price-intl cur-eg cur-last">Или пакет из 8 занятий — цена в WhatsApp</p><p class="price-intl cur-intl cur-last">Или пакет из 8 занятий — $200</p>
         <a class="btn btn-line btn-sm" href="#book">Записаться на повторную</a></article>
       <article class="pcard"><h3>Месячная программа для семьи</h3><p>Четыре занятия в месяц для семьи, одно в неделю: рекомендации и приёмы для работы дома, плюс разбор того, что уже применяется.</p>
-        <p class="price-intl">Ежедневная поддержка в WhatsApp</p><div class="amount cur-eg"><b>1 200</b> <small>EGP / месяц</small></div><div class="amount cur-intl"><b>$120</b> <small>/ месяц</small></div><p class="price-intl cur-eg cur-last">Оплата за три месяца вперёд — четвёртый бесплатно (3 600 EGP)</p><p class="price-intl cur-intl cur-last">Оплата за три месяца вперёд — четвёртый бесплатно ($360)</p>
+        <p class="price-intl">Ежедневная поддержка в WhatsApp</p><div class="amount cur-eg"><b>1 400</b> <small>EGP / месяц</small></div><div class="amount cur-intl"><b>$120</b> <small>/ месяц</small></div><p class="price-intl cur-eg cur-last">Оплата за три месяца вперёд — четвёртый бесплатно (4 200 EGP)</p><p class="price-intl cur-intl cur-last">Оплата за три месяца вперёд — четвёртый бесплатно ($360)</p>
         <a class="btn btn-line btn-sm" href="#book">Записаться на программу</a></article></div>
   <p class="price-note">Программа оформляется после обследования, а не вместо него.</p>
   <p class="price-note">Поддержка в WhatsApp: пишите в любое время — один сводный ответ в день (пятница — выходной).</p>
@@ -540,8 +540,9 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   if(cs&&pw&&pEl){
     var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
     var DEF=['USD',50,30,200];
-    var PRG={'مصر':['EGP',1200],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
+    var PRG={'مصر':['EGP',1400],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
     var PRGDEF=['USD',120];
+    var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');};
     var updP=function(){
       var v=cs.value, other=cs.getAttribute('data-other');
       if(!v){pEl.textContent=pEl.getAttribute('data-hint')||'';pw.style.display='block';return;}
@@ -550,14 +551,14 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       if(isProg){
         r=PRG[v]||(v===other?PRGDEF:null);
         if(!r){pw.style.display='none';return;}
-        t=pEl.getAttribute('data-lprog')+' '+r[1]+' '+r[0];
+        t=pEl.getAttribute('data-lprog')+' '+fmt(r[1])+' '+r[0];
       }else{
         r=PR[v]||(v===other?DEF:null);
         if(!r){pw.style.display='none';return;}
         var lab=(r.length===2&&pEl.getAttribute('data-lap'))?pEl.getAttribute('data-lap'):pEl.getAttribute('data-la');
-        t=lab+' '+r[1]+' '+r[0];
-        if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+r[2]+' '+r[0];
-        if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+r[3]+' '+r[0];
+        t=lab+' '+fmt(r[1])+' '+r[0];
+        if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+fmt(r[2])+' '+r[0];
+        if(r.length>3) t+=' · '+pEl.getAttribute('data-lp')+' '+fmt(r[3])+' '+r[0];
       }
       pEl.textContent=t; pw.style.display='block';
     };
