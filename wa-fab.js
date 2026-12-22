@@ -1,13 +1,23 @@
 /* زرار الواتساب العايم: بيختفي وهو على الهيرو عشان ما يعدّيش على أزراره أو كلامه،
-   وبيرجع أول ما تنزل تحت الهيرو. لو الجافاسكريبت مشتغلش، الزرار بيفضل ظاهر عادي. */
+   وبيختفي كمان وهو على كارت الفورم عشان ما يغطيش أي خانة أو سهم فيها،
+   وبيرجع أول ما تنزل تحت. لو الجافاسكريبت مشتغلش، الزرار بيفضل ظاهر عادي. */
 (function () {
   var fab = document.querySelector('.wa-fab');
   var hero = document.querySelector('.hero');
   if (!fab || !hero) return;
+  var forms = [].slice.call(document.querySelectorAll('.form-card, #bookStart'));
+  function coversForm() {
+    var vh = window.innerHeight || 0;
+    for (var i = 0; i < forms.length; i++) {
+      var r = forms[i].getBoundingClientRect();
+      if (r.top < vh - 60 && r.bottom > 60) return true;
+    }
+    return false;
+  }
   function update() {
     var r = hero.getBoundingClientRect();
     var visible = r.bottom > 0 && r.top < (window.innerHeight || 0);
-    if (visible) { fab.classList.add('is-hidden'); }
+    if (visible || coversForm()) { fab.classList.add('is-hidden'); }
     else { fab.classList.remove('is-hidden'); }
   }
   window.addEventListener('scroll', update, { passive: true });
