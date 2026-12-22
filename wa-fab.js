@@ -4,8 +4,8 @@
    وبيرجع أول ما تنزل تحت. لو الجافاسكريبت مشتغلش، الزرار بيفضل ظاهر عادي. */
 (function () {
   var fab = document.querySelector('.wa-fab');
+  if (!fab) return;
   var hero = document.querySelector('.hero');
-  if (!fab || !hero) return;
   var forms = [].slice.call(document.querySelectorAll('.form-card, #bookStart, #gallery, #center'));
   function coversForm() {
     var vh = window.innerHeight || 0;
@@ -16,8 +16,8 @@
     return false;
   }
   function update() {
-    var r = hero.getBoundingClientRect();
-    var visible = r.bottom > 0 && r.top < (window.innerHeight || 0);
+    var visible = false;
+    if (hero) { var r = hero.getBoundingClientRect(); visible = r.bottom > 0 && r.top < (window.innerHeight || 0); }
     if (visible || coversForm()) { fab.classList.add('is-hidden'); }
     else { fab.classList.remove('is-hidden'); }
   }
