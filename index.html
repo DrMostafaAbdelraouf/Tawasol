@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
@@ -955,24 +955,26 @@
 
   <script src="videos.js?v=4"></script>
 <script>
-/* شريط الأزرار تحت: بيختفي لما الزائر ينزل بالصفحة ويرجع لما يطلع — عشان ما يغطّيش أزرار المحتوى */
+/* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
-  var last=window.scrollY, hidden=false;
-  bar.style.willChange='transform';
-  bar.style.transition='transform .22s ease';
-  function set(h){
-    if(h===hidden) return;
-    hidden=h;
-    bar.style.transform=h?'translateY(115%)':'translateY(0)';
+  var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
+  function apply(){ bar.classList.toggle('mb-away', dir||over); }
+  function inStrip(){
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
+      if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
+    return false;
   }
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY;
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    if(y<=2||y>=max-120){ set(false); last=y; return; }
-    if(y>last+8){ set(true); last=y; }
-    else if(y<last-8){ set(false); last=y; }
-  },{passive:true});
+  function upd(){
+    var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
+    if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
+    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  window.addEventListener('load',upd);
+  upd();
 })();
 </script>
 </body>

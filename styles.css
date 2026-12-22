@@ -385,7 +385,11 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
   position:fixed;inset-inline:0;bottom:0;z-index:90;
   display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
   background:#fff;border-top:1px solid var(--line);
+  pointer-events:none;transition:transform .22s ease;
 }
+.mobile-bar a,.mobile-bar button{pointer-events:auto}
+.mobile-bar.mb-away{transform:translateY(115%)}
+.mobile-bar.mb-away a,.mobile-bar.mb-away button{pointer-events:none}
 .mb-btn{
   flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:.95rem;
   padding:12px 10px;border-radius:14px;

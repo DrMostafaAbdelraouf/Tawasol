@@ -28,7 +28,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Offer", "name": "Онлайн-обследование", "price": 400, "priceCurrency": "EGP", "availability": "https://schema.org/InStock", "url": "https://drmostafaabdelraouf.github.io/Tawasol/online-ru.html#book", "seller": {"@type": "Physician", "name": "Д-р Мустафа Абдельрауф"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как проходит онлайн-консультация?", "acceptedAnswer": {"@type": "Answer", "text": "Консультация идёт по видео в WhatsApp или в другом удобном приложении. Нужны стабильный интернет, тихая комната и спокойная обстановка."}}, {"@type": "Question", "name": "Приём будет по моему времени?", "acceptedAnswer": {"@type": "Answer", "text": "Да — записываю по вашему местному времени, а не по каирскому, и учитываю разницу."}}, {"@type": "Question", "name": "Как оплатить из-за пределов Египта?", "acceptedAnswer": {"@type": "Answer", "text": "Способ оплаты я согласую с вами в том же чате WhatsApp до консультации, стоимость подтверждаю для вашей страны. На сайте оплаты нет."}}, {"@type": "Question", "name": "С какими странами вы работаете?", "acceptedAnswer": {"@type": "Answer", "text": "Из любой точки со стабильным интернетом — арабский мир, Залив и не только."}}, {"@type": "Question", "name": "Что подготовить до обследования?", "acceptedAnswer": {"@type": "Answer", "text": "Старые отчёты, шкалы и результаты обследований, а также ваши наблюдения о речи и поведении дома и в школе. Если отчётов нет — не проблема, приходите как есть."}}, {"@type": "Question", "name": "Консультация только для детей?", "acceptedAnswer": {"@type": "Answer", "text": "И для детей, и для взрослых: дети с задержкой речи, языка и при аутизме; взрослые после инсульта и с афазией."}}, {"@type": "Question", "name": "Заменяет ли онлайн-обследование личный приём?", "acceptedAnswer": {"@type": "Answer", "text": "Оно определяет нарушение и план. Если нужен осмотр или инструменты, недоступные онлайн, я говорю об этом сразу."}}, {"@type": "Question", "name": "Сколько именно стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Онлайн-обследование в Египте — 400 EGP. За пределами Египта цену подтверждаю в WhatsApp до записи."}}, {"@type": "Question", "name": "Как работает поддержка в WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Вы можете писать нам в WhatsApp в любое время. Мы отвечаем раз в день одним сводным сообщением на все ваши вопросы — не на каждое сообщение отдельно, — чтобы прочитать всё и дать продуманный ответ. Пятница — выходной. Если что-то действительно срочно, начните сообщение со слова СРОЧНО. Всё, что требует более подробного объяснения или изменения плана, разбирается на занятии."}}]}</script>
 
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -724,24 +724,26 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 })();
 </script>
 <script>
-/* شريط الأزرار تحت: بيختفي لما الزائر ينزل بالصفحة ويرجع لما يطلع — عشان ما يغطّيش أزرار المحتوى */
+/* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
-  var last=window.scrollY, hidden=false;
-  bar.style.willChange='transform';
-  bar.style.transition='transform .22s ease';
-  function set(h){
-    if(h===hidden) return;
-    hidden=h;
-    bar.style.transform=h?'translateY(115%)':'translateY(0)';
+  var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
+  function apply(){ bar.classList.toggle('mb-away', dir||over); }
+  function inStrip(){
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
+      if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
+    return false;
   }
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY;
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    if(y<=2||y>=max-120){ set(false); last=y; return; }
-    if(y>last+8){ set(true); last=y; }
-    else if(y<last-8){ set(false); last=y; }
-  },{passive:true});
+  function upd(){
+    var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
+    if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
+    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  window.addEventListener('load',upd);
+  upd();
 })();
 </script>
 </body></html>

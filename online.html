@@ -28,7 +28,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Offer", "name": "تقييم أونلاين", "price": 400, "priceCurrency": "EGP", "availability": "https://schema.org/InStock", "url": "https://drmostafaabdelraouf.github.io/Tawasol/online.html#book", "seller": {"@type": "Physician", "name": "د. مصطفى عبدالرؤوف عزوز"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي بتتم الجلسة أونلاين؟", "acceptedAnswer": {"@type": "Answer", "text": "الجلسة فيديو على واتساب أو أي برنامج نتفق عليه. كل اللي محتاجه: نت ثابت، ومكان هادي، والحالة تكون مرتاحة."}}, {"@type": "Question", "name": "الجلسة بتوقيت بلدي إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "بحدد الميعاد بتوقيت بلدك إنت، مش بتوقيت القاهرة، وأراعي فرق التوقيت بينا."}}, {"@type": "Question", "name": "إزاي أدفع وأنا بره مصر؟", "acceptedAnswer": {"@type": "Answer", "text": "بحدد معاك طريقة الدفع في نفس محادثة واتساب قبل الجلسة، والسعر بيتأكد حسب البلد. مفيش دفع على الموقع."}}, {"@type": "Question", "name": "بتشتغل مع أي دول؟", "acceptedAnswer": {"@type": "Answer", "text": "من أي مكان فيه نت ثابت — الوطن العربي والخليج وغيرهم."}}, {"@type": "Question", "name": "إيه اللي أجهزه قبل التقييم؟", "acceptedAnswer": {"@type": "Answer", "text": "أي تقارير أو مقاييس أو تحاليل قديمة، وملاحظاتك عن الكلام والسلوك في البيت والمدرسة. ولو مفيش تقارير، مش مشكلة — تعال زي ما إنت."}}, {"@type": "Question", "name": "الجلسة للأطفال بس ولا للكبار كمان؟", "acceptedAnswer": {"@type": "Answer", "text": "للاتنين — أطفال في تأخر الكلام واللغة والتوحد، وكبار في حالات ما بعد الجلطات والأفيزيا."}}, {"@type": "Question", "name": "التقييم الأونلاين بيغني عن الحضور؟", "acceptedAnswer": {"@type": "Answer", "text": "بيحدد نوع الاضطراب والخطة. ولو الحالة محتاجة فحص أو أدوات مش متاحة أونلاين، بقولك وقتها."}}, {"@type": "Question", "name": "السعر كام بالظبط؟", "acceptedAnswer": {"@type": "Answer", "text": "التقييم أونلاين في مصر ٤٠٠ جنيه. بره مصر بأكد السعر على واتساب قبل الحجز."}}, {"@type": "Question", "name": "إزاي المتابعة على واتساب؟", "acceptedAnswer": {"@type": "Answer", "text": "تقدر تبعت أسئلتك على واتساب في أي وقت. بنرد مرة واحدة كل يوم برسالة مجمعة فيها كل أسئلتك — مش رسالة برسالة — عشان نقراها كلها ونرد رد مفيد مش مستعجل. الجمعة إجازة. ولو في حاجة مستعجلة فعلاً اكتب «مستعجل» في أول الرسالة. وأي حاجة محتاجة شرح أطول أو تعديل في الخطة بتتعمل في جلسة."}}]}</script>
 
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -703,24 +703,26 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 })();
 </script>
 <script>
-/* شريط الأزرار تحت: بيختفي لما الزائر ينزل بالصفحة ويرجع لما يطلع — عشان ما يغطّيش أزرار المحتوى */
+/* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
-  var last=window.scrollY, hidden=false;
-  bar.style.willChange='transform';
-  bar.style.transition='transform .22s ease';
-  function set(h){
-    if(h===hidden) return;
-    hidden=h;
-    bar.style.transform=h?'translateY(115%)':'translateY(0)';
+  var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
+  function apply(){ bar.classList.toggle('mb-away', dir||over); }
+  function inStrip(){
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
+      if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
+    return false;
   }
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY;
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    if(y<=2||y>=max-120){ set(false); last=y; return; }
-    if(y>last+8){ set(true); last=y; }
-    else if(y<last-8){ set(false); last=y; }
-  },{passive:true});
+  function upd(){
+    var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
+    if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
+    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  window.addEventListener('load',upd);
+  upd();
 })();
 </script>
 </body></html>
