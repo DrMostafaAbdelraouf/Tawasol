@@ -746,8 +746,8 @@ section[id]{scroll-margin-top:96px}
 /* ===== education timeline ===== */
 .about-link{display:block;margin:26px 0 0}
 .edu{background:#fff}
-.edu-timeline{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.edu-item{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--mist);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px}
+.edu-timeline{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.edu-item{display:grid;grid-template-columns:auto 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .edu-icon{width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--navy)}
 .edu-degree{margin:0;font-size:1.02rem;font-weight:800;color:var(--navy);line-height:1.45;direction:ltr;text-align:right}
 .edu-uni{margin:6px 0 0;font-size:.82rem;font-weight:600;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start}
@@ -755,7 +755,7 @@ section[id]{scroll-margin-top:96px}
 .edu-major{margin:8px 0 0;font-size:.8rem;line-height:1.6;color:var(--muted);text-align:right}
 .edu-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;justify-content:flex-end}
 .edu-tags li{font-size:.76rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-@media (min-width:900px){.edu-item{grid-template-columns:auto 1fr;gap:18px;padding:22px 24px}.edu-timeline{gap:18px}}
+@media (min-width:900px){.edu-item{grid-template-columns:auto 1fr;gap:18px}.edu-timeline{gap:12px}}
 
 /* ===== continuing education and certificates ===== */
 .ce{background:var(--mist);padding-block:48px}
