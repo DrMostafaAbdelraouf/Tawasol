@@ -403,3 +403,15 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 .auth-in{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:start}
 @media (max-width:1023px){.auth-in{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:16px}}
 @media (max-width:600px){.auth-in{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px}}
+
+/* خلية الاسم في شريط الإثبات: عمود أعرض والاسم في سطر واحد */
+.auth-in{grid-template-columns:1.5fr repeat(5,minmax(0,1fr))!important;align-items:start}
+.auth-in>div:first-child b{white-space:nowrap;font-size:.95rem;line-height:1.5}
+.auth-in>div:first-child span{display:block;max-width:22ch}
+@media (max-width:1023px){
+  .auth-in{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .auth-in>div:first-child b{white-space:normal}
+}
+@media (max-width:600px){
+  .auth-in{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
