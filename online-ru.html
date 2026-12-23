@@ -183,7 +183,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <p class="h1-sub">Видеосессия со мной из дома, в вашем часовом поясе, для детей, взрослых и пожилых. Обследование, которое показывает проблему в коммуникации, языке, речи или голосе, и реабилитация по понятному плану. Родители уходят с пониманием проблемы и практическими шагами, с которых можно начать дома.</p>
         <p class="hero-stance">«Я объясняю родителям, что происходит на самом деле, и даю шаги, которые можно выполнять дома — без сложных терминов.»</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#bookStart">Записаться на онлайн-обследование</a>
+          <a class="btn btn-gold" href="#bookStart" data-btype="Онлайн-обследование">Записаться на онлайн-обследование</a>
           <a class="btn btn-ghost" href="https://wa.me/201001369000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%20%D0%9C%D1%83%D1%81%D1%82%D0%B0%D1%84%D0%B0%2C%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%D1%8E.">Спросить в WhatsApp</a>
           <a class="btn btn-ghost" href="#quiz">Пройти проверку за минуту — бесплатно</a>
         </div>
@@ -298,13 +298,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   <div class="cards">
       <article class="pcard hi"><span class="tag">Лучший старт</span><h3>Онлайн-обследование</h3><p>Первый шаг — видеосессия, на которой мы разбираем случай, определяем проблему и обсуждаем, как её решать.</p>
         <div class="amount cur-eg cur-last"><b>400</b> <small>EGP</small></div><div class="amount cur-intl cur-last"><b>50</b> <small>USD</small></div>
-        <a class="btn btn-gold btn-sm" href="#bookStart">Записаться на обследование</a></article>
+        <a class="btn btn-gold btn-sm" href="#bookStart" data-btype="Онлайн-обследование">Записаться на обследование</a></article>
       <article class="pcard"><h3>Повторная консультация</h3><p>Вместе с вами проверяю прогресс и корректирую план и домашнюю программу.</p>
         <div class="amount cur-eg"><b>400</b> <small>EGP</small></div><div class="amount cur-intl"><b>30</b> <small>USD</small></div><p class="price-intl">Длительность занятия: 30 минут</p><p class="price-intl">Одна поддержка в WhatsApp в течение 7 дней</p>
-        <a class="btn btn-line btn-sm" href="#bookStart">Записаться на повторную</a></article>
+        <a class="btn btn-line btn-sm" href="#bookStart" data-btype="Повторная консультация">Записаться на повторную</a></article>
       <article class="pcard"><h3>Месячная программа для семьи</h3><p>Четыре занятия в месяц для семьи, одно в неделю: рекомендации и приёмы для работы дома, плюс разбор того, что уже применяется.</p>
         <p class="price-intl">8 поддержек в WhatsApp в месяц</p><div class="amount cur-eg cur-last"><b>1 600</b> <small>EGP / месяц</small></div><div class="amount cur-intl cur-last"><b>$120</b> <small>/ месяц</small></div>
-        <a class="btn btn-line btn-sm" href="#bookStart">Записаться на программу</a></article></div>
+        <a class="btn btn-line btn-sm" href="#bookStart" data-btype="Программа для семьи">Записаться на программу</a></article></div>
   <p class="price-note">Программа оформляется после обследования, а не вместо него.</p>
   <p class="price-note">Поддержка в WhatsApp — в рабочие дни, пятница — выходной.</p>
   <p class="pnote">На сайте оплаты нет. Способ оплаты я согласую с вами в WhatsApp до занятия.</p>
@@ -320,8 +320,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <div class="f"><label for="fname">Ваше имя</label><input id="fname" name="name" required autocomplete="name"></div>
           <div class="f"><label for="fphone">Ваш номер WhatsApp</label><input id="fphone" name="phone" required inputmode="tel" dir="ltr"><p class="form-err" id="phoneErr">Для цен Египта нужен египетский мобильный номер.</p></div>
           <div class="f"><label for="fage">Возраст</label><input id="fage" name="age" inputmode="numeric"></div>
-          <div class="f"><label for="ftype">Тип записи</label><select id="ftype" name="type"><option>Осмотр и оценка</option><option>Онлайн-обследование</option><option>Повторная консультация</option><option>Программа для семьи</option><option>Семейное консультирование</option><option>Вопрос до записи</option></select></div>
-          <div class="f"><label for="fbranch">Филиал</label><select id="fbranch" name="branch"><option value="">Выберите филиал</option><option value="Кена">Кена</option><option value="Дишна">Дишна</option><option value="Кус">Кус</option><option value="Хургада">Хургада</option><option value="Каир">Каир</option></select></div>
+          <div class="f"><label for="ftype">Тип записи</label><select id="ftype" name="type"><option>Онлайн-обследование</option><option>Повторная консультация</option><option>Программа для семьи</option><option>Семейное консультирование</option><option>Вопрос до записи</option></select></div>
           <div class="f"><label for="country">Страна</label><select id="country" name="country" required data-other="Другая страна"><option value="مصر" selected>Египет</option><option disabled>──────────────</option><optgroup label="Страны Залива"><option value="السعودية">Саудовская Аравия</option><option value="الإمارات">ОАЭ</option><option value="الكويت">Кувейт</option><option value="قطر">Катар</option><option value="البحرين">Бахрейн</option><option value="عمان">Оман</option></optgroup><optgroup label="Арабские страны"><option value="الأردن">Иордания</option><option value="لبنان">Ливан</option><option value="سوريا">Сирия</option><option value="العراق">Ирак</option><option value="فلسطين">Палестина</option><option value="اليمن">Йемен</option><option value="السودان">Судан</option><option value="ليبيا">Ливия</option><option value="تونس">Тунис</option><option value="الجزائر">Алжир</option><option value="المغرب">Марокко</option><option value="موريتانيا">Мавритания</option><option value="الصومال">Сомали</option><option value="جيبوتي">Джибути</option><option value="جزر القمر">Коморы</option></optgroup><optgroup label="Другие страны"><option value="Другая страна">Другая страна</option></optgroup></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Название страны</label><input id="countryOther" name="countryOther"></div>
           <div class="f" id="zoneWrap" style="display:none"><label for="fzone">Часовой пояс</label><select id="fzone" name="zone"></select></div>
@@ -625,7 +624,6 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       payload.phone=g('phone');
       payload.age=g('age');
       payload.bookingType=g('type');
-      payload.branch=g('branch');
       payload.country=g('country');
       payload.countryOther=(country!==g('country'))?country:'';
       payload.gov=g('gov');
@@ -636,7 +634,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       try{
         fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       }catch(e){}
-      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';var zSel=f.querySelector('[name="zone"]'),zV=zSel?String(zSel.value||'').trim():'',zLab=(zV&&zSel.selectedIndex>=0)?zSel.options[zSel.selectedIndex].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('Мухафаза',g('gov'));}else if(country){add('الدولة',country);}if(zV&&zLab)add('Часовой пояс',zLab);if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('Город',g('city'));var pdT=g('prefDay'),ptT=g('prefTime');if(pdT||ptT){var offEl=tzEl&&tzEl.options?tzEl.options[tzEl.selectedIndex]:null,offRaw=offEl?offEl.getAttribute('data-off'):'',offV=(offRaw===null||offRaw==='')?null:+offRaw,cSel=f.querySelector('[name="country"]'),cRaw=cSel?cSel.value:'',cOther=cSel?cSel.getAttribute('data-other'):'',isOther=!!(cRaw&&cOther&&cRaw===cOther),cNm='',tzI='';if(country&&country!=='مصر'){cNm=(cRaw&&!isOther&&cSel&&cSel.selectedIndex>=0)?cSel.options[cSel.selectedIndex].text.trim():country;}if(!zV&&country&&country!=='مصر'&&window.TW_COUNTRIES){var qc=String(country).trim().toLowerCase();for(var ci=0;ci<TW_COUNTRIES.length;ci++){var rw=TW_COUNTRIES[ci];if(rw[1]===country||String(rw[2]).toLowerCase()===qc||String(rw[3]).toLowerCase()===qc){tzI=rw[5];cNm=rw[3];break;}}}if(zV){tzI=zV;cNm=zLab;}if(tzI){for(var lj=L2.length-1;lj>=0;lj--){if(String(L2[lj]).indexOf('التوقيت:')===0){L2.splice(lj,1);}}}var tline='';if(window.TWTime){if(country==='مصر'){tline=TWTime.line(pdT,ptT,'Africa/Cairo','','ru','Желаемое время');}else if(tzI){tline=TWTime.line(pdT,ptT,tzI,cNm,'ru','Желаемое время');}else{tline=TWTime.lineOffset(pdT,ptT,offV,cNm,'ru','Желаемое время');}}else{tline='Желаемое время: '+(pdT+' '+ptT).trim();}L2.push(tline);}add('ملاحظات',g('msg'));return L2.join('\n');})());
+      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';var zSel=f.querySelector('[name="zone"]'),zV=zSel?String(zSel.value||'').trim():'',zLab=(zV&&zSel.selectedIndex>=0)?zSel.options[zSel.selectedIndex].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(country==='مصر'){if(g('gov'))add('Мухафаза',g('gov'));}else if(country){add('الدولة',country);}if(zV&&zLab)add('Часовой пояс',zLab);if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('Город',g('city'));var pdT=g('prefDay'),ptT=g('prefTime');if(pdT||ptT){var offEl=tzEl&&tzEl.options?tzEl.options[tzEl.selectedIndex]:null,offRaw=offEl?offEl.getAttribute('data-off'):'',offV=(offRaw===null||offRaw==='')?null:+offRaw,cSel=f.querySelector('[name="country"]'),cRaw=cSel?cSel.value:'',cOther=cSel?cSel.getAttribute('data-other'):'',isOther=!!(cRaw&&cOther&&cRaw===cOther),cNm='',tzI='';if(country&&country!=='مصر'){cNm=(cRaw&&!isOther&&cSel&&cSel.selectedIndex>=0)?cSel.options[cSel.selectedIndex].text.trim():country;}if(!zV&&country&&country!=='مصر'&&window.TW_COUNTRIES){var qc=String(country).trim().toLowerCase();for(var ci=0;ci<TW_COUNTRIES.length;ci++){var rw=TW_COUNTRIES[ci];if(rw[1]===country||String(rw[2]).toLowerCase()===qc||String(rw[3]).toLowerCase()===qc){tzI=rw[5];cNm=rw[3];break;}}}if(zV){tzI=zV;cNm=zLab;}if(tzI){for(var lj=L2.length-1;lj>=0;lj--){if(String(L2[lj]).indexOf('التوقيت:')===0){L2.splice(lj,1);}}}var tline='';if(window.TWTime){if(country==='مصر'){tline=TWTime.line(pdT,ptT,'Africa/Cairo','','ru','Желаемое время');}else if(tzI){tline=TWTime.line(pdT,ptT,tzI,cNm,'ru','Желаемое время');}else{tline=TWTime.lineOffset(pdT,ptT,offV,cNm,'ru','Желаемое время');}}else{tline='Желаемое время: '+(pdT+' '+ptT).trim();}L2.push(tline);}add('ملاحظات',g('msg'));return L2.join('\n');})());
       window.open(txt,'_blank','noopener');
       var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
     });
@@ -651,6 +649,18 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 })();
 </script>
 
+<script>
+/* زرار الحجز بيفتح الفورم بنوعه هو — والزائر يقدر يغيّره بعد كده */
+(function(){
+  var sel=document.getElementById('ftype'); if(!sel) return;
+  [].forEach.call(document.querySelectorAll('[data-btype]'),function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-btype');
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===v){ sel.selectedIndex=i; break; } }
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   var h=document.documentElement, gate=document.getElementById('curGate');
