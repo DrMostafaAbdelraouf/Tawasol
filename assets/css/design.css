@@ -119,7 +119,7 @@ p,li{line-height:1.85}
 .hero-quiet a{color:var(--c-navy);font-weight:500;text-decoration:none;border-bottom:1px solid var(--c-line)}
 .hero-stance{margin:24px 0 0;padding-inline-start:16px;border-inline-start:1px solid var(--c-gold);
   font-size:var(--t2);line-height:1.85;color:var(--c-body);font-weight:400}
-.hero-chips,.chips{display:none}
+.hero .chips,.hero-chips{display:none}
 
 /* ---------- Sections: white / cream rhythm ---------- */
 .section{padding-block:var(--section)}
@@ -187,3 +187,38 @@ body.at-hero .header-cta{opacity:0;visibility:hidden;pointer-events:none;transfo
 .bf-more summary::after{content:"+";float:left;font-weight:500;color:var(--c-gold-deep)}
 .bf-more[open] summary::after{content:"–"}
 .bf-more[open] summary{margin-bottom:8px}
+/* header lockup: one line on mobile, «د.» hidden there only */
+.brand-d{font-weight:inherit}
+.brand-disc{width:44px;height:44px;border-radius:50%;flex:none}
+.site-header .header-inner{padding-block:8px}
+@media (max-width:719px){
+  .brand-d{display:none}
+  .site-header .header-inner{min-height:0;padding-block:6px}
+  .site-header .brand{gap:8px}
+  .site-header .brand-text strong{font-size:17px;line-height:1.25;white-space:nowrap}
+  .site-header .brand-text span{font-size:10.5px;line-height:1.4;white-space:nowrap}
+}
+
+/* country lists (not hero chips) */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0}
+.chips li{font-size:var(--t2);color:var(--c-body);position:relative}
+.chips li+li::before{content:"·";position:absolute;inset-inline-start:-11px;color:var(--c-gold)}
+/* overseas: wide family photo + countries line */
+.hero-photo--wide img{aspect-ratio:4/3}
+.hero-where{margin:20px 0 0;font-size:var(--t2);line-height:1.9;color:var(--c-body)}
+.hero-where b{font-weight:500;color:var(--c-navy-ink)}
+/* neutralise the old arch frame on every page */
+.hero-photo{border-radius:0;border:0;background:none;box-shadow:none;overflow:visible;aspect-ratio:auto;max-width:none}
+.hero-photo img{position:static;width:100%;height:auto;object-fit:cover;border-radius:var(--r-raised);aspect-ratio:4/5;object-position:50% 30%;transform:none!important}
+.hero-photo--wide img{aspect-ratio:4/3;object-position:50% 42%}
+@media (max-width:899px){.hero-photo{max-width:none}}
+/* mobile header: keep the row inside 390 */
+@media (max-width:719px){
+  .site-header .header-inner{padding-inline:14px;gap:8px}
+  .site-header .brand{gap:6px;min-width:0}
+  .site-header .brand-text{min-width:0}
+  .site-header .brand-text strong{font-size:16.5px}
+  .site-header .brand-text span{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+  .menu-btn{width:44px;height:44px}
+}
+@media (min-width:1025px){.hero-photo--wide{align-self:start;margin-block-start:34px}}
