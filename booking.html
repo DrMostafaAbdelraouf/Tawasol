@@ -230,11 +230,6 @@
                 <option>القاهرة</option>
               </select>
             </label>
-            <label id="gov-field">المحافظة
-              <select name="gov" required>
-                <option value="">اختار المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
-              </select>
-            </label>
             <label id="country-field" hidden>الدولة
               <div class="cp" data-cp data-lang="ar">
                 <input class="cp-input" type="text" placeholder="اكتب اسم الدولة أو كود الاتصال" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="countryList" aria-autocomplete="list" aria-haspopup="listbox">
@@ -242,6 +237,11 @@
                 <ul class="cp-list" id="countryList" role="listbox" aria-label="قائمة الدول" hidden></ul>
               </div>
               <span class="cp-hint">المواعيد بتتظبط على توقيت بلدك، وبنراعي التوقيت الصيفي.</span>
+            </label>
+            <label id="gov-field" hidden>المحافظة
+              <select name="gov">
+                <option value="">اختار المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+              </select>
             </label>
             <label id="zone-field" hidden>المنطقة الزمنية
               <select name="zone" id="zoneSel"></select>
@@ -383,8 +383,6 @@
   function syncBranch(){
     var online = chosenType() === 'أونلاين';
     if(branchField) branchField.hidden = online;
-    var govField = document.getElementById('gov-field');
-    if(govField){ govField.hidden = online; var gs = govField.querySelector('select'); if(gs) gs.required = !online; }
     if(branchSel){
       branchSel.required = !online;
       if(online) branchSel.value = '';
@@ -396,6 +394,18 @@
     if(countryField) countryField.hidden = !online;
     if(window.TWCountry) window.TWCountry.setRequired(online);
   }
+  /* المحافظة: بتظهر في الأونلاين جوه مصر بس، ومطلوبة وقتها بس */
+  function syncGov(){
+    var govField = document.getElementById('gov-field');
+    if(!govField) return;
+    var online = chosenType() === 'أونلاين';
+    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
+    var show = online && iso === 'EG';
+    govField.hidden = !show;
+    var gs = govField.querySelector('select');
+    if(gs){ gs.required = show; if(!show) gs.value = ''; }
+  }
+  document.addEventListener('tw-country', syncGov);
   /* سطر التوقيت: بيختفي لمصر وبيظهر لأي دولة تانية */
   function syncHint(){
     if(!cpHint) return;
@@ -422,7 +432,7 @@
   }
   document.addEventListener('tw-country', syncZone);
   syncZone();
-  function syncAll(){ syncBranch(); syncCountry(); }
+  function syncAll(){ syncBranch(); syncCountry(); syncGov(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
   syncAll();
 
@@ -433,13 +443,13 @@
     if(d.get('phone'))       lines.push('الموبايل: ' + d.get('phone'));
     if((d.get('age') || '').trim()) lines.push('السن: ' + d.get('age').trim());
     if(d.get('branch'))      lines.push('الفرع: ' + d.get('branch'));
-    if(d.get('gov'))         lines.push('المحافظة: ' + d.get('gov'));
     if(d.get('bookingType')) lines.push('نوع الحجز: ' + d.get('bookingType'));
     if(d.get('bookingType') === 'أونلاين'){
       var country = d.get('country') || '';
       if(country === 'دولة أخرى') country = (d.get('countryOther') || '').trim() || 'دولة أخرى';
       if(country) lines.push('الدولة: ' + country);
       if(zV&&zLab) lines.push('المنطقة الزمنية: ' + zLab);
+      if(d.get('gov')) lines.push('المحافظة: ' + d.get('gov'));
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة: ' + m);

@@ -230,11 +230,6 @@
                 <option value="القاهرة">Каир</option>
               </select>
             </label>
-            <label id="gov-field">Провинция
-              <select name="gov" required>
-                <option value="">Выберите провинцию</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
-              </select>
-            </label>
             <label id="country-field" hidden>Страна
               <div class="cp" data-cp data-lang="ru">
                 <input class="cp-input" type="text" placeholder="Страна или код страны" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="countryList" aria-autocomplete="list" aria-haspopup="listbox">
@@ -242,6 +237,11 @@
                 <ul class="cp-list" id="countryList" role="listbox" aria-label="Список стран" hidden></ul>
               </div>
               <span class="cp-hint">Время указывается по вашему часовому поясу, с учётом перехода на летнее время.</span>
+            </label>
+            <label id="gov-field" hidden>Провинция
+              <select name="gov">
+                <option value="">Выберите провинцию</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+              </select>
             </label>
             <label id="zone-field" hidden>Часовой пояс
               <select name="zone" id="zoneSel"></select>
@@ -380,8 +380,6 @@
   function syncBranch(){
     var online = chosenType() === 'أونلاين';
     if(branchField) branchField.hidden = online;
-    var govField = document.getElementById('gov-field');
-    if(govField){ govField.hidden = online; var gs = govField.querySelector('select'); if(gs) gs.required = !online; }
     if(branchSel){
       branchSel.required = !online;
       if(online) branchSel.value = '';
@@ -393,6 +391,18 @@
     if(countryField) countryField.hidden = !online;
     if(window.TWCountry) window.TWCountry.setRequired(online);
   }
+  /* Провинция: показывается только для онлайн-записи внутри Египта, и только тогда обязательна */
+  function syncGov(){
+    var govField = document.getElementById('gov-field');
+    if(!govField) return;
+    var online = chosenType() === 'أونلاين';
+    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
+    var show = online && iso === 'EG';
+    govField.hidden = !show;
+    var gs = govField.querySelector('select');
+    if(gs){ gs.required = show; if(!show) gs.value = ''; }
+  }
+  document.addEventListener('tw-country', syncGov);
   /* سطر التوقيت: بيختفي لمصر وبيظهر لأي دولة تانية */
   function syncHint(){
     if(!cpHint) return;
@@ -419,7 +429,7 @@
   }
   document.addEventListener('tw-country', syncZone);
   syncZone();
-  function syncAll(){ syncBranch(); syncCountry(); }
+  function syncAll(){ syncBranch(); syncCountry(); syncGov(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
   syncAll();
 
@@ -437,6 +447,7 @@
       if(country === 'other') country = (d.get('countryOther') || '').trim() || 'دولة أخرى';
       if(country) lines.push('الدولة / Страна: ' + country);
       if(zV&&zLab) lines.push('Часовой пояс: ' + zLab);
+      if(d.get('gov')) lines.push('المحافظة / Провинция: ' + d.get('gov'));
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('الرسالة / Сообщение: ' + m);
