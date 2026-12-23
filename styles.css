@@ -1531,3 +1531,7 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .social-icon[data-net="telegram"]{background:#26A5E4;border-color:#26A5E4;color:#fff}
 .social-icon[data-net="whatsapp"]{background:#25D366;border-color:#25D366;color:#fff}
 .social-card:hover .social-icon{filter:brightness(1.1)}
+
+/* المنيو: نص قصير على الديسكتوب ونص كامل في دراور الموبايل */
+.nav .nav-s{display:none}
+@media (min-width:900px){.nav .nav-l{display:none}.nav .nav-s{display:inline}}
