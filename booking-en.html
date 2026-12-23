@@ -356,6 +356,7 @@
   var branchField = document.getElementById('branch-field');
   var branchSel = form.querySelector('select[name="branch"]');
   var countryField = document.getElementById('country-field');
+  var cpHint = countryField ? countryField.querySelector('.cp-hint') : null;
   var warn = document.getElementById('wa-blocked');
   var warnLink = document.getElementById('wa-blocked-link');
   var types = form.querySelectorAll('input[name="bookingType"]');
@@ -378,6 +379,14 @@
     if(countryField) countryField.hidden = !online;
     if(window.TWCountry) window.TWCountry.setRequired(online);
   }
+  /* سطر التوقيت: بيختفي لمصر وبيظهر لأي دولة تانية */
+  function syncHint(){
+    if(!cpHint) return;
+    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
+    cpHint.style.display = (iso && iso !== 'EG') ? '' : 'none';
+  }
+  document.addEventListener('tw-country', syncHint);
+  syncHint();
   /* المنطقة الزمنية للدول اللي عندها أكتر من منطقة */
   var zoneField = document.getElementById('zone-field'), zoneSel = document.getElementById('zoneSel');
   var zLang = (function(){var l=(document.documentElement.getAttribute('lang')||'ar').toLowerCase().slice(0,2);return l==='en'?2:(l==='ru'?3:1);})();
