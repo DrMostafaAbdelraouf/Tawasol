@@ -28,7 +28,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Offer", "name": "Онлайн-обследование", "price": 400, "priceCurrency": "EGP", "availability": "https://schema.org/InStock", "url": "https://drmostafaabdelraouf.github.io/Tawasol/online-ru.html#book", "seller": {"@type": "Physician", "name": "Д-р Мустафа Абдельрауф"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как проходит онлайн-консультация?", "acceptedAnswer": {"@type": "Answer", "text": "Консультация идёт по видео в Zoom, Google Meet или звонком в WhatsApp — как удобнее для случая. Нужны стабильный интернет, тихая комната и спокойная обстановка."}}, {"@type": "Question", "name": "Приём будет по моему времени?", "acceptedAnswer": {"@type": "Answer", "text": "Да — записываю по вашему местному времени, а не по каирскому, и учитываю разницу."}}, {"@type": "Question", "name": "Как оплатить из-за пределов Египта?", "acceptedAnswer": {"@type": "Answer", "text": "Способ оплаты я согласую с вами в том же чате WhatsApp до консультации, стоимость подтверждаю для вашей страны. На сайте оплаты нет."}}, {"@type": "Question", "name": "С какими странами вы работаете?", "acceptedAnswer": {"@type": "Answer", "text": "Из любой точки со стабильным интернетом — арабский мир, Залив и не только."}}, {"@type": "Question", "name": "Что подготовить до обследования?", "acceptedAnswer": {"@type": "Answer", "text": "Старые отчёты, шкалы и результаты обследований, а также ваши наблюдения о речи и поведении дома и в школе. Если отчётов нет — не проблема, приходите как есть."}}, {"@type": "Question", "name": "Консультация только для детей?", "acceptedAnswer": {"@type": "Answer", "text": "И для детей, и для взрослых: дети с задержкой речи, языка и при аутизме; взрослые после инсульта и с афазией."}}, {"@type": "Question", "name": "Заменяет ли онлайн-обследование личный приём?", "acceptedAnswer": {"@type": "Answer", "text": "Оно определяет нарушение и план. Если нужен осмотр или инструменты, недоступные онлайн, я говорю об этом сразу."}}, {"@type": "Question", "name": "Сколько именно стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Онлайн-обследование и занятие — 400 EGP, месячная программа для семьи — 1 600 EGP."}}, {"@type": "Question", "name": "Как работает поддержка в WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Вы можете писать нам в WhatsApp в любое время. Мы отвечаем раз в день одним сводным сообщением на все ваши вопросы — не на каждое сообщение отдельно, — чтобы прочитать всё и дать продуманный ответ. Пятница — выходной. Если что-то действительно срочно, начните сообщение со слова СРОЧНО. Всё, что требует более подробного объяснения или изменения плана, разбирается на занятии."}}]}</script>
 
-<link rel="stylesheet" href="styles.css?v=68">
+<link rel="stylesheet" href="styles.css?v=69">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -133,9 +133,9 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="ru.html" aria-label="Tawasol Centers for Speech and Language Disorders, Dr. Mostafa Abdelraouf Azoz">
-      <img src="assets/img/logo.png" width="56" height="56" alt="Логотип центров «Тавасуль» для расстройств речи и языка" class="brand-logo">
+      <img src="assets/img/logo-disc.png" width="44" height="44" alt="Логотип центров «Тавасуль» для расстройств речи и языка" class="brand-disc">
       <span class="brand-text">
-        <strong>Д-р Мустафа Абдельрауф Азоз</strong>
+        <strong>Д-р Мустафа Абдельрауф<span class="bz"> Азоз</span></strong>
         <span>Центры «Тавасуль» для расстройств речи и языка</span>
       </span>
     </a>
@@ -145,8 +145,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <a href="about-ru.html"><span class="nav-l">О докторе</span><span class="nav-s">О враче</span></a>
       <a href="services-ru.html">Услуги</a>
       <a href="branches-ru.html">Филиалы</a>
-      <a href="online-ru.html" aria-current="page"><span class="nav-l">Online-консультация — в Египте</span><span class="nav-s">Онлайн — Египет</span></a>
-      <a href="overseas-ru.html"><span class="nav-l">Online-консультация — за пределами Египта</span><span class="nav-s">Онлайн — за рубежом</span></a>
+      <details class="nav-drop">
+        <summary>Онлайн</summary>
+        <div class="nav-drop-panel">
+          <a href="online-ru.html" aria-current="page">В Египте</a>
+          <a href="overseas-ru.html">За пределами Египта</a>
+        </div>
+      </details>
       <a href="booking-ru.html#contact">Контакты</a>
       <a class="nav-mobile-only" href="services-ru.html#conditions">С какими состояниями мы работаем</a>
       <a class="nav-mobile-only" href="ru.html#reviews">Отзывы и рекомендации</a>
@@ -182,14 +187,11 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <span class="eyebrow">Д-р Мустафа Абдельрауф — PhD по нарушениям речи и языка, университет Бени-Суэйф</span>
         <h1><span class="h1-name">Онлайн-консультации, обследование и занятия по речи — для детей и взрослых</span></h1>
         <p class="h1-sub">Видеосессия со мной из дома, в вашем часовом поясе, для детей, взрослых и пожилых. Обследование, которое показывает проблему в коммуникации, языке, речи или голосе, и реабилитация по понятному плану. Родители уходят с пониманием проблемы и практическими шагами, с которых можно начать дома.</p>
-        <p class="hero-stance">«Я объясняю родителям, что происходит на самом деле, и даю шаги, которые можно выполнять дома — без сложных терминов.»</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#bookStart" data-btype="Онлайн-обследование">Записаться на онлайн-обследование</a>
         </div>
         <p class="assess-line">Обследование длится 30 минут: на нём определяем проблему, и вы уходите с планом занятий, который мы проходим с вами дома, шаг за шагом.</p>
         <p class="hero-quiet"><a href="https://wa.me/201001369000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%20%D0%9C%D1%83%D1%81%D1%82%D0%B0%D1%84%D0%B0%2C%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%D1%8E.">Спросить в WhatsApp</a><span>·</span><a href="#quiz">Пройти проверку за минуту — бесплатно</a></p>
-        <p style="margin-top:10px;font-size:.86rem;color:var(--muted);line-height:1.75">Целесообразность онлайн-занятия определяется после первичного обследования.</p>
-        <p style="margin-top:14px;font-size:.92rem;color:var(--ink)">Запись, расписание и ответы в WhatsApp — с командой ассистентов д-ра Мустафы. Обследование, занятия и контроль плана лечения — с ним самим.</p>
         <p style="margin-top:12px;font-size:.95rem"><a href="overseas-ru.html" style="color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px">Вы за пределами Египта? Страница записи за рубежом →</a></p>
       </div>
       <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="Д-р Мустафа Абдельрауф" width="854" height="1280" fetchpriority="high"></figure>
@@ -233,7 +235,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 
 <section class="sec" id="gallery" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
   <span class="eyebrow">Центр</span><h2 class="sec-h">Внутри филиала в Кене</h2><p class="sec-sub">Настоящие фотографии филиала в Кене — чтобы вы увидели место до записи.</p>
-  <div class="galstrip" role="list"><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-reception.jpg"><img src="assets/img/center-reception.jpg" alt="Ресепшен центров «Тавасуль» в Кене" loading="lazy"></button><figcaption class="gcap">Приём</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-waiting.jpg"><img src="assets/img/center-waiting.jpg" alt="Зал ожидания центров «Тавасуль» в Кене" loading="lazy"></button><figcaption class="gcap">Зал ожидания</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-inside.jpg"><img src="assets/img/center-inside.jpg" alt="Коридор в центрах «Тавасуль» в Кене, ведущий к залу и туалету" loading="lazy"></button><figcaption class="gcap">Внутри центра</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-office.jpg"><img src="assets/img/center-office.jpg" alt="Стол доктора в центрах «Тавасуль» — деревянный стол, стулья и логотип на стене" loading="lazy"></button><figcaption class="gcap">Кабинет доктора</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-chaise.jpg"><img src="assets/img/center-chaise.jpg" alt="Кушетка в кабинете обследования центров «Тавасуль»" loading="lazy"></button><figcaption class="gcap">Кушетка для обследования</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-kids-1.jpg"><img src="assets/img/room-kids-1.jpg" alt="Детская зона — весь кабинет: бассейн с шариками, машинки и рисунки Микки Мауса с логотипом центров «Тавасуль»" loading="lazy"></button><figcaption class="gcap">Детская зона</figcaption></figure></div>
+  <div class="galstrip" role="list"><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-reception.jpg"><img src="assets/img/center-reception.jpg" alt="Ресепшен центров «Тавасуль» в Кене" loading="lazy"></button><figcaption class="gcap">Приём</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-waiting.jpg"><img src="assets/img/center-waiting.jpg" alt="Зал ожидания центров «Тавасуль» в Кене" loading="lazy"></button><figcaption class="gcap">Зал ожидания</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-inside.jpg"><img src="assets/img/center-inside.jpg" alt="Коридор в центрах «Тавасуль» в Кене, ведущий к залу и туалету" loading="lazy"></button><figcaption class="gcap">Внутри центра</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-learning-1.jpg"><img src="assets/img/room-learning-1.jpg" alt="غرفة تنمية المهارات في مركز تواصل بقنا" loading="lazy"></button><figcaption class="gcap">Кабинет доктора</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-chaise.jpg"><img src="assets/img/center-chaise.jpg" alt="Кушетка в кабинете обследования центров «Тавасуль»" loading="lazy"></button><figcaption class="gcap">Кушетка для обследования</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-kids-1.jpg"><img src="assets/img/room-kids-1.jpg" alt="Детская зона — весь кабинет: бассейн с шариками, машинки и рисунки Микки Мауса с логотипом центров «Тавасуль»" loading="lazy"></button><figcaption class="gcap">Детская зона</figcaption></figure></div>
   <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-line btn-sm" href="gallery-ru.html">Смотреть все фотографии</a><a class="btn btn-gold btn-sm" href="https://www.google.com/maps/place/?q=place_id:ChIJ3Xx37xnJThQRvq2mAmfKOyU" target="_blank" rel="noopener">Посмотреть место на Google Картах</a></p>
 </div></section>
 <dialog class="lb" id="lb"><button class="x" aria-label="close">✕</button><img id="lbi" alt=""></dialog>
@@ -348,7 +350,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </div></section>
 
 <section class="sec" id="branches"><div class="wrap">
-  <span class="eyebrow">Филиалы</span><h2 class="sec-h">3 филиала в Кене, Дишне и Кусе — и визиты по записи в Хургаде и Каире</h2>
+  <span class="eyebrow">Филиалы</span><h2 class="sec-h">3 филиала: Кена, Дишна и Кус. Визиты по записи в Каире и Хургаде</h2>
   <div class="branches">
       <article class="bcard main rv"><h3>Кена <span class="btag">Главный</span></h3><p>Улица Школ, рядом с залом «Мираж», напротив здания медстрахования</p><p>Открыто каждый день, кроме пятницы</p><p class="bphones" dir="ltr">01001369000 · 01100043443</p>
         <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D8%B1%D8%A7%D9%83%D8%B2%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%82%D9%86%D8%A7" target="_blank" rel="noopener">Карта</a><a href="https://wa.me/201001369000?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D0%B5%20%D0%9A%D0%B5%D0%BD%D0%B0" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+201001369000" dir="ltr">Звонок</a></div></article>
@@ -687,19 +689,42 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <script>
 /* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
+  /* قائمة «أونلاين»: مفتوحة دايمًا في دراور الموبايل */
+  var drop=document.querySelector('.nav-drop');
+  if(drop){var dmq=window.matchMedia('(max-width:899px)');
+    var dsync=function(){drop.open=dmq.matches;};
+    dsync(); if(dmq.addEventListener){dmq.addEventListener('change',dsync);}else if(dmq.addListener){dmq.addListener(dsync);}
+  }
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
   var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
   function apply(){ bar.classList.toggle('mb-away', dir||over); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
   }
+  function atHero(){
+    var h=document.querySelector('.hero'); if(!h) return false;
+    var r=h.getBoundingClientRect(); return r.bottom > 96;
+  }
+  var ctaAway=false;
+  /* النداء الأساسي في الهيرو: لو ظاهر ومرتاح (40px تحت) نخفي زر الهيدر، لو مش ظاهر نوريه فورًا */
+  function heroCtaRoom(){
+    var b=document.querySelector('.hero .btn-gold')||document.querySelector('.hero .btn');
+    if(!b) return true;
+    var r=b.getBoundingClientRect(), vh=window.innerHeight;
+    var d=vh-r.bottom;
+    if(d>40) ctaAway=true; else if(d<0) ctaAway=false;
+    return ctaAway;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); var room=heroCtaRoom();
+    over=inStrip()||room;
+    document.body.classList.toggle('at-hero', room);
+    apply();
   }
   window.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd);

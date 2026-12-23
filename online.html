@@ -28,7 +28,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Offer", "name": "تقييم أونلاين", "price": 400, "priceCurrency": "EGP", "availability": "https://schema.org/InStock", "url": "https://drmostafaabdelraouf.github.io/Tawasol/online.html#book", "seller": {"@type": "Physician", "name": "د. مصطفى عبدالرؤوف عزوز"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي بتتم الجلسة أونلاين؟", "acceptedAnswer": {"@type": "Answer", "text": "الجلسة فيديو على Zoom أو Google Meet أو مكالمة واتساب — اللي أسهل للحالة. كل اللي محتاجه: نت ثابت، ومكان هادي، والحالة تكون مرتاحة."}}, {"@type": "Question", "name": "الجلسة بتوقيت بلدي إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "بحدد الميعاد بتوقيت بلدك إنت، مش بتوقيت القاهرة، وأراعي فرق التوقيت بينا."}}, {"@type": "Question", "name": "إزاي أدفع وأنا بره مصر؟", "acceptedAnswer": {"@type": "Answer", "text": "بحدد معاك طريقة الدفع في نفس محادثة واتساب قبل الجلسة، والسعر بيتأكد حسب البلد. مفيش دفع على الموقع."}}, {"@type": "Question", "name": "بتشتغل مع أي دول؟", "acceptedAnswer": {"@type": "Answer", "text": "من أي مكان فيه نت ثابت — الوطن العربي والخليج وغيرهم."}}, {"@type": "Question", "name": "إيه اللي أجهزه قبل التقييم؟", "acceptedAnswer": {"@type": "Answer", "text": "أي تقارير أو مقاييس أو تحاليل قديمة، وملاحظاتك عن الكلام والسلوك في البيت والمدرسة. ولو مفيش تقارير، مش مشكلة — تعال زي ما إنت."}}, {"@type": "Question", "name": "الجلسة للأطفال بس ولا للكبار كمان؟", "acceptedAnswer": {"@type": "Answer", "text": "للاتنين — أطفال في تأخر الكلام واللغة والتوحد، وكبار في حالات ما بعد الجلطات والأفيزيا."}}, {"@type": "Question", "name": "التقييم الأونلاين بيغني عن الحضور؟", "acceptedAnswer": {"@type": "Answer", "text": "بيحدد نوع الاضطراب والخطة. ولو الحالة محتاجة فحص أو أدوات مش متاحة أونلاين، بقولك وقتها."}}, {"@type": "Question", "name": "السعر كام بالظبط؟", "acceptedAnswer": {"@type": "Answer", "text": "التقييم والجلسة أونلاين 400 جنيه، والبرنامج الأسري 1,600 جنيه شهريًا."}}, {"@type": "Question", "name": "إزاي المتابعة على واتساب؟", "acceptedAnswer": {"@type": "Answer", "text": "تقدر تبعت أسئلتك على واتساب في أي وقت. بنرد مرة واحدة كل يوم برسالة مجمعة فيها كل أسئلتك — مش رسالة برسالة — عشان نقراها كلها ونرد رد مفيد مش مستعجل. الجمعة إجازة. ولو في حاجة مستعجلة فعلاً اكتب «مستعجل» في أول الرسالة. وأي حاجة محتاجة شرح أطول أو تعديل في الخطة بتتعمل في جلسة."}}]}</script>
 
-<link rel="stylesheet" href="styles.css?v=68">
+<link rel="stylesheet" href="styles.css?v=69">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -103,8 +103,68 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 .hero .btn-ghost{color:var(--navy);border-color:#CBD8EE;background:#fff}
 .hero-actions .btn{white-space:normal}
 #bookStart{scroll-margin-top:88px}
+
+/* ================= Design pass (preview) ================= */
+/* الهيدر: اسم الدكتور كلوجو */
+.site-header{background:rgba(255,255,255,.94);backdrop-filter:saturate(1.1) blur(10px);border-bottom:1px solid rgba(30,60,120,.08)}
+.brand-text{padding-inline-start:14px;border-inline-start:1px solid rgba(30,60,120,.16)}
+.brand-text strong{font-size:1.24rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:var(--navy-ink)}
+.brand-text span{font-size:.66rem;letter-spacing:.09em;font-weight:700;color:var(--gold-text)}
+.brand-logo{box-shadow:0 0 0 1px rgba(30,60,120,.08),0 12px 26px -18px rgba(22,41,90,.8);border-radius:50%}
+/* الهيرو: بلوكات وخلفية */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#F5F8FF 0%,#FBFCFE 55%,#fff 100%)}
+.hero::before{content:"";position:absolute;inset-inline-end:-190px;top:-170px;width:540px;height:540px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(220,190,100,.30),rgba(220,190,100,0) 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset-inline-start:-140px;bottom:-160px;width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(30,60,120,.12),rgba(30,60,120,0) 66%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;background:#fff;
+  border:1px solid rgba(30,60,120,.10);box-shadow:0 14px 34px -26px rgba(22,41,90,.9);font-size:.78rem;font-weight:700;color:var(--navy)}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.h1-name{font-weight:900;letter-spacing:-.02em;line-height:1.14}
+.h1-sub{font-size:1.02rem;line-height:1.95;color:var(--navy-soft);max-width:46ch}
+.hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.hero-chips li{font-size:.78rem;font-weight:700;color:var(--navy);background:rgba(30,60,120,.055);
+  border:1px solid rgba(30,60,120,.09);border-radius:999px;padding:7px 14px}
+.hero-stance{position:relative;padding-inline-start:16px;border-inline-start:3px solid var(--gold);color:var(--navy-ink);font-weight:600}
+.hero-actions .btn-gold{box-shadow:0 22px 44px -26px rgba(201,169,76,.95)}
+.hero-photo{position:relative}
+.hero-photo img{border-radius:26px;box-shadow:0 50px 90px -60px rgba(22,41,90,.9)}
+.hero-photo::after{content:"";position:absolute;inset:16px;border:1px solid rgba(220,190,100,.55);border-radius:20px;pointer-events:none}
+.hero-card{position:absolute;inset-inline-start:-12px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px 16px;box-shadow:0 28px 60px -34px rgba(22,41,90,.85);max-width:250px}
+.hero-card b{display:block;font-size:.92rem;font-weight:900;color:var(--navy-ink);line-height:1.3}
+.hero-card span{display:block;font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.5}
+/* الأسعار: بلوكات كروت */
+#book .cards{gap:20px}
+.pcard{position:relative;border:1px solid var(--line);border-radius:20px;background:#fff;padding:26px 24px 24px;
+  box-shadow:0 34px 64px -54px rgba(22,41,90,.85);transition:transform .2s ease,box-shadow .2s ease}
+.pcard::before{content:"";position:absolute;inset-inline:24px;top:0;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--gold),rgba(220,190,100,.18))}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 44px 76px -54px rgba(22,41,90,.95)}
+.pcard h3{font-size:1.14rem;font-weight:900;letter-spacing:-.01em}
+.pcard .amount{margin-top:16px;display:flex;align-items:baseline;gap:6px}
+.pcard .amount b{font-size:2.15rem;font-weight:900;letter-spacing:-.03em;color:var(--navy-ink);line-height:1}
+.pcard .amount small{font-size:.82rem;color:var(--muted);font-weight:700}
+.pcard.hi{border-color:rgba(220,190,100,.7);background:linear-gradient(180deg,#FFFDF6,#fff)}
+.pcard .tag{position:absolute;inset-inline-end:20px;top:-13px;background:var(--gold);color:#241b00;
+  font-weight:800;border-radius:999px;padding:5px 13px;font-size:.7rem;letter-spacing:.01em}
+.pcard .btn{margin-top:18px;width:100%;justify-content:center}
+.pcard .btn-line{background:#fff;border:1px solid #CBD8EE;color:var(--navy);font-weight:800}
+.pcard .btn-line:hover{border-color:var(--navy);background:#fff}
+.hero-card{max-width:min(300px,86%);inset-inline-start:18px;bottom:18px;z-index:2}
+@media (max-width:560px){
+  .brand-text strong{font-size:1.02rem;letter-spacing:0}
+  .brand-text span{font-size:.6rem;letter-spacing:.05em}
+  .brand-logo{width:44px;height:44px}
+  .hero-card{inset-inline-start:14px;bottom:14px;max-width:calc(100% - 28px);padding:10px 13px}
+  .hero-card b{font-size:.84rem}
+  .hero-card span{font-size:.68rem}
+  .h1-name{font-size:1.6rem}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "name": "مراكز تواصل لاضطرابات التخاطب", "alternateName": "Tawasol Centers for Speech and Language Disorders", "url": "https://drmostafaabdelraouf.github.io/Tawasol/", "logo": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/doctor-hero.jpg", "sameAs": ["https://www.facebook.com/Tawasol.Centers/", "https://www.facebook.com/Dr.Mostafa.Abdelraof", "https://www.youtube.com/@Dr.MostafaAzoz", "https://instagram.com/tawasol.centers", "https://www.threads.net/@tawasol.centers", "https://www.tiktok.com/@dr.mostafa.abdelraof", "https://www.linkedin.com/in/mostafa-abdelraof/"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": ["+201001369000", "+201100043443", "+201032909091", "+201032909096", "+201032909098"], "availableLanguage": ["ar", "en", "ru"]}, "founder": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, {"@type": ["Person", "Physician"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician", "name": "د. مصطفى عبدالرؤوف عزوز", "alternateName": "Dr. Mostafa Abdelraouf Azoz", "jobTitle": "استشاري اضطرابات التخاطب", "medicalSpecialty": "اضطرابات التخاطب — النطق والكلام واللغة والصوت", "url": "https://drmostafaabdelraouf.github.io/Tawasol/about.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/doctor-hero.jpg", "worksFor": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "دكتوراه اضطرابات التخاطب — جامعة بني سويف"}, "sameAs": ["https://www.facebook.com/Tawasol.Centers/", "https://www.facebook.com/Dr.Mostafa.Abdelraof", "https://www.youtube.com/@Dr.MostafaAzoz", "https://instagram.com/tawasol.centers", "https://www.threads.net/@tawasol.centers", "https://www.tiktok.com/@dr.mostafa.abdelraof", "https://www.linkedin.com/in/mostafa-abdelraof/"]}, {"@type": ["MedicalClinic", "LocalBusiness"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#branch-qena", "name": "مراكز تواصل — فرع قنا", "url": "https://drmostafaabdelraouf.github.io/Tawasol/branches.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "telephone": ["+201001369000", "+201100043443"], "parentOrganization": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "address": {"@type": "PostalAddress", "addressLocality": "قنا", "addressRegion": "قنا", "addressCountry": "EG", "streetAddress": "شارع المدارس، بجوار قاعة ميراج، أمام التأمين الصحي"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "23:00"}], "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "فرع قنا: تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار في مدينة قنا — شارع المدارس، بجوار قاعة ميراج، أمام التأمين الصحي، مع تقييم وجلسات أونلاين.", "medicalSpecialty": "SpeechPathology", "areaServed": {"@type": "City", "name": "قنا"}}, {"@type": ["MedicalClinic", "LocalBusiness"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#branch-deshna", "name": "مراكز تواصل — فرع دشنا", "url": "https://drmostafaabdelraouf.github.io/Tawasol/branches.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "telephone": ["+201032909096"], "parentOrganization": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "address": {"@type": "PostalAddress", "addressLocality": "دشنا", "addressRegion": "قنا", "addressCountry": "EG"}, "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "فرع دشنا: تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار في مدينة دشنا، مع تقييم وجلسات أونلاين.", "medicalSpecialty": "SpeechPathology", "areaServed": {"@type": "City", "name": "دشنا"}}, {"@type": ["MedicalClinic", "LocalBusiness"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#branch-qous", "name": "مراكز تواصل — فرع قوص", "url": "https://drmostafaabdelraouf.github.io/Tawasol/branches.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "telephone": ["+201032909098"], "parentOrganization": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "address": {"@type": "PostalAddress", "addressLocality": "قوص", "addressRegion": "قنا", "addressCountry": "EG"}, "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "فرع قوص: تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار في مدينة قوص، مع تقييم وجلسات أونلاين.", "medicalSpecialty": "SpeechPathology", "areaServed": {"@type": "City", "name": "قوص"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://drmostafaabdelraouf.github.io/Tawasol/index.html"}, {"@type": "ListItem", "position": 2, "name": "استشارة أونلاين", "item": "https://drmostafaabdelraouf.github.io/Tawasol/online.html"}]}]}</script>
+  <link rel="stylesheet" href="assets/css/design.css?v=1">
 </head>
 <body data-lang="ar">
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -112,9 +172,9 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
-      <img src="assets/img/logo.png" width="56" height="56" alt="شعار مراكز تواصل لاضطرابات التخاطب" class="brand-logo">
+      <img src="assets/img/logo-disc.png" width="44" height="44" alt="شعار مراكز تواصل لاضطرابات التخاطب" class="brand-disc">
       <span class="brand-text">
-        <strong>د. مصطفى عبدالرؤوف عزوز</strong>
+        <strong><span class="brand-d">د. </span>مصطفى عبدالرؤوف<span class="bz"> عزوز</span></strong>
         <span>مراكز تواصل لاضطرابات التخاطب</span>
       </span>
     </a>
@@ -124,8 +184,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <a href="about.html">عن الدكتور</a>
       <a href="services.html">الخدمات</a>
       <a href="branches.html">الفروع</a>
-      <a href="online.html" aria-current="page"><span class="nav-l">استشارة أونلاين — داخل مصر</span><span class="nav-s">أونلاين — داخل مصر</span></a>
-      <a href="overseas.html"><span class="nav-l">استشارة أونلاين — خارج مصر</span><span class="nav-s">أونلاين — خارج مصر</span></a>
+      <details class="nav-drop">
+        <summary>أونلاين</summary>
+        <div class="nav-drop-panel">
+          <a href="online.html" aria-current="page">داخل مصر</a>
+          <a href="overseas.html">خارج مصر</a>
+        </div>
+      </details>
       <a href="booking.html#contact">تواصل</a>
       <a class="nav-mobile-only" href="services.html#conditions">الحالات اللي بنتعامل معاها</a>
       <a class="nav-mobile-only" href="index.html#reviews">تقييمات وتوصيات</a>
@@ -155,27 +220,22 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </header>
 
 <section class="hero" id="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">د. مصطفى عبدالرؤوف عزوز — دكتوراه اضطرابات التخاطب، جامعة بني سويف</span>
-        <h1><span class="h1-name">استشارات وتقييم وجلسات تخاطب أونلاين — للأطفال والكبار</span></h1>
-        <p class="h1-sub">جلسة فيديو معايا من البيت وبتوقيتك، للأطفال والبالغين وكبار السن. تقييم يوضح المشكلة في التواصل أو اللغة أو النطق أو الصوت، وتأهيل مبني على خطة واضحة. الأهل يمشوا فاهمين المشكلة، ومعاهم خطوات عملية يبدأوا بيها في البيت.</p>
-        <p class="hero-stance">«بشرح للأهل اللي بيحصل بالظبط، وأديهم خطوات ينفّذوها في البيت — من غير كلام كبير.»</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#bookStart" data-btype="تقييم أونلاين">احجز تقييم أونلاين</a>
-        </div>
-        <p class="assess-line">التقييم ٣٠ دقيقة: بنحدد فيها المشكلة، وتطلع منها بخطة علاج بنمشيها معاك من البيت خطوة بخطوة.</p>
-        <p class="hero-quiet"><a href="https://wa.me/201001369000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2.">استفسار على واتساب</a><span>·</span><a href="#quiz">اعمل اختبار الدقيقة — مجاني</a></p>
-        <p style="margin-top:10px;font-size:.86rem;color:var(--muted);line-height:1.75">ملاءمة الجلسة الأونلاين تتحدد بعد التقييم الأولي.</p>
-        <p style="margin-top:14px;font-size:.92rem;color:var(--ink)">الحجز والمواعيد والرد على الواتساب مع الفريق المساعد. التقييم والجلسات ومتابعة الخطة العلاجية مع د. مصطفى نفسه.</p>
-        <p style="margin-top:12px;font-size:.95rem"><a href="overseas.html" style="color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px">بره مصر؟ شوف صفحة الحجز من بره مصر ←</a></p>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">د. مصطفى عبدالرؤوف عزوز</p>
+      <h1 class="hero-title">استشارات وتقييم وجلسات تخاطب أونلاين — للأطفال والكبار</h1>
+      <p class="hero-value">جلسة فيديو معه من البيت وبتوقيتك. تقييم يوضح المشكلة في التواصل أو اللغة أو النطق أو الصوت، وخطة تأهيل واضحة تمشي عليها الأسرة خطوة بخطوة.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#bookStart" data-btype="تقييم أونلاين">احجز تقييم أونلاين</a>
+        <a class="hero-tel" href="https://wa.me/201001369000">استفسار على واتساب</a>
       </div>
-      <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="د. مصطفى عبدالرؤوف عزوز" width="854" height="1280" fetchpriority="high"></figure>
+      <p class="assess-line">التقييم ٣٠ دقيقة: بنحدد فيها المشكلة، وتطلع منها بخطة علاج بنمشيها معاك من البيت خطوة بخطوة.</p>
+      <p class="hero-quiet"><a href="#quiz">اعمل اختبار الدقيقة — مجاني</a><span>·</span><a href="overseas.html">بره مصر؟ شوف صفحة الحجز من بره مصر ←</a></p>
     </div>
+    <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="د. مصطفى عبدالرؤوف عزوز" width="854" height="1280" fetchpriority="high"></figure>
   </div>
 </section>
-<div class="auth"><div class="wrap"><div class="auth-in"><div><b>دكتوراه</b><span>اضطرابات التخاطب — جامعة بني سويف</span></div><div><b>استشاري</b><span>مجموعة تواصل والمستشفيات العسكرية</span></div><div><b>بشتغل في المجال</b><span>من 2014</span></div><div><b>3 فروع</b><span>قنا · دشنا · قوص<br>وزيارات في القاهرة والغردقة</span></div><div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ3Xx37xnJThQRvq2mAmfKOyU" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>4.9 من 5</b><span>41 تقييم على جوجل</span></a></div></div></div></div>
+<div class="auth"><div class="wrap"><div class="auth-in"><div><b>د. مصطفى عبدالرؤوف عزوز</b><span>دكتوراه في اضطرابات التخاطب — جامعة بني سويف</span></div><div><b>استشاري</b><span>مجموعة تواصل والمستشفيات العسكرية</span></div><div><b>بشتغل في المجال</b><span>من 2014</span></div><div><b>3 فروع</b><span>قنا · دشنا · قوص<br>وزيارات في القاهرة والغردقة</span></div><div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ3Xx37xnJThQRvq2mAmfKOyU" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>4.9 من 5</b><span>41 تقييم على جوجل</span></a></div></div></div></div>
 <div class="wrap" style="margin-top:24px;margin-bottom:24px">
   <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
     <div style="border:1px solid var(--accent);border-radius:14px;padding:16px 18px;background:var(--white);box-shadow:inset 0 0 0 1px var(--accent)">
@@ -212,7 +272,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 
 <section class="sec" id="gallery" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
   <span class="eyebrow">المركز</span><h2 class="sec-h">من داخل فرع قنا</h2><p class="sec-sub">صور حقيقية من فرع قنا — عشان تشوف المكان قبل ما تحجز.</p>
-  <div class="galstrip" role="list"><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-reception.jpg"><img src="assets/img/center-reception.jpg" alt="استقبال مراكز تواصل بقنا" loading="lazy"></button><figcaption class="gcap">الاستقبال</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-waiting.jpg"><img src="assets/img/center-waiting.jpg" alt="قاعة الانتظار في مراكز تواصل بقنا" loading="lazy"></button><figcaption class="gcap">قاعة الانتظار</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-inside.jpg"><img src="assets/img/center-inside.jpg" alt="ممر داخل مراكز تواصل بقنا يوصل لقاعة الاجتماعات ودورة المياه" loading="lazy"></button><figcaption class="gcap">داخل المركز</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-office.jpg"><img src="assets/img/center-office.jpg" alt="مكتب الدكتور في مراكز تواصل — مكتب خشبي وكراسي واللوجو على الحيطة" loading="lazy"></button><figcaption class="gcap">مكتب الدكتور</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-chaise.jpg"><img src="assets/img/center-chaise.jpg" alt="كنبة الاستلقاء في غرفة التقييم بمراكز تواصل" loading="lazy"></button><figcaption class="gcap">كنبة التقييم</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-kids-1.jpg"><img src="assets/img/room-kids-1.jpg" alt="كيدز إريا — الغرفة كاملة: بايبول، عربيات نطّاطة، ورسومات ميكي ماوس ولوجو مراكز تواصل" loading="lazy"></button><figcaption class="gcap">كيدز إريا</figcaption></figure></div>
+  <div class="galstrip" role="list"><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-reception.jpg"><img src="assets/img/center-reception.jpg" alt="استقبال مراكز تواصل بقنا" loading="lazy"></button><figcaption class="gcap">الاستقبال</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-waiting.jpg"><img src="assets/img/center-waiting.jpg" alt="قاعة الانتظار في مراكز تواصل بقنا" loading="lazy"></button><figcaption class="gcap">قاعة الانتظار</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-inside.jpg"><img src="assets/img/center-inside.jpg" alt="ممر داخل مراكز تواصل بقنا يوصل لقاعة الاجتماعات ودورة المياه" loading="lazy"></button><figcaption class="gcap">داخل المركز</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-learning-1.jpg"><img src="assets/img/room-learning-1.jpg" alt="غرفة تنمية المهارات في مركز تواصل بقنا" loading="lazy"></button><figcaption class="gcap">مكتب الدكتور</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-chaise.jpg"><img src="assets/img/center-chaise.jpg" alt="كنبة الاستلقاء في غرفة التقييم بمراكز تواصل" loading="lazy"></button><figcaption class="gcap">كنبة التقييم</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-kids-1.jpg"><img src="assets/img/room-kids-1.jpg" alt="كيدز إريا — الغرفة كاملة: بايبول، عربيات نطّاطة، ورسومات ميكي ماوس ولوجو مراكز تواصل" loading="lazy"></button><figcaption class="gcap">كيدز إريا</figcaption></figure></div>
   <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-line btn-sm" href="gallery.html">شوف كل الصور</a><a class="btn btn-gold btn-sm" href="https://www.google.com/maps/place/?q=place_id:ChIJ3Xx37xnJThQRvq2mAmfKOyU" target="_blank" rel="noopener">شوف المكان على جوجل ماب</a></p>
 </div></section>
 <dialog class="lb" id="lb"><button class="x" aria-label="close">✕</button><img id="lbi" alt=""></dialog>
@@ -306,13 +366,16 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <div class="f"><label for="ftype">نوع الحجز</label><select id="ftype" name="type"><option>تقييم أونلاين</option><option>جلسة متابعة</option><option>برنامج أسري</option><option>إرشاد أسري</option><option>سؤال قبل الحجز</option></select></div>
           <input type="hidden" id="country" name="country" value="مصر">
           <div class="f" id="govWrap"><label for="gov">المحافظة</label><select id="gov" name="gov" required><option value="">اختر المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option></select></div>
-          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="التقييم والجلسة" data-hint="اختار بلدك يظهرلك سعرك" data-la="التقييم" data-ls="الجلسة" data-prog="برنامج أسري" data-lprog="البرنامج الأسري الشهري"></p></div>
-          <div class="f"><label for="fday">اليوم المفضّل (اختياري)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">الساعة المفضّلة (اختياري)</label><input id="ftime" name="prefTime" type="time"></div>
+          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="التقييم والجلسة" data-hint="اختار الدولة يظهر لك السعر بعملتها" data-la="التقييم" data-ls="الجلسة" data-prog="برنامج أسري" data-lprog="البرنامج الأسري الشهري"></p></div>
+          <div class="f"><label for="fday">اليوم المفضّل (اختياري)</label><input id="fday" name="prefDay" type="text" inputmode="numeric" placeholder="يوم/شهر/سنة" data-date="dmy"></div><div class="f"><label for="ftime">الساعة المفضّلة (اختياري)</label><input id="ftime" name="prefTime" type="time"></div>
           <div class="f full"><label for="fmsg">أي حاجة تحب تقولها (اختياري)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
         <button class="btn btn-gold btn-block" type="submit">ابعت الطلب على واتساب</button>
         <p class="form-note">بأرد على الرسايل على واتساب.</p>
         <div class="form-ok" id="formOk">وصلني طلبك. هرد عليك على واتساب.</div>
+        <details class="bf-more"><summary>معلومات تساعدنا نجهّز التقييم (اختياري)</summary>
+          <p>لو عندك تقارير أو اختبارات أو ملاحظات مدرسة، ابعتالها على واتساب بعد الحجز — بنقراها قبل التقييم.</p>
+        </details>
       </form>
     </div>
     <div class="side rv">
@@ -328,7 +391,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </div></section>
 
 <section class="sec" id="branches"><div class="wrap">
-  <span class="eyebrow">الفروع</span><h2 class="sec-h">٣ فروع في قنا ودشنا وقوص — وزيارات بالحجز في الغردقة والقاهرة</h2>
+  <span class="eyebrow">الفروع</span><h2 class="sec-h">٣ فروع: قنا ودشنا وقوص. والزيارات بموعد في القاهرة والغردقة</h2>
   <div class="branches">
       <article class="bcard main rv"><h3>قنا <span class="btag">الرئيسي</span></h3><p>شارع المدارس، بجوار قاعة ميراج، أمام التأمين الصحي</p><p>مفتوح كل أيام الأسبوع ما عدا الجمعة</p><p class="bphones" dir="ltr">01001369000 · 01100043443</p>
         <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D8%B1%D8%A7%D9%83%D8%B2%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%82%D9%86%D8%A7" target="_blank" rel="noopener">الخريطة</a><a href="https://wa.me/201001369000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%81%D9%8A%20%D9%81%D8%B1%D8%B9%20%D9%82%D9%86%D8%A7" target="_blank" rel="noopener">واتساب</a><a href="tel:+201001369000" dir="ltr">اتصال</a></div></article>
@@ -360,6 +423,64 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   </div>
 </div></div></section>
 </main>
+<section class="section social" id="social">
+    <div class="container">
+      <div class="section-head social-head">
+        <p class="eyebrow"><span class="dot"></span> السوشيال ميديا</p>
+        <h2>تابعونا على السوشيال ميديا الخاصة بمجموعة مراكز تواصل</h2>
+      </div>
+      <div class="social-grid">
+        <article class="social-card">
+          <span class="social-icon" data-net="facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.2c0-.9.3-1.5 1.6-1.5H17V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V10H7.8v3h2.7v8Z"/></svg></span>
+          <h3>فيسبوك</h3>
+          <p class="social-note">بيدجات المركز</p>
+          <ul class="social-list"><li><a href="https://www.facebook.com/Tawasol.Centers/" target="_blank" rel="noopener">صفحة مراكز تواصل</a></li><li><a href="https://www.facebook.com/Dr.Mostafa.Abdelraof" target="_blank" rel="noopener">صفحة د. مصطفى عبدالرؤوف عزوز</a></li><li><a href="https://www.facebook.com/Mostafa.Raof.Azoz" target="_blank" rel="noopener">حساب د. مصطفى الشخصي على فيسبوك</a></li></ul>
+        </article>
+        <article class="social-card">
+          <span class="social-icon" data-net="youtube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.6v4.8l4.2-2.4Z"/></svg></span>
+          <h3>يوتيوب</h3>
+          <p class="social-note">قناة الدكتور</p>
+          <ul class="social-list"><li><a href="https://www.youtube.com/@Dr.MostafaAzoz" target="_blank" rel="noopener"><span dir="ltr">@Dr.MostafaAzoz</span></a></li></ul>
+        </article>
+        <article class="social-card">
+          <span class="social-icon" data-net="linkedin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6.9 8.6H4V20h2.9V8.6ZM5.4 4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM20 13.6c0-3-1.6-4.4-3.8-4.4-1.7 0-2.5.9-2.9 1.6V8.6H10.4V20h2.9v-6.2c0-1.4.6-2.2 1.8-2.2s1.9.8 1.9 2.2V20H20v-6.4Z"/></svg></span>
+          <h3>لينكد إن</h3>
+          <p class="social-note">الملف المهني للدكتور</p>
+          <ul class="social-list"><li><a href="https://www.linkedin.com/in/mostafa-abdelraof/" target="_blank" rel="noopener">حساب الدكتور على لينكد إن</a></li></ul>
+        </article>
+        <article class="social-card">
+          <span class="social-icon" data-net="tiktok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 3.5v10.6a3.6 3.6 0 1 1-3.1-3.6"/><path d="M14.8 3.5c.3 2 1.7 3.5 3.6 3.8"/></svg></span>
+          <h3>تيك توك</h3>
+          <p class="social-note"><span dir="ltr">@dr.mostafa.abdelraof</span></p>
+          <ul class="social-list"><li><a href="https://www.tiktok.com/@dr.mostafa.abdelraof" target="_blank" rel="noopener">حساب الدكتور على تيك توك</a></li></ul>
+        </article>
+        <article class="social-card">
+          <span class="social-icon" data-net="instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg></span>
+          <h3>انستجرام</h3>
+          <p class="social-note"><span dir="ltr">@tawasol.centers</span></p>
+          <ul class="social-list"><li><a href="https://instagram.com/tawasol.centers?igshid=MzMyNGUyNmU2YQ==" target="_blank" rel="noopener">الصفحة على انستجرام</a></li></ul>
+        </article>
+        <article class="social-card">
+          <span class="social-icon" data-net="threads"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.7 8.6c-.8-.7-1.9-1.1-3.3-1.1-2.6 0-4.3 1.7-4.3 4.5 0 2.9 1.7 4.6 4.3 4.6 2.4 0 3.9-1.3 3.9-3 0-1.4-1-2.4-2.5-2.4-1.3 0-2.2.7-2.2 1.7 0 .9.7 1.4 1.6 1.4 1.2 0 2-.8 2-2.1"/></svg></span>
+          <h3>ثريدز</h3>
+          <p class="social-note"><span dir="ltr">@tawasol.centers</span></p>
+          <ul class="social-list"><li><a href="https://www.threads.net/@tawasol.centers" target="_blank" rel="noopener">الصفحة على ثريدز</a></li></ul>
+        </article>
+        <article class="social-card">
+          <span class="social-icon" data-net="messenger"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4.9 0-9 3.6-9 8 0 2.5 1.2 4.7 3.2 6.2V21l3-1.6c.9.2 1.8.3 2.8.3 4.9 0 9-3.6 9-8s-4.1-8-9-8Z"/><path d="m7.6 12.9 2.9-3.1 2.1 2.1 2.9-2-2.9 3.2-2.1-2.1Z"/></svg></span>
+          <h3>ماسنجر</h3>
+          <p class="social-note">قناة رسائل المجموعة</p>
+          <ul class="social-list"><li><a href="https://m.me/j/AbbYx3SspYqd46FS/" target="_blank" rel="noopener">افتح المحادثة</a></li></ul>
+        </article>
+        <article class="social-card">
+          <span class="social-icon" data-net="telegram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m20.5 4.6-16.1 6.5 4.5 1.9 1.6 5.1 2.5-3.1 4.1 3.1Z"/><path d="m8.9 13 6.4-5.2"/></svg></span>
+          <h3>تليجرام</h3>
+          <p class="social-note">قناة المركز</p>
+          <ul class="social-list"><li><a href="https://t.me/tawasol_centers" target="_blank" rel="noopener">قناة مراكز تواصل على تليجرام</a></li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
@@ -666,19 +787,42 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <script>
 /* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
+  /* قائمة «أونلاين»: مفتوحة دايمًا في دراور الموبايل */
+  var drop=document.querySelector('.nav-drop');
+  if(drop){var dmq=window.matchMedia('(max-width:899px)');
+    var dsync=function(){drop.open=dmq.matches;};
+    dsync(); if(dmq.addEventListener){dmq.addEventListener('change',dsync);}else if(dmq.addListener){dmq.addListener(dsync);}
+  }
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
   var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
   function apply(){ bar.classList.toggle('mb-away', dir||over); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
   }
+  function atHero(){
+    var h=document.querySelector('.hero'); if(!h) return false;
+    var r=h.getBoundingClientRect(); return r.bottom > 96;
+  }
+  var ctaAway=false;
+  /* النداء الأساسي في الهيرو: لو ظاهر ومرتاح (40px تحت) نخفي زر الهيدر، لو مش ظاهر نوريه فورًا */
+  function heroCtaRoom(){
+    var b=document.querySelector('.hero .btn-gold')||document.querySelector('.hero .btn');
+    if(!b) return true;
+    var r=b.getBoundingClientRect(), vh=window.innerHeight;
+    var d=vh-r.bottom;
+    if(d>40) ctaAway=true; else if(d<0) ctaAway=false;
+    return ctaAway;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); var room=heroCtaRoom();
+    over=inStrip()||room;
+    document.body.classList.toggle('at-hero', room);
+    apply();
   }
   window.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd);

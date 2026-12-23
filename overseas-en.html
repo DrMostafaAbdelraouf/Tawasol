@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Online assessment", "serviceType": "Online speech and language assessment", "provider": {"@type": "Physician", "name": "Dr. Mostafa Abdelraouf"}, "areaServed": [{"@type": "Country", "name": "مصر"}, {"@type": "Country", "name": "السعودية"}, {"@type": "Country", "name": "الإمارات"}, {"@type": "Country", "name": "الكويت"}, {"@type": "Country", "name": "قطر"}, {"@type": "Country", "name": "البحرين"}, {"@type": "Country", "name": "عمان"}, {"@type": "Country", "name": "الأردن"}, {"@type": "Country", "name": "لبنان"}, {"@type": "Country", "name": "سوريا"}, {"@type": "Country", "name": "العراق"}, {"@type": "Country", "name": "فلسطين"}, {"@type": "Country", "name": "اليمن"}, {"@type": "Country", "name": "السودان"}, {"@type": "Country", "name": "ليبيا"}, {"@type": "Country", "name": "تونس"}, {"@type": "Country", "name": "الجزائر"}, {"@type": "Country", "name": "المغرب"}, {"@type": "Country", "name": "موريتانيا"}, {"@type": "Country", "name": "الصومال"}, {"@type": "Country", "name": "جيبوتي"}, {"@type": "Country", "name": "جزر القمر"}, "Online worldwide"], "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://drmostafaabdelraouf.github.io/Tawasol/online-en.html", "servicePhone": "+201001369000"}}</script>
-<link rel="stylesheet" href="styles.css?v=68">
+<link rel="stylesheet" href="styles.css?v=69">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -108,9 +108,9 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="en.html" aria-label="Tawasol Centers for Speech and Language Disorders, Dr. Mostafa Abdelraouf Azoz">
-      <img src="assets/img/logo.png" width="56" height="56" alt="Tawasol Centers for Speech and Language Disorders logo" class="brand-logo">
+      <img src="assets/img/logo-disc.png" width="44" height="44" alt="Tawasol Centers for Speech and Language Disorders logo" class="brand-disc">
       <span class="brand-text">
-        <strong>Dr. Mostafa Abdelraouf Azoz</strong>
+        <strong>Dr. Mostafa Abdelraouf<span class="bz"> Azoz</span></strong>
         <span>Tawasol Centers for Speech and Language Disorders</span>
       </span>
     </a>
@@ -120,8 +120,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <a href="about-en.html"><span class="nav-l">About the doctor</span><span class="nav-s">About</span></a>
       <a href="services-en.html">Services</a>
       <a href="branches-en.html">Branches</a>
-      <a href="online-en.html"><span class="nav-l">Online — inside Egypt</span><span class="nav-s">Online — Egypt</span></a>
-      <a href="overseas-en.html" aria-current="page"><span class="nav-l">Online — outside Egypt</span><span class="nav-s">Online — Abroad</span></a>
+      <details class="nav-drop">
+        <summary>Online</summary>
+        <div class="nav-drop-panel">
+          <a href="online-en.html">Inside Egypt</a>
+          <a href="overseas-en.html" aria-current="page">Outside Egypt</a>
+        </div>
+      </details>
       <a href="booking-en.html#contact">Contact</a>
       <a class="nav-mobile-only" href="services-en.html#conditions">Conditions we work with</a>
       <a class="nav-mobile-only" href="en.html#reviews">Ratings and recommendations</a>
@@ -156,13 +161,11 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <div class="hero-copy">
         <span class="eyebrow">Dr. Mostafa Abdelraouf Azoz — PhD in Speech-Language Disorders, Beni-Suef University</span>
         <h1><span class="h1-name">International online consultations, assessment and therapy sessions</span></h1>
-        <p class="h1-sub">Video sessions with Dr. Mostafa himself, from your home, in your own time zone. For children with a delay in speech, articulation or communication, and for adults with stuttering, a hoarse voice, or speech after a stroke or neurological injury.</p>
-        <p class="hero-stance">You work with Dr. Mostafa himself — from the first assessment to the last session. Not a therapist from a pool.</p>
+        <p class="h1-sub">Video sessions with him, from your home, in your own time zone: an assessment that names the problem, then a plan the family works through step by step.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#bookStart">Book an online assessment</a>
         </div>
         <p class="assess-line">The assessment takes 30 minutes: we pin down the problem, and you leave with a plan we work through with you at home, step by step.</p>
-        <p style="margin-top:14px;font-size:.92rem;color:var(--ink)">Booking, scheduling and WhatsApp replies are handled by Dr. Mostafa's assistant team. Assessment, sessions and treatment-plan follow-up are with Dr. Mostafa himself.</p>
         <p style="margin-top:12px;font-size:.95rem"><a href="online-en.html" style="color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px">In Egypt? Book here →</a></p>
       </div>
       <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="Dr. Mostafa Abdelraouf Azoz" width="854" height="1280" fetchpriority="high"></figure>
@@ -182,16 +185,16 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     </div>
   </div>
 </div>
-<div class="auth"><div class="wrap"><div class="auth-in"><div><b>PhD</b><span>Speech-Language Disorders, Beni-Suef University</span></div><div><b>Consultant</b><span>Tawasol Group and the Military Hospitals</span></div><div><b>I have worked in this field</b><span>since 2014</span></div><div><b>3 branches</b><span>Qena · Dishna · Qus<br>Visits in Cairo and Hurghada</span></div><div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ3Xx37xnJThQRvq2mAmfKOyU" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>4.9 / 5</b><span>41 Google reviews</span></a></div></div></div></div>
+<div class="auth"><div class="wrap"><div class="auth-in"><div><b>PhD</b><span>Speech-Language Disorders, Beni-Suef University</span></div><div><b>Consultant</b><span>Tawasol Group and the Military Hospitals</span></div><div><b>I have worked in this field</b><span>since 2014</span></div><div><b>3 branches</b><span>Qena · Dishna · Qus</span></div><div><b>Visits by appointment</b><span>Cairo and Hurghada</span></div><div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ3Xx37xnJThQRvq2mAmfKOyU" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>4.9 / 5</b><span>41 Google reviews</span></a></div></div></div></div>
 <main id="main">
 
 <section class="sec" id="where"><div class="wrap">
   <span class="eyebrow rv">Where I work</span><h2 class="sec-h rv">Patients from the Gulf, the Arab world and other countries</h2>
   <p class="sec-sub rv">I see patients online from these countries:</p>
-  <p class="sec-sub rv" style="margin-top:20px;font-weight:600;color:var(--ink)">Core countries</p>
+  <p class="sec-sub rv" style="margin-top:20px;font-weight:600;color:var(--ink)">The Arab Gulf</p>
   <ul class="chips rv"><li>Saudi Arabia</li><li>the UAE</li><li>Qatar</li><li>Kuwait</li><li>Bahrain</li><li>Oman</li></ul>
   <p class="sec-sub rv" style="margin-top:22px;font-weight:600;color:var(--ink)">Other Arab countries</p>
-  <ul class="chips rv"><li>Libya</li><li>Tunisia</li><li>Algeria</li><li>Morocco</li><li>Sudan</li><li>Mauritania</li><li>Lebanon</li><li>Jordan</li><li>Syria</li><li>Iraq</li><li>Palestine</li><li>Yemen</li></ul>
+  <p class="chips-line rv">Libya · Tunisia · Algeria · Morocco · Sudan · Mauritania · Lebanon · Jordan · Syria · Iraq · Palestine · Yemen</p>
 </div></section>
 
 <section class="sec method" id="how"><div class="wrap">
@@ -207,7 +210,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <section class="sec" id="trust" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
   <span class="eyebrow rv">What you can count on</span><h2 class="sec-h rv">Who you are talking to</h2>
   <ul class="trust-list rv">
-    <li><span class="ic">✓</span><div><b>PhD in Speech-Language Disorders</b><span>Beni-Suef University, and a consultant in communication disorders at Tawasol Group and the Military Hospitals.</span></div></li>
+    <li><span class="ic">✓</span><div><b>Dr. Mostafa Abdelraouf Azoz</b><span>PhD in Speech-Language Disorders, Beni-Suef University, and a consultant in communication disorders at Tawasol Group and the Military Hospitals.</span></div></li>
     <li><span class="ic">✓</span><div><b>The same person, start to finish</b><span>Dr. Mostafa does the assessment and every session himself. Booking and scheduling are handled by his assistant team.</span></div></li>
     <li><span class="ic">✓</span><div><b>Sessions on Zoom, Google Meet or a WhatsApp call</b><span>Whichever is easier for the case, in your timezone. All you need is a stable connection and a quiet place.</span></div></li>
     <li><span class="ic">✓</span><div><b>Your data stays confidential</b><span>What you tell me, and any reports you send, stay between us and are not shared with anyone.</span></div></li>
@@ -691,19 +694,42 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <script>
 /* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
+  /* قائمة «أونلاين»: مفتوحة دايمًا في دراور الموبايل */
+  var drop=document.querySelector('.nav-drop');
+  if(drop){var dmq=window.matchMedia('(max-width:899px)');
+    var dsync=function(){drop.open=dmq.matches;};
+    dsync(); if(dmq.addEventListener){dmq.addEventListener('change',dsync);}else if(dmq.addListener){dmq.addListener(dsync);}
+  }
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
   var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
   function apply(){ bar.classList.toggle('mb-away', dir||over); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
   }
+  function atHero(){
+    var h=document.querySelector('.hero'); if(!h) return false;
+    var r=h.getBoundingClientRect(); return r.bottom > 96;
+  }
+  var ctaAway=false;
+  /* النداء الأساسي في الهيرو: لو ظاهر ومرتاح (40px تحت) نخفي زر الهيدر، لو مش ظاهر نوريه فورًا */
+  function heroCtaRoom(){
+    var b=document.querySelector('.hero .btn-gold')||document.querySelector('.hero .btn');
+    if(!b) return true;
+    var r=b.getBoundingClientRect(), vh=window.innerHeight;
+    var d=vh-r.bottom;
+    if(d>40) ctaAway=true; else if(d<0) ctaAway=false;
+    return ctaAway;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); var room=heroCtaRoom();
+    over=inStrip()||room;
+    document.body.classList.toggle('at-hero', room);
+    apply();
   }
   window.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd);

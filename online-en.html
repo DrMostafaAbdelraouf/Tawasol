@@ -28,7 +28,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Offer", "name": "Online assessment", "price": 400, "priceCurrency": "EGP", "availability": "https://schema.org/InStock", "url": "https://drmostafaabdelraouf.github.io/Tawasol/online-en.html#book", "seller": {"@type": "Physician", "name": "Dr. Mostafa Abdelraouf"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the online session work?", "acceptedAnswer": {"@type": "Answer", "text": "The session runs on video over Zoom, Google Meet or a WhatsApp call — whichever is easier for the case. All you need is a stable connection, a quiet room, and for the person to be at ease."}}, {"@type": "Question", "name": "Do I get an appointment in my own time zone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — I book in your local time, not Cairo time, and I plan around the difference."}}, {"@type": "Question", "name": "How do I pay from outside Egypt?", "acceptedAnswer": {"@type": "Answer", "text": "I agree the payment method with you in the same WhatsApp conversation before the session, and the price is confirmed for your country. Nothing is paid on this page."}}, {"@type": "Question", "name": "Which countries do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "Anywhere with a stable connection — the Arab world, the Gulf and beyond."}}, {"@type": "Question", "name": "What should I prepare before the assessment?", "acceptedAnswer": {"@type": "Answer", "text": "Any earlier reports, scales or test results, plus your notes on speech and behaviour at home and at school. If you have no reports, that is fine — come as you are."}}, {"@type": "Question", "name": "Is the session only for children?", "acceptedAnswer": {"@type": "Answer", "text": "Both — children with speech, language or autism concerns, and adults after a stroke or with aphasia."}}, {"@type": "Question", "name": "Does the online assessment replace an in-person visit?", "acceptedAnswer": {"@type": "Answer", "text": "It identifies the disorder and the plan. If the case needs an examination or tools that are not available online, I tell you at that point."}}, {"@type": "Question", "name": "What exactly does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The online assessment and session are 400 EGP, and the monthly family programme is 1,600 EGP."}}, {"@type": "Question", "name": "How does the WhatsApp follow-up work?", "acceptedAnswer": {"@type": "Answer", "text": "You can message us on WhatsApp any time. We reply once a day in one consolidated message covering all your questions — not message by message — so we can read everything and give a considered answer. Fridays are off. If something is genuinely urgent, start your message with URGENT. Anything that needs a longer explanation or a change to the plan is handled in a session."}}]}</script>
 
-<link rel="stylesheet" href="styles.css?v=68">
+<link rel="stylesheet" href="styles.css?v=69">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -112,9 +112,9 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="en.html" aria-label="Tawasol Centers for Speech and Language Disorders, Dr. Mostafa Abdelraouf Azoz">
-      <img src="assets/img/logo.png" width="56" height="56" alt="Tawasol Centers for Speech and Language Disorders logo" class="brand-logo">
+      <img src="assets/img/logo-disc.png" width="44" height="44" alt="Tawasol Centers for Speech and Language Disorders logo" class="brand-disc">
       <span class="brand-text">
-        <strong>Dr. Mostafa Abdelraouf Azoz</strong>
+        <strong>Dr. Mostafa Abdelraouf<span class="bz"> Azoz</span></strong>
         <span>Tawasol Centers for Speech and Language Disorders</span>
       </span>
     </a>
@@ -124,8 +124,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <a href="about-en.html"><span class="nav-l">About the doctor</span><span class="nav-s">About</span></a>
       <a href="services-en.html">Services</a>
       <a href="branches-en.html">Branches</a>
-      <a href="online-en.html" aria-current="page"><span class="nav-l">Online — inside Egypt</span><span class="nav-s">Online — Egypt</span></a>
-      <a href="overseas-en.html"><span class="nav-l">Online — outside Egypt</span><span class="nav-s">Online — Abroad</span></a>
+      <details class="nav-drop">
+        <summary>Online</summary>
+        <div class="nav-drop-panel">
+          <a href="online-en.html" aria-current="page">Inside Egypt</a>
+          <a href="overseas-en.html">Outside Egypt</a>
+        </div>
+      </details>
       <a href="booking-en.html#contact">Contact</a>
       <a class="nav-mobile-only" href="services-en.html#conditions">Conditions we work with</a>
       <a class="nav-mobile-only" href="en.html#reviews">Ratings and recommendations</a>
@@ -161,14 +166,11 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <span class="eyebrow">Dr. Mostafa Abdelraouf — PhD in Speech-Language Disorders, Beni-Suef University</span>
         <h1><span class="h1-name">Online speech consultations, assessment and therapy sessions — for children and adults</span></h1>
         <p class="h1-sub">A video session with me from home, in your own time zone, for children, adults and older adults. An assessment that shows the problem in communication, language, speech or voice, and rehabilitation built on a clear plan. Families leave understanding the problem, with practical steps to start with at home.</p>
-        <p class="hero-stance">&quot;I explain to families what is actually happening, and give them steps they can carry out at home — without the jargon.&quot;</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#bookStart" data-btype="Online assessment">Book an online assessment</a>
         </div>
         <p class="assess-line">The assessment takes 30 minutes: we pin down the problem, and you leave with a plan we work through with you at home, step by step.</p>
         <p class="hero-quiet"><a href="https://wa.me/201001369000?text=Hello%20Dr.%20Mostafa%2C%20I%20have%20a%20question%20before%20booking.">Ask on WhatsApp</a><span>·</span><a href="#quiz">Take the one-minute check — free</a></p>
-        <p style="margin-top:10px;font-size:.86rem;color:var(--muted);line-height:1.75">Online session suitability is decided after the initial assessment.</p>
-        <p style="margin-top:14px;font-size:.92rem;color:var(--ink)">Booking, scheduling and WhatsApp replies are handled by Dr. Mostafa's assistant team. Assessment, sessions and treatment-plan follow-up are with Dr. Mostafa himself.</p>
         <p style="margin-top:12px;font-size:.95rem"><a href="overseas-en.html" style="color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px">Outside Egypt? See the overseas booking page →</a></p>
       </div>
       <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="Dr. Mostafa Abdelraouf" width="854" height="1280" fetchpriority="high"></figure>
@@ -212,7 +214,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 
 <section class="sec" id="gallery" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
   <span class="eyebrow">The centre</span><h2 class="sec-h">Inside our Qena branch</h2><p class="sec-sub">Real photos from our Qena branch — so you can see the place before you book.</p>
-  <div class="galstrip" role="list"><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-reception.jpg"><img src="assets/img/center-reception.jpg" alt="Reception at Tawasol Centers in Qena" loading="lazy"></button><figcaption class="gcap">Reception</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-waiting.jpg"><img src="assets/img/center-waiting.jpg" alt="The waiting hall at Tawasol Centers in Qena" loading="lazy"></button><figcaption class="gcap">Waiting hall</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-inside.jpg"><img src="assets/img/center-inside.jpg" alt="A corridor inside Tawasol Centers in Qena leading to the meeting hall and the bathroom" loading="lazy"></button><figcaption class="gcap">Inside the center</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-office.jpg"><img src="assets/img/center-office.jpg" alt="The doctor's desk at Tawasol Centers — a wooden desk, chairs and the logo on the wall" loading="lazy"></button><figcaption class="gcap">Doctor's office</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-chaise.jpg"><img src="assets/img/center-chaise.jpg" alt="The couch in the assessment room at Tawasol Centers" loading="lazy"></button><figcaption class="gcap">Assessment couch</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-kids-1.jpg"><img src="assets/img/room-kids-1.jpg" alt="Kids area — the whole room: ball pit, bouncy cars, and Mickey Mouse drawings with the Tawasol Centers logo" loading="lazy"></button><figcaption class="gcap">Kids Area</figcaption></figure></div>
+  <div class="galstrip" role="list"><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-reception.jpg"><img src="assets/img/center-reception.jpg" alt="Reception at Tawasol Centers in Qena" loading="lazy"></button><figcaption class="gcap">Reception</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-waiting.jpg"><img src="assets/img/center-waiting.jpg" alt="The waiting hall at Tawasol Centers in Qena" loading="lazy"></button><figcaption class="gcap">Waiting hall</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-inside.jpg"><img src="assets/img/center-inside.jpg" alt="A corridor inside Tawasol Centers in Qena leading to the meeting hall and the bathroom" loading="lazy"></button><figcaption class="gcap">Inside the center</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-learning-1.jpg"><img src="assets/img/room-learning-1.jpg" alt="غرفة تنمية المهارات في مركز تواصل بقنا" loading="lazy"></button><figcaption class="gcap">Doctor's office</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/center-chaise.jpg"><img src="assets/img/center-chaise.jpg" alt="The couch in the assessment room at Tawasol Centers" loading="lazy"></button><figcaption class="gcap">Assessment couch</figcaption></figure><figure class="gitem" role="listitem"><button type="button" data-full="assets/img/room-kids-1.jpg"><img src="assets/img/room-kids-1.jpg" alt="Kids area — the whole room: ball pit, bouncy cars, and Mickey Mouse drawings with the Tawasol Centers logo" loading="lazy"></button><figcaption class="gcap">Kids Area</figcaption></figure></div>
   <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-line btn-sm" href="gallery-en.html">See all photos</a><a class="btn btn-gold btn-sm" href="https://www.google.com/maps/place/?q=place_id:ChIJ3Xx37xnJThQRvq2mAmfKOyU" target="_blank" rel="noopener">See the place on Google Maps</a></p>
 </div></section>
 <dialog class="lb" id="lb"><button class="x" aria-label="close">✕</button><img id="lbi" alt=""></dialog>
@@ -327,7 +329,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 </div></section>
 
 <section class="sec" id="branches"><div class="wrap">
-  <span class="eyebrow">Branches</span><h2 class="sec-h">3 branches in Qena, Dishna and Qus — and visits by booking in Hurghada and Cairo</h2>
+  <span class="eyebrow">Branches</span><h2 class="sec-h">3 branches: Qena, Dishna and Qus. Visits by appointment in Cairo and Hurghada</h2>
   <div class="branches">
       <article class="bcard main rv"><h3>Qena <span class="btag">Main</span></h3><p>Schools Street, next to Mirage Hall, opposite the Health Insurance building</p><p>Open every day except Friday</p><p class="bphones" dir="ltr">01001369000 · 01100043443</p>
         <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D8%B1%D8%A7%D9%83%D8%B2%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%82%D9%86%D8%A7" target="_blank" rel="noopener">Map</a><a href="https://wa.me/201001369000?text=I%20would%20like%20to%20book%20an%20assessment%20at%20the%20Qena%20branch" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+201001369000" dir="ltr">Call</a></div></article>
@@ -666,19 +668,42 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <script>
 /* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
+  /* قائمة «أونلاين»: مفتوحة دايمًا في دراور الموبايل */
+  var drop=document.querySelector('.nav-drop');
+  if(drop){var dmq=window.matchMedia('(max-width:899px)');
+    var dsync=function(){drop.open=dmq.matches;};
+    dsync(); if(dmq.addEventListener){dmq.addEventListener('change',dsync);}else if(dmq.addListener){dmq.addListener(dsync);}
+  }
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
   var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
   function apply(){ bar.classList.toggle('mb-away', dir||over); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
   }
+  function atHero(){
+    var h=document.querySelector('.hero'); if(!h) return false;
+    var r=h.getBoundingClientRect(); return r.bottom > 96;
+  }
+  var ctaAway=false;
+  /* النداء الأساسي في الهيرو: لو ظاهر ومرتاح (40px تحت) نخفي زر الهيدر، لو مش ظاهر نوريه فورًا */
+  function heroCtaRoom(){
+    var b=document.querySelector('.hero .btn-gold')||document.querySelector('.hero .btn');
+    if(!b) return true;
+    var r=b.getBoundingClientRect(), vh=window.innerHeight;
+    var d=vh-r.bottom;
+    if(d>40) ctaAway=true; else if(d<0) ctaAway=false;
+    return ctaAway;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); var room=heroCtaRoom();
+    over=inStrip()||room;
+    document.body.classList.toggle('at-hero', room);
+    apply();
   }
   window.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd);
