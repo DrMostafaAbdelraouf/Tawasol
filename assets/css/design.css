@@ -366,3 +366,14 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 .cover::after{content:"";display:block;width:28px;height:2px;background:var(--c-gold);margin-top:10px}
 /* سطر الدول */
 .chips-line{margin:16px 0 0;font-size:var(--t2);font-weight:500;color:var(--c-navy-ink);line-height:1.9}
+
+/* السوشيال: أربع منصات بس، كروت متساوية، سطر واحد تحت اسم المنصة */
+.social-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+@media (max-width:899px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.social-card{display:flex!important;flex-direction:column;min-width:0}
+.social-card:has(.social-icon[data-net="messenger"]),
+.social-card:has(.social-icon[data-net="telegram"]),
+.social-card:has(.social-icon[data-net="threads"]),
+.social-card:has(.social-icon[data-net="linkedin"]){display:none!important}
+.social-card .social-list{display:none!important}
+.social-card .social-note{margin-top:auto}
