@@ -220,6 +220,19 @@
                 </label>
               </div>
             </fieldset>
+            <fieldset class="bf-choice" id="where-field" style="display:none">
+              <legend>Ваше местоположение</legend>
+              <div class="bf-choice-row">
+                <label class="bf-opt">
+                  <input type="radio" name="onlineWhere" value="داخل مصر">
+                  <span>В Египте</span>
+                </label>
+                <label class="bf-opt">
+                  <input type="radio" name="onlineWhere" value="بره مصر">
+                  <span>За границей</span>
+                </label>
+              </div>
+            </fieldset>
             <label id="branch-field">Филиал
               <select name="branch" required>
                 <option value="">Выберите филиал</option>
@@ -385,19 +398,32 @@
       if(online) branchSel.value = '';
     }
   }
-  /* Country: it shows for online booking only, and the list is required only then so that it does not block an in-center booking */
-  function syncCountry(){
+  /* Откуда: показывается только для онлайн-записи, и тогда обязательна — от неё зависит провинция или страна */
+  var whereField = document.getElementById('where-field');
+  function chosenWhere(){
+    var el = form.querySelector('input[name="onlineWhere"]:checked');
+    return el ? el.value : '';
+  }
+  function syncWhere(){
     var online = chosenType() === 'أونلاين';
-    if(countryField) countryField.hidden = !online;
-    if(window.TWCountry) window.TWCountry.setRequired(online);
+    if(whereField) whereField.style.display = online ? '' : 'none';
+    var rs = form.querySelectorAll('input[name="onlineWhere"]');
+    for(var i=0;i<rs.length;i++){ rs[i].required = online; if(!online) rs[i].checked = false; }
+  }
+  /* Страна: показывается только для онлайн-записи за пределами Египта, и только тогда обязательна */
+  function syncCountry(){
+    var outside = chosenType() === 'أونلاين' && chosenWhere() === 'بره مصر';
+    if(countryField) countryField.hidden = !outside;
+    if(window.TWCountry){
+      window.TWCountry.setRequired(outside);
+      if(!outside) window.TWCountry.reset();
+    }
   }
   /* Провинция: показывается только для онлайн-записи внутри Египта, и только тогда обязательна */
   function syncGov(){
     var govField = document.getElementById('gov-field');
     if(!govField) return;
-    var online = chosenType() === 'أونلاين';
-    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
-    var show = online && iso === 'EG';
+    var show = chosenType() === 'أونلاين' && chosenWhere() === 'داخل مصر';
     govField.hidden = !show;
     var gs = govField.querySelector('select');
     if(gs){ gs.required = show; if(!show) gs.value = ''; }
@@ -429,8 +455,10 @@
   }
   document.addEventListener('tw-country', syncZone);
   syncZone();
-  function syncAll(){ syncBranch(); syncCountry(); syncGov(); }
+  function syncAll(){ syncBranch(); syncWhere(); syncCountry(); syncGov(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
+  var wrs = form.querySelectorAll('input[name="onlineWhere"]');
+  for(var wi = 0; wi < wrs.length; wi++){ wrs[wi].addEventListener('change', syncAll); }
   syncAll();
 
   /* Сообщение двуязычное: подписи по-арабски и по-русски, чтобы сотрудники центра прочитали заявку */
@@ -443,6 +471,7 @@
     if(d.get('branch'))      lines.push('الفرع / Филиал: ' + d.get('branch'));
     if(d.get('bookingType')) lines.push('نوع الحجز / Тип записи: ' + d.get('bookingType'));
     if(d.get('bookingType') === 'أونلاين'){
+      if(d.get('onlineWhere')) lines.push('مكان الجلسة / Откуда: ' + d.get('onlineWhere'));
       var country = d.get('country') || '';
       if(country === 'other') country = (d.get('countryOther') || '').trim() || 'دولة أخرى';
       if(country) lines.push('الدولة / Страна: ' + country);
