@@ -567,56 +567,6 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       });});
     });
   }
-  /* form */
-  var f=d.getElementById('bookForm');
-  if(f){
-    function egMobile(v){
-      var s=String(v||'').replace(/\D/g,'');
-      if(s.slice(0,4)==='0020'){s='0'+s.slice(4);}
-      else if(s.length>11&&s.slice(0,2)==='20'){s='0'+s.slice(2);}
-      return /^01[0125][0-9]{8}$/.test(s);
-    }
-    f.addEventListener('submit',function(ev){
-      ev.preventDefault();
-      var g=function(k){var el=f.querySelector('[name="'+k+'"]');return el?el.value.trim():'';};
-      var country=g('country');
-      if(country===f.querySelector('[name="country"]').getAttribute('data-other'))country=g('countryOther');
-      var ipc=(window.twIPCountry&&window.twIPCountry())||'';
-      var ipLine=ipc?('\n'+f.getAttribute('data-k-ip')+': '+ipc):'';
-      var phEl=f.querySelector('[name="phone"]'), peEl=d.getElementById('phoneErr');
-      if(d.documentElement.getAttribute('data-cur')==='eg'&&!egMobile(g('phone'))){
-        if(peEl){peEl.classList.add('on');}
-        if(phEl){phEl.classList.add('bad');phEl.setAttribute('aria-invalid','true');phEl.focus();}
-        var okEl=d.getElementById('formOk'); if(okEl){okEl.classList.remove('on');}
-        return;
-      }
-      var now=new Date();
-      var stamp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-      var payload={};
-      payload[f.getAttribute('data-k-time')]=stamp;
-      payload[f.getAttribute('data-k-type')]=g('type');
-      payload[f.getAttribute('data-k-name')]=g('name');
-      payload[f.getAttribute('data-k-phone')]=g('phone');
-      payload[f.getAttribute('data-k-age')]=g('age');
-      payload[f.getAttribute('data-k-branch')]=g('branch');
-      payload[f.getAttribute('data-k-country')]=country;
-      payload[f.getAttribute('data-k-ip')]=ipc;
-      payload[f.getAttribute('data-k-msg')]=g('msg');
-      payload[f.getAttribute('data-k-lang')]=f.getAttribute('data-lang');
-      payload[f.getAttribute('data-k-page')]=location.pathname;
-      try{
-        fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-      }catch(e){}
-      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}add('الاسم',g('name'));add('الموبايل',g('phone'));add('السن',g('age'));add('نوع الحجز',g('type'));if(g('branch'))add('الفرع',g('branch'));if(country==='مصر'){if(g('gov'))add('المحافظة',g('gov'));}else if(country){add('الدولة',country);}if(ipc)add(f.getAttribute('data-k-ip'),ipc);if(tzV&&tzV!==tzSame)add('التوقيت',tzV);add('ملاحظات',g('msg'));return L2.join('\n');})());
-      window.open(txt,'_blank','noopener');
-      var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
-    });
-    var phIn=f.querySelector('[name="phone"]'), peIn=d.getElementById('phoneErr');
-    if(phIn)phIn.addEventListener('input',function(){
-      phIn.classList.remove('bad'); phIn.removeAttribute('aria-invalid');
-      if(peIn){peIn.classList.remove('on');}
-    });
-  }
   /* year */
   var y=d.getElementById('year'); if(y)y.textContent=new Date().getFullYear();
 })();
