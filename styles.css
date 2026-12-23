@@ -1565,3 +1565,9 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
   html[lang="ru"] .brand-text strong{font-size:.72rem!important}
   html[lang="ru"] .brand-logo{width:44px!important;height:44px!important}
 }
+
+/* سطر مدة التقييم تحت زرار الحجز + اللينكات الهادية تحت النداء الأساسي */
+.assess-line{margin-top:12px;font-size:.95rem;font-weight:600;color:var(--ink);line-height:1.7}
+.hero-quiet{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)}
+.hero-quiet a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.hero-quiet span{opacity:.6}
