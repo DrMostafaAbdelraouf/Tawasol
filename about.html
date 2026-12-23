@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-/* الصفحة تفتح من أولها: لو اللينك فيه #booking من نسخة قديمة نشيله قبل ما المتصفح ينزل عليه، ومنمنع رجوع التمرير القديم */
+/* الصفحة تفتح من أولها: لو اللينك فيه #booking من نسخة قديمة نشيله قبل ما المتصفح ينزل عليه، ونمنع رجوع التمرير القديم في الحالة دي بس — أي لينك تاني بيسيب استرجاع التمرير للمتصفح */
 (function(){
   var h = location.hash;
-  try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
   if(h === '#booking'){
+    try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
     try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
     var toTop = function(){ window.scrollTo(0, 0); };
     toTop();
