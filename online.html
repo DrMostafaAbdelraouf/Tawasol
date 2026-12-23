@@ -103,6 +103,65 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 .hero .btn-ghost{color:var(--navy);border-color:#CBD8EE;background:#fff}
 .hero-actions .btn{white-space:normal}
 #bookStart{scroll-margin-top:88px}
+
+/* ================= Design pass (preview) ================= */
+/* الهيدر: اسم الدكتور كلوجو */
+.site-header{background:rgba(255,255,255,.94);backdrop-filter:saturate(1.1) blur(10px);border-bottom:1px solid rgba(30,60,120,.08)}
+.brand-text{padding-inline-start:14px;border-inline-start:1px solid rgba(30,60,120,.16)}
+.brand-text strong{font-size:1.24rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:var(--navy-ink)}
+.brand-text span{font-size:.66rem;letter-spacing:.09em;font-weight:700;color:var(--gold-text)}
+.brand-logo{box-shadow:0 0 0 1px rgba(30,60,120,.08),0 12px 26px -18px rgba(22,41,90,.8);border-radius:50%}
+/* الهيرو: بلوكات وخلفية */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#F5F8FF 0%,#FBFCFE 55%,#fff 100%)}
+.hero::before{content:"";position:absolute;inset-inline-end:-190px;top:-170px;width:540px;height:540px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(220,190,100,.30),rgba(220,190,100,0) 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset-inline-start:-140px;bottom:-160px;width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(30,60,120,.12),rgba(30,60,120,0) 66%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;background:#fff;
+  border:1px solid rgba(30,60,120,.10);box-shadow:0 14px 34px -26px rgba(22,41,90,.9);font-size:.78rem;font-weight:700;color:var(--navy)}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.h1-name{font-weight:900;letter-spacing:-.02em;line-height:1.14}
+.h1-sub{font-size:1.02rem;line-height:1.95;color:var(--navy-soft);max-width:46ch}
+.hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.hero-chips li{font-size:.78rem;font-weight:700;color:var(--navy);background:rgba(30,60,120,.055);
+  border:1px solid rgba(30,60,120,.09);border-radius:999px;padding:7px 14px}
+.hero-stance{position:relative;padding-inline-start:16px;border-inline-start:3px solid var(--gold);color:var(--navy-ink);font-weight:600}
+.hero-actions .btn-gold{box-shadow:0 22px 44px -26px rgba(201,169,76,.95)}
+.hero-photo{position:relative}
+.hero-photo img{border-radius:26px;box-shadow:0 50px 90px -60px rgba(22,41,90,.9)}
+.hero-photo::after{content:"";position:absolute;inset:16px;border:1px solid rgba(220,190,100,.55);border-radius:20px;pointer-events:none}
+.hero-card{position:absolute;inset-inline-start:-12px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px 16px;box-shadow:0 28px 60px -34px rgba(22,41,90,.85);max-width:250px}
+.hero-card b{display:block;font-size:.92rem;font-weight:900;color:var(--navy-ink);line-height:1.3}
+.hero-card span{display:block;font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.5}
+/* الأسعار: بلوكات كروت */
+#book .cards{gap:20px}
+.pcard{position:relative;border:1px solid var(--line);border-radius:20px;background:#fff;padding:26px 24px 24px;
+  box-shadow:0 34px 64px -54px rgba(22,41,90,.85);transition:transform .2s ease,box-shadow .2s ease}
+.pcard::before{content:"";position:absolute;inset-inline:24px;top:0;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--gold),rgba(220,190,100,.18))}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 44px 76px -54px rgba(22,41,90,.95)}
+.pcard h3{font-size:1.14rem;font-weight:900;letter-spacing:-.01em}
+.pcard .amount{margin-top:16px;display:flex;align-items:baseline;gap:6px}
+.pcard .amount b{font-size:2.15rem;font-weight:900;letter-spacing:-.03em;color:var(--navy-ink);line-height:1}
+.pcard .amount small{font-size:.82rem;color:var(--muted);font-weight:700}
+.pcard.hi{border-color:rgba(220,190,100,.7);background:linear-gradient(180deg,#FFFDF6,#fff)}
+.pcard .tag{position:absolute;inset-inline-end:20px;top:-13px;background:var(--gold);color:#241b00;
+  font-weight:800;border-radius:999px;padding:5px 13px;font-size:.7rem;letter-spacing:.01em}
+.pcard .btn{margin-top:18px;width:100%;justify-content:center}
+.pcard .btn-line{background:#fff;border:1px solid #CBD8EE;color:var(--navy);font-weight:800}
+.pcard .btn-line:hover{border-color:var(--navy);background:#fff}
+.hero-card{max-width:min(300px,86%);inset-inline-start:18px;bottom:18px;z-index:2}
+@media (max-width:560px){
+  .brand-text strong{font-size:1.02rem;letter-spacing:0}
+  .brand-text span{font-size:.6rem;letter-spacing:.05em}
+  .brand-logo{width:44px;height:44px}
+  .hero-card{inset-inline-start:14px;bottom:14px;max-width:calc(100% - 28px);padding:10px 13px}
+  .hero-card b{font-size:.84rem}
+  .hero-card span{font-size:.68rem}
+  .h1-name{font-size:1.6rem}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "name": "مراكز تواصل لاضطرابات التخاطب", "alternateName": "Tawasol Centers for Speech and Language Disorders", "url": "https://drmostafaabdelraouf.github.io/Tawasol/", "logo": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/doctor-hero.jpg", "sameAs": ["https://www.facebook.com/Tawasol.Centers/", "https://www.facebook.com/Dr.Mostafa.Abdelraof", "https://www.youtube.com/@Dr.MostafaAzoz", "https://instagram.com/tawasol.centers", "https://www.threads.net/@tawasol.centers", "https://www.tiktok.com/@dr.mostafa.abdelraof", "https://www.linkedin.com/in/mostafa-abdelraof/"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": ["+201001369000", "+201100043443", "+201032909091", "+201032909096", "+201032909098"], "availableLanguage": ["ar", "en", "ru"]}, "founder": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, {"@type": ["Person", "Physician"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician", "name": "د. مصطفى عبدالرؤوف عزوز", "alternateName": "Dr. Mostafa Abdelraouf Azoz", "jobTitle": "استشاري اضطرابات التخاطب", "medicalSpecialty": "اضطرابات التخاطب — النطق والكلام واللغة والصوت", "url": "https://drmostafaabdelraouf.github.io/Tawasol/about.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/doctor-hero.jpg", "worksFor": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "دكتوراه اضطرابات التخاطب — جامعة بني سويف"}, "sameAs": ["https://www.facebook.com/Tawasol.Centers/", "https://www.facebook.com/Dr.Mostafa.Abdelraof", "https://www.youtube.com/@Dr.MostafaAzoz", "https://instagram.com/tawasol.centers", "https://www.threads.net/@tawasol.centers", "https://www.tiktok.com/@dr.mostafa.abdelraof", "https://www.linkedin.com/in/mostafa-abdelraof/"]}, {"@type": ["MedicalClinic", "LocalBusiness"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#branch-qena", "name": "مراكز تواصل — فرع قنا", "url": "https://drmostafaabdelraouf.github.io/Tawasol/branches.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "telephone": ["+201001369000", "+201100043443"], "parentOrganization": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "address": {"@type": "PostalAddress", "addressLocality": "قنا", "addressRegion": "قنا", "addressCountry": "EG", "streetAddress": "شارع المدارس، بجوار قاعة ميراج، أمام التأمين الصحي"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "23:00"}], "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "فرع قنا: تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار في مدينة قنا — شارع المدارس، بجوار قاعة ميراج، أمام التأمين الصحي، مع تقييم وجلسات أونلاين.", "medicalSpecialty": "SpeechPathology", "areaServed": {"@type": "City", "name": "قنا"}}, {"@type": ["MedicalClinic", "LocalBusiness"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#branch-deshna", "name": "مراكز تواصل — فرع دشنا", "url": "https://drmostafaabdelraouf.github.io/Tawasol/branches.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "telephone": ["+201032909096"], "parentOrganization": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "address": {"@type": "PostalAddress", "addressLocality": "دشنا", "addressRegion": "قنا", "addressCountry": "EG"}, "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "فرع دشنا: تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار في مدينة دشنا، مع تقييم وجلسات أونلاين.", "medicalSpecialty": "SpeechPathology", "areaServed": {"@type": "City", "name": "دشنا"}}, {"@type": ["MedicalClinic", "LocalBusiness"], "@id": "https://drmostafaabdelraouf.github.io/Tawasol/#branch-qous", "name": "مراكز تواصل — فرع قوص", "url": "https://drmostafaabdelraouf.github.io/Tawasol/branches.html", "image": "https://drmostafaabdelraouf.github.io/Tawasol/assets/img/logo.png", "telephone": ["+201032909098"], "parentOrganization": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#organization", "description": "تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار، في فروع قنا ودشنا وقوص، مع تقييم وجلسات أونلاين.", "areaServed": [{"@type": "City", "name": "قنا"}, {"@type": "City", "name": "دشنا"}, {"@type": "City", "name": "قوص"}]}, "address": {"@type": "PostalAddress", "addressLocality": "قوص", "addressRegion": "قنا", "addressCountry": "EG"}, "employee": {"@id": "https://drmostafaabdelraouf.github.io/Tawasol/#physician"}, "description": "فرع قوص: تقييم وعلاج اضطرابات التواصل واللغة والنطق والكلام والصوت للأطفال والكبار في مدينة قوص، مع تقييم وجلسات أونلاين.", "medicalSpecialty": "SpeechPathology", "areaServed": {"@type": "City", "name": "قوص"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://drmostafaabdelraouf.github.io/Tawasol/index.html"}, {"@type": "ListItem", "position": 2, "name": "استشارة أونلاين", "item": "https://drmostafaabdelraouf.github.io/Tawasol/online.html"}]}]}</script>
 </head>
@@ -161,6 +220,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <span class="eyebrow">د. مصطفى عبدالرؤوف عزوز — دكتوراه اضطرابات التخاطب، جامعة بني سويف</span>
         <h1><span class="h1-name">استشارات وتقييم وجلسات تخاطب أونلاين — للأطفال والكبار</span></h1>
         <p class="h1-sub">جلسة فيديو معايا من البيت وبتوقيتك، للأطفال والبالغين وكبار السن. تقييم يوضح المشكلة في التواصل أو اللغة أو النطق أو الصوت، وتأهيل مبني على خطة واضحة. الأهل يمشوا فاهمين المشكلة، ومعاهم خطوات عملية يبدأوا بيها في البيت.</p>
+        <ul class="hero-chips"><li>أونلاين</li><li>للأطفال والكبار</li><li>من البيت</li></ul>
         <p class="hero-stance">«بشرح للأهل اللي بيحصل بالظبط، وأديهم خطوات ينفّذوها في البيت — من غير كلام كبير.»</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#bookStart" data-btype="تقييم أونلاين">احجز تقييم أونلاين</a>
@@ -171,7 +231,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <p style="margin-top:14px;font-size:.92rem;color:var(--ink)">الحجز والمواعيد والرد على الواتساب مع الفريق المساعد. التقييم والجلسات ومتابعة الخطة العلاجية مع د. مصطفى نفسه.</p>
         <p style="margin-top:12px;font-size:.95rem"><a href="overseas.html" style="color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px">بره مصر؟ شوف صفحة الحجز من بره مصر ←</a></p>
       </div>
-      <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="د. مصطفى عبدالرؤوف عزوز" width="854" height="1280" fetchpriority="high"></figure>
+      <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="د. مصطفى عبدالرؤوف عزوز" width="854" height="1280" fetchpriority="high"><div class="hero-card"><b>د. مصطفى عبدالرؤوف عزوز</b><span>دكتوراه اضطرابات التخاطب — جامعة بني سويف</span></div></figure>
     </div>
   </div>
 </section>
