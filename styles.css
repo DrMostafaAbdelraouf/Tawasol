@@ -1506,18 +1506,6 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .cp-hint{display:block;font-size:.74rem;font-weight:500;color:var(--muted);line-height:1.6}
 
 /* ===== brand colours for the social icons (same logic as the WhatsApp circle: brand circle, white glyph) ===== */
-.footer .footer-social a[href*="wa.me"], .footer-social a[href*="wa.me"]{background:#25D366;border-color:#25D366;color:#fff}
-.footer .footer-social a[href*="facebook.com"], .footer-social a[href*="facebook.com"]{background:#1877F2;border-color:#1877F2;color:#fff}
-.footer .footer-social a[href*="instagram.com"], .footer-social a[href*="instagram.com"]{background:linear-gradient(45deg,#FEDA75 0%,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5 100%);border-color:transparent;color:#fff}
-.footer .footer-social a[href*="tiktok.com"], .footer-social a[href*="tiktok.com"]{background:#010101;border-color:#010101;color:#fff}
-.footer .footer-social a[href*="youtube.com"], .footer-social a[href*="youtube.com"]{background:#FF0000;border-color:#FF0000;color:#fff}
-.footer .footer-social a[href*="linkedin.com"], .footer-social a[href*="linkedin.com"]{background:#0A66C2;border-color:#0A66C2;color:#fff}
-.footer .footer-social a[href*="threads.net"], .footer-social a[href*="threads.net"]{background:#000000;border-color:#000000;color:#fff}
-.footer .footer-social a[href*="m.me"], .footer-social a[href*="m.me"]{background:#0084FF;border-color:#0084FF;color:#fff}
-.footer .footer-social a[href*="t.me"], .footer-social a[href*="t.me"]{background:#26A5E4;border-color:#26A5E4;color:#fff}
-.footer-social a[href*="tiktok.com"] svg{filter:drop-shadow(1px 0 0 rgba(37,244,238,.95)) drop-shadow(-1px 0 0 rgba(254,44,85,.95))}
-.footer .footer-social a[href]:hover, .footer-social a[href]:hover{filter:brightness(1.12)}
-.footer .footer-social a[href*="tiktok.com"]:hover, .footer-social a[href*="tiktok.com"]:hover{filter:brightness(1.25)}
 
 /* ===== brand colours for the "follow us" section tiles (square kept, same brand palette as the footer row) ===== */
 .social-icon[data-net="facebook"]{background:#1877F2;border-color:#1877F2;color:#fff}
@@ -1573,3 +1561,8 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .hero-quiet span{opacity:.6}
 /* شعار الهيدر: قرص داخلي من غير حلقة */
 .brand-disc{box-shadow:none;border-radius:50%}
+
+/* الفوتر: سوشيال لون واحد على النيفي */
+.footer-social a{background:none;border:1px solid rgba(255,255,255,.28);color:#fff}
+.footer-social a svg{color:#fff;filter:none}
+.footer-social a:hover{background:rgba(255,255,255,.12);border-color:#fff}
