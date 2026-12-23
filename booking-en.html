@@ -220,6 +220,19 @@
                 </label>
               </div>
             </fieldset>
+            <fieldset class="bf-choice" id="where-field" style="display:none">
+              <legend>Your location</legend>
+              <div class="bf-choice-row">
+                <label class="bf-opt">
+                  <input type="radio" name="onlineWhere" value="Inside Egypt">
+                  <span>Inside Egypt</span>
+                </label>
+                <label class="bf-opt">
+                  <input type="radio" name="onlineWhere" value="Outside Egypt">
+                  <span>Outside Egypt</span>
+                </label>
+              </div>
+            </fieldset>
             <label id="branch-field">Branch
               <select name="branch" required>
                 <option value="">Choose the branch</option>
@@ -385,19 +398,32 @@
       if(online) branchSel.value = '';
     }
   }
-  /* Country: it shows for online booking only, and the list is required only then so that it does not block an in-center booking */
-  function syncCountry(){
+  /* Location: it shows for online booking only, and it is required then so it decides governorate or country */
+  var whereField = document.getElementById('where-field');
+  function chosenWhere(){
+    var el = form.querySelector('input[name="onlineWhere"]:checked');
+    return el ? el.value : '';
+  }
+  function syncWhere(){
     var online = chosenType() === 'Online';
-    if(countryField) countryField.hidden = !online;
-    if(window.TWCountry) window.TWCountry.setRequired(online);
+    if(whereField) whereField.style.display = online ? '' : 'none';
+    var rs = form.querySelectorAll('input[name="onlineWhere"]');
+    for(var i=0;i<rs.length;i++){ rs[i].required = online; if(!online) rs[i].checked = false; }
+  }
+  /* Country: it shows for online booking outside Egypt only, and the list is required only then */
+  function syncCountry(){
+    var outside = chosenType() === 'Online' && chosenWhere() === 'Outside Egypt';
+    if(countryField) countryField.hidden = !outside;
+    if(window.TWCountry){
+      window.TWCountry.setRequired(outside);
+      if(!outside) window.TWCountry.reset();
+    }
   }
   /* Governorate: shown for online booking inside Egypt only, and required only then */
   function syncGov(){
     var govField = document.getElementById('gov-field');
     if(!govField) return;
-    var online = chosenType() === 'Online';
-    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
-    var show = online && iso === 'EG';
+    var show = chosenType() === 'Online' && chosenWhere() === 'Inside Egypt';
     govField.hidden = !show;
     var gs = govField.querySelector('select');
     if(gs){ gs.required = show; if(!show) gs.value = ''; }
@@ -429,8 +455,10 @@
   }
   document.addEventListener('tw-country', syncZone);
   syncZone();
-  function syncAll(){ syncBranch(); syncCountry(); syncGov(); }
+  function syncAll(){ syncBranch(); syncWhere(); syncCountry(); syncGov(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
+  var wrs = form.querySelectorAll('input[name="onlineWhere"]');
+  for(var wi = 0; wi < wrs.length; wi++){ wrs[wi].addEventListener('change', syncAll); }
   syncAll();
 
   function waText(d){
@@ -442,6 +470,7 @@
     if(d.get('branch'))      lines.push('Branch: ' + d.get('branch'));
     if(d.get('bookingType')) lines.push('Booking type: ' + d.get('bookingType'));
     if(d.get('bookingType') === 'Online'){
+      if(d.get('onlineWhere')) lines.push('Session from: ' + d.get('onlineWhere'));
       var country = d.get('country') || '';
       if(country === 'other') country = (d.get('countryOther') || '').trim() || 'Another country';
       if(country) lines.push('Country: ' + country);

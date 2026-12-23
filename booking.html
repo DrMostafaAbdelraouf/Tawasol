@@ -221,6 +221,19 @@
                 </label>
               </div>
             </fieldset>
+            <fieldset class="bf-choice" id="where-field" style="display:none">
+              <legend>مكانك</legend>
+              <div class="bf-choice-row">
+                <label class="bf-opt">
+                  <input type="radio" name="onlineWhere" value="داخل مصر">
+                  <span>داخل مصر</span>
+                </label>
+                <label class="bf-opt">
+                  <input type="radio" name="onlineWhere" value="بره مصر">
+                  <span>بره مصر</span>
+                </label>
+              </div>
+            </fieldset>
             <label id="branch-field">الفرع<select name="branch" required>
                 <option value="">اختار الفرع</option>
                 <option>قنا</option>
@@ -388,19 +401,32 @@
       if(online) branchSel.value = '';
     }
   }
-  /* الدولة: بتظهر في الأونلاين بس، والقائمة مطلوبة وقتها بس عشان متعطلش إرسال حالة الحضور */
-  function syncCountry(){
+  /* مكان الجلسة: بيظهر في الأونلاين بس، ومطلوب وقتها عشان يحدد المحافظة أو الدولة */
+  var whereField = document.getElementById('where-field');
+  function chosenWhere(){
+    var el = form.querySelector('input[name="onlineWhere"]:checked');
+    return el ? el.value : '';
+  }
+  function syncWhere(){
     var online = chosenType() === 'أونلاين';
-    if(countryField) countryField.hidden = !online;
-    if(window.TWCountry) window.TWCountry.setRequired(online);
+    if(whereField) whereField.style.display = online ? '' : 'none';
+    var rs = form.querySelectorAll('input[name="onlineWhere"]');
+    for(var i=0;i<rs.length;i++){ rs[i].required = online; if(!online) rs[i].checked = false; }
+  }
+  /* الدولة: بتبان في «أونلاين بره مصر» بس، ومطلوبة وقتها بس */
+  function syncCountry(){
+    var outside = chosenType() === 'أونلاين' && chosenWhere() === 'بره مصر';
+    if(countryField) countryField.hidden = !outside;
+    if(window.TWCountry){
+      window.TWCountry.setRequired(outside);
+      if(!outside) window.TWCountry.reset();
+    }
   }
   /* المحافظة: بتظهر في الأونلاين جوه مصر بس، ومطلوبة وقتها بس */
   function syncGov(){
     var govField = document.getElementById('gov-field');
     if(!govField) return;
-    var online = chosenType() === 'أونلاين';
-    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
-    var show = online && iso === 'EG';
+    var show = chosenType() === 'أونلاين' && chosenWhere() === 'داخل مصر';
     govField.hidden = !show;
     var gs = govField.querySelector('select');
     if(gs){ gs.required = show; if(!show) gs.value = ''; }
@@ -432,8 +458,10 @@
   }
   document.addEventListener('tw-country', syncZone);
   syncZone();
-  function syncAll(){ syncBranch(); syncCountry(); syncGov(); }
+  function syncAll(){ syncBranch(); syncWhere(); syncCountry(); syncGov(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
+  var wrs = form.querySelectorAll('input[name="onlineWhere"]');
+  for(var wi = 0; wi < wrs.length; wi++){ wrs[wi].addEventListener('change', syncAll); }
   syncAll();
 
   function waText(d){
@@ -445,6 +473,7 @@
     if(d.get('branch'))      lines.push('الفرع: ' + d.get('branch'));
     if(d.get('bookingType')) lines.push('نوع الحجز: ' + d.get('bookingType'));
     if(d.get('bookingType') === 'أونلاين'){
+      if(d.get('onlineWhere')) lines.push('مكان الجلسة: ' + d.get('onlineWhere'));
       var country = d.get('country') || '';
       if(country === 'دولة أخرى') country = (d.get('countryOther') || '').trim() || 'دولة أخرى';
       if(country) lines.push('الدولة: ' + country);
