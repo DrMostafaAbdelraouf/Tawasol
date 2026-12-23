@@ -1539,11 +1539,24 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 /* الهيدر الضيق: نخفي السطر التحتي من اللوجو ونضيّق المسافات عشان الاسم يفضل سطرين */
 @media (min-width:900px) and (max-width:1049px){
   .brand-text span{display:none}
-  .header-inner{gap:10px!important}
-  .nav{gap:8px!important}
-  .nav a{font-size:.9rem!important}
+  .header-inner{gap:8px!important}
+  .nav{gap:6px!important}
+  .nav a{font-size:.86rem!important}
+  .header-cta{padding-inline:12px}
 }
 @media (min-width:1050px){
   html[lang="en"] .nav,html[lang="ru"] .nav{gap:12px}
   html[lang="en"] .nav a,html[lang="ru"] .nav a{font-size:.93rem}
+}
+/* الروسي: الكلمات طويلة بطبعها — خط أصغر ومسافات أضيق على الديسكتوب */
+@media (min-width:900px){
+  html[lang="ru"] .nav{gap:6px!important}
+  html[lang="ru"] .nav a{font-size:13px!important;padding:6px 0!important}
+  html[lang="ru"] .header-inner{gap:12px!important}
+}
+/* العربي: اسم الدكتور سطرين على الشاشات الضيقة */
+@media (min-width:900px) and (max-width:1010px){
+  html[lang="ar"] .brand-text strong{font-size:.86rem}
+  html[lang="ru"] .nav a{font-size:12px!important}
+  html[lang="ru"] .nav{gap:5px!important}
 }
