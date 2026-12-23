@@ -356,9 +356,9 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 .social-card[data-net="messenger"],.social-card[data-net="telegram"],.social-card[data-net="threads"],.social-card[data-net="linkedin"]{display:none!important}
 .social-icon{color:var(--c-navy)!important;background:none!important;border:1px solid var(--c-line)!important;box-shadow:none!important}
 .social-card h3,.social-list a{color:var(--c-navy-ink)}
-.footer-social a{background:none!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:none!important}
-.footer-social a:hover{background:rgba(255,255,255,.12)!important;border-color:#fff!important;color:#fff!important}
-.footer-social a svg{color:inherit!important;fill:none!important}
+
+
+
 /* الشرطة الذهبية تحت الاسم اتشالت */
 .lockup-rule{display:none}
 /* غلاف المطبوعات: عنوان مطبوع مش مربع فاضي */
