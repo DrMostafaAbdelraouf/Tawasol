@@ -177,3 +177,13 @@ p,li{line-height:1.85}
 .hero .eyebrow,.contact .eyebrow{background:none;border:0;padding:0;box-shadow:none;color:var(--c-gold-deep)}
 /* no gold offset ring on photo frames */
 .about-media::after,.about-media::before{content:none}
+/* first screen: one booking affordance only */
+.header-cta{transition:opacity .18s ease,transform .18s ease,visibility .18s}
+body.at-hero .header-cta{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px)}
+/* optional block in the booking form */
+.bf-more{margin-top:16px;border-top:1px solid var(--c-line);padding-top:4px}
+.bf-more summary{cursor:pointer;list-style:none;padding:12px 0;font-size:var(--t2);font-weight:500;color:var(--c-navy)}
+.bf-more summary::-webkit-details-marker{display:none}
+.bf-more summary::after{content:"+";float:left;font-weight:500;color:var(--c-gold-deep)}
+.bf-more[open] summary::after{content:"–"}
+.bf-more[open] summary{margin-bottom:8px}

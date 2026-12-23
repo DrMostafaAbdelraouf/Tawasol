@@ -62,7 +62,7 @@
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="Tawasol Centers for Speech and Language Disorders, Dr. Mostafa Abdelraouf Azoz">
-      <img src="assets/img/logo.png" width="56" height="56" alt="Логотип центров «Тавасуль» для расстройств речи и языка" class="brand-logo">
+      <img src="assets/img/logo-disc.png" width="40" height="40" alt="Логотип центров «Тавасуль» для расстройств речи и языка" class="brand-disc">
       <span class="brand-text">
         <strong>Д-р Мустафа Абдельрауф Азоз</strong>
         <span>Центры «Тавасуль» для расстройств речи и языка</span>
@@ -976,10 +976,16 @@
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
   }
+  function atHero(){
+    var h=document.querySelector('.hero'); if(!h) return false;
+    var r=h.getBoundingClientRect(); return r.bottom > 96;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; over=inStrip(); apply();
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); over=inStrip()||hero;
+    document.body.classList.toggle('at-hero', hero);
+    apply();
   }
   window.addEventListener('scroll',upd,{passive:true});
   window.addEventListener('resize',upd);
