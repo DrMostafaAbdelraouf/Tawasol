@@ -221,14 +221,18 @@
                 </label>
               </div>
             </fieldset>
-            <label id="branch-field">الفرع
-              <select name="branch" required>
+            <label id="branch-field">الفرع<select name="branch" required>
                 <option value="">اختار الفرع</option>
                 <option>قنا</option>
                 <option>دشنا</option>
                 <option>قوص</option>
                 <option>الغردقة</option>
                 <option>القاهرة</option>
+              </select>
+            </label>
+            <label id="gov-field">المحافظة
+              <select name="gov" required>
+                <option value="">اختار المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
               </select>
             </label>
             <label id="country-field" hidden>الدولة
@@ -379,6 +383,8 @@
   function syncBranch(){
     var online = chosenType() === 'أونلاين';
     if(branchField) branchField.hidden = online;
+    var govField = document.getElementById('gov-field');
+    if(govField){ govField.hidden = online; var gs = govField.querySelector('select'); if(gs) gs.required = !online; }
     if(branchSel){
       branchSel.required = !online;
       if(online) branchSel.value = '';
@@ -427,6 +433,7 @@
     if(d.get('phone'))       lines.push('الموبايل: ' + d.get('phone'));
     if((d.get('age') || '').trim()) lines.push('السن: ' + d.get('age').trim());
     if(d.get('branch'))      lines.push('الفرع: ' + d.get('branch'));
+    if(d.get('gov'))         lines.push('المحافظة: ' + d.get('gov'));
     if(d.get('bookingType')) lines.push('نوع الحجز: ' + d.get('bookingType'));
     if(d.get('bookingType') === 'أونلاين'){
       var country = d.get('country') || '';
