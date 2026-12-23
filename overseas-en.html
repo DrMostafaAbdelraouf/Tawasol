@@ -157,10 +157,10 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
         <p class="h1-sub">Video sessions with Dr. Mostafa himself, from your home, in your own time zone. For children with a delay in speech, articulation or communication, and for adults with stuttering, a hoarse voice, or speech after a stroke or neurological injury.</p>
         <p class="hero-stance">You work with Dr. Mostafa himself — from the first assessment to the last session. Not a therapist from a pool.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="online-en.html?cur=intl#bookStart">Book an online assessment</a>
+          <a class="btn btn-gold" href="#bookStart">Book an online assessment</a>
         </div>
         <p style="margin-top:14px;font-size:.92rem;color:var(--ink)">Booking, scheduling and WhatsApp replies are handled by Dr. Mostafa's assistant team. Assessment, sessions and treatment-plan follow-up are with Dr. Mostafa himself.</p>
-        <p style="margin-top:12px;font-size:.95rem"><a href="online-en.html" style="color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px">See the full online page →</a></p>
+        <p style="margin-top:12px;font-size:.95rem"><a href="online-en.html" style="color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px">In Egypt? Book here →</a></p>
       </div>
       <figure class="hero-photo"><img src="assets/img/doctor-hero.jpg" alt="Dr. Mostafa Abdelraouf Azoz" width="854" height="1280" fetchpriority="high"></figure>
     </div>
@@ -198,13 +198,202 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   </ul>
 </div></section>
 
+<section class="sec price" id="book"><div class="wrap">
+  <span class="eyebrow">Pricing and booking</span><h2 class="sec-h">Book from outside Egypt</h2>
+  <p class="sec-sub">Prices are in US dollars.<br>Except Saudi Arabia, the UAE, Kuwait and Bahrain — their price is calculated in their local currency in the booking form.</p>
+  <div class="cards">
+    <article class="pcard hi"><span class="tag">Best place to start</span><h3>Online assessment</h3><p>The first step — a video session where we look at the case, identify the problem, and talk through how to work on it.</p>
+        <div class="amount"><b>50</b> <small>USD</small></div>
+        <a class="btn btn-gold btn-sm" href="#bookStart" data-btype="Online assessment">Book an assessment</a></article>
+    <article class="pcard"><h3>Follow-up session</h3><p>I review progress with you and adjust the plan and the home programme.</p>
+        <div class="amount"><b>30</b> <small>USD</small></div><p class="price-intl">Session length: 30 minutes</p><p class="price-intl">One WhatsApp follow-up within 7 days</p>
+        <a class="btn btn-line btn-sm" href="#bookStart" data-btype="Follow-up session">Book a follow-up</a></article>
+    <article class="pcard"><h3>Monthly family programme</h3><p>Four sessions a month for the family, one every week: guidance and techniques to use at home, plus a review of what was applied.</p>
+        <p class="price-intl">8 WhatsApp follow-ups a month</p><div class="amount"><b>120</b> <small>USD / month</small></div>
+        <a class="btn btn-line btn-sm" href="#bookStart" data-btype="Family programme">Book the programme</a></article>
+  </div>
+  <p class="pnote">There is no payment on the site. We agree the payment method on WhatsApp before the session.</p>
+  <div style="max-width:620px;margin-top:34px">
+    <div class="form-card rv" id="bookStart">
+      <h3>Book an assessment</h3><p>Fill this in and WhatsApp opens with the message ready. Send it, and I will reply and confirm the time.</p>
+      <p class="eg-time" id="egTime" hidden></p>
+      <form id="bookForm" data-action="https://script.google.com/macros/s/AKfycbxGjnzQwgDuSx5koNV5fqrKUM-lh4kJLGZRqVxUddAg5hMyy1EOi07R9UV_PRCpfpgY/exec" data-wa="https://wa.me/201001369000?text=Hello%20Dr.%20Mostafa%2C%20I%20would%20like%20to%20book%20an%20online%20assessment%20from%20outside%20Egypt." data-lang="en"
+            data-k-time="الوقت" data-k-type="النوع" data-k-name="الاسم" data-k-phone="الموبايل"
+            data-k-age="السن" data-k-branch="الفرع" data-k-country="الدولة" data-k-gov="المحافظة" data-k-msg="الرسالة"
+            data-k-ip="الدولة من الـIP" data-k-lang="اللغة" data-k-page="الصفحة">
+        <div class="fields">
+          <div class="f"><label for="fname">Your name</label><input id="fname" name="name" required autocomplete="name"></div>
+          <div class="f"><label for="fphone">Your WhatsApp number</label><input id="fphone" name="phone" required inputmode="tel" dir="ltr"></div>
+          <div class="f"><label for="fage">Age of the person</label><input id="fage" name="age" inputmode="numeric"></div>
+          <div class="f"><label for="ftype">Booking type</label><select id="ftype" name="type"><option>Online assessment</option><option>Follow-up session</option><option>Family programme</option><option>Family counselling</option><option>A question before booking</option></select></div>
+          <div class="f"><label for="country">Country</label><select id="country" name="country" required data-other="Another country"><option value="" selected disabled>Select country</option><option disabled>──────────────</option><optgroup label="Gulf countries"><option value="السعودية">Saudi Arabia</option><option value="الإمارات">UAE</option><option value="الكويت">Kuwait</option><option value="قطر">Qatar</option><option value="البحرين">Bahrain</option><option value="عمان">Oman</option></optgroup><optgroup label="Arab countries"><option value="الأردن">Jordan</option><option value="لبنان">Lebanon</option><option value="سوريا">Syria</option><option value="العراق">Iraq</option><option value="فلسطين">Palestine</option><option value="اليمن">Yemen</option><option value="السودان">Sudan</option><option value="ليبيا">Libya</option><option value="تونس">Tunisia</option><option value="الجزائر">Algeria</option><option value="المغرب">Morocco</option><option value="موريتانيا">Mauritania</option><option value="الصومال">Somalia</option><option value="جيبوتي">Djibouti</option><option value="جزر القمر">Comoros</option></optgroup><optgroup label="Other countries"><option value="Another country">Another country</option></optgroup></select></div>
+          <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Type the country</label><input id="countryOther" name="countryOther"></div>
+          <div class="f" id="zoneWrap" style="display:none"><label for="fzone">Time zone</label><select id="fzone" name="zone"></select></div>
+          <div class="f" id="cityWrap" style="display:none"><label for="fcity">City</label><input id="fcity" name="city" type="text" placeholder="Enter city"></div>
+          <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="Assessment and session" data-hint="Choose your country to see your price" data-la="Assessment" data-ls="Session" data-prog="Family programme" data-lprog="Monthly family programme"></p></div>
+          <div class="f"><label for="ftz">Your time zone</label><select id="ftz" name="tz"><option data-off="0">Same as Cairo</option><option data-off="60">One hour after Cairo</option><option data-off="120">Two hours after Cairo</option><option data-off="180">Three hours or more after Cairo</option><option>Not sure</option></select></div><div class="f"><label for="fday">Preferred day (optional)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">Preferred time (optional)</label><input id="ftime" name="prefTime" type="time"></div>
+          <div class="f full"><label for="fmsg">Anything you would like to say (optional)</label><textarea id="fmsg" name="msg"></textarea></div>
+        </div>
+        <button class="btn btn-gold btn-block" type="submit">Send the request on WhatsApp</button>
+        <p class="form-note">I reply to messages on WhatsApp.</p>
+        <div class="form-ok" id="formOk">I have your request. I will reply on WhatsApp.</div>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<script src="assets/js/countries.js?v=2"></script>
+<script src="assets/js/tw-time.js?v=1"></script>
+<script src="assets/js/tw-zones.js?v=1"></script>
+<script>
+(function(){
+  var d=document;
+  /* country other */
+  var cs=d.getElementById('country'), co=d.getElementById('countryOther'), cow=d.getElementById('countryOtherWrap');
+  var gvW=d.getElementById('govWrap'), gvS=d.getElementById('gov');
+  var ctW=d.getElementById('cityWrap'), ctI=d.getElementById('fcity');
+  function syncGov(){
+    var isEg=!!(cs&&cs.value==='مصر');
+    if(gvW)gvW.style.display=isEg?'flex':'none';
+    if(gvS){gvS.required=isEg; if(!isEg)gvS.value='';}
+    if(ctW)ctW.style.display=isEg?'none':'flex';
+    if(ctI&&isEg)ctI.value='';
+  }
+  if(cs&&co){
+    var lab=cs.getAttribute('data-other');
+    cs.addEventListener('change',function(){
+      var isOther=cs.value===lab;
+      cow.style.display=isOther?'flex':'none';
+      co.required=isOther; if(!isOther)co.value='';
+      syncGov();
+    });
+    syncGov();
+  }
+  /* المنطقة الزمنية للدول اللي عندها أكتر من منطقة (أمريكا، روسيا، كندا…) */
+  var zw=d.getElementById('zoneWrap'), zs=d.getElementById('fzone'), tzSel=d.getElementById('ftz');
+  var zLang=(function(){var l=(d.documentElement.getAttribute('lang')||'ar').toLowerCase().slice(0,2);return l==='en'?2:(l==='ru'?3:1);})();
+  function countryISO(v){
+    v=String(v||'').trim(); if(!v||!window.TW_COUNTRIES)return '';
+    var q=v.toLowerCase();
+    for(var i=0;i<TW_COUNTRIES.length;i++){var r=TW_COUNTRIES[i];
+      if(r[1]===v||String(r[2]).toLowerCase()===q||String(r[3]).toLowerCase()===q||String(r[0]).toLowerCase()===q)return r[0];}
+    return '';
+  }
+  function pickedCountry(){
+    var v=cs?cs.value:'';
+    if(cs&&v===cs.getAttribute('data-other')) return co?co.value.trim():'';
+    return v;
+  }
+  function syncZone(){
+    if(!zw||!zs)return;
+    var list=(window.TW_ZONES&&window.TW_ZONES[countryISO(pickedCountry())])||null;
+    var cur=zs.value;
+    zs.innerHTML='';
+    if(!list){ zw.style.display='none'; zs.required=false; if(tzSel)tzSel.parentNode.style.display=''; return; }
+    for(var i=0;i<list.length;i++){
+      var o=d.createElement('option'); o.value=list[i][0]; o.textContent=list[i][zLang]; zs.appendChild(o);
+    }
+    if(cur){for(var k=0;k<zs.options.length;k++){if(zs.options[k].value===cur){zs.selectedIndex=k;break;}}}
+    zw.style.display='flex'; zs.required=true;
+    if(tzSel){ tzSel.selectedIndex=0; tzSel.parentNode.style.display='none'; }
+  }
+  if(cs){ cs.addEventListener('change',syncZone); }
+  if(co){ co.addEventListener('input',syncZone); co.addEventListener('change',syncZone); }
+  syncZone();
+  /* price by country + booking type */
+  var pw=d.getElementById('priceWrap'), pEl=d.getElementById('formPrice'), tyS=d.getElementById('ftype');
+  if(cs&&pw&&pEl){
+    var PR={'مصر':['EGP',400],'السعودية':['SAR',185,110,740],'الإمارات':['AED',180,110,730],'الكويت':['KWD',15,9,60],'البحرين':['BHD',19,11,75]};
+    var DEF=['USD',50,30,200];
+    var PRG={'مصر':['EGP',1600],'السعودية':['SAR',450],'الإمارات':['AED',440],'الكويت':['KWD',37],'البحرين':['BHD',45]};
+    var PRGDEF=['USD',120];
+    var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');};var LG2=(d.documentElement.getAttribute('lang')||'ar').toLowerCase().slice(0,2);var CURAR={EGP:'جنيه',USD:'دولار',SAR:'ريال',AED:'درهم',KWD:'دينار كويتي',BHD:'دينار بحريني'};var curName=function(c){return (LG2==='ar'&&CURAR[c])?CURAR[c]:c;};
+    var updP=function(){
+      var v=cs.value, other=cs.getAttribute('data-other');
+      if(!v){pEl.textContent=pEl.getAttribute('data-hint')||'';pw.style.display='block';return;}
+      var isProg=tyS&&pEl.getAttribute('data-prog')&&tyS.value===pEl.getAttribute('data-prog');
+      var t, r;
+      if(isProg){
+        r=PRG[v]||PRGDEF;
+        if(!r){pw.style.display='none';return;}
+        t=pEl.getAttribute('data-lprog')+' '+fmt(r[1])+' '+curName(r[0]);
+      }else{
+        r=PR[v]||DEF;
+        if(!r){pw.style.display='none';return;}
+        var lab=(r.length===2&&pEl.getAttribute('data-lap'))?pEl.getAttribute('data-lap'):pEl.getAttribute('data-la');
+        t=lab+' '+fmt(r[1])+' '+curName(r[0]);
+        if(r.length>2) t+=' · '+pEl.getAttribute('data-ls')+' '+fmt(r[2])+' '+curName(r[0]);
+      }
+      pEl.textContent=t; pw.style.display='block';
+    };
+    cs.addEventListener('change',updP); if(tyS) tyS.addEventListener('change',updP); updP();
+  }
+  /* form */
+  var f=d.getElementById('bookForm');
+  if(f){
+    var loadedAt=Date.now();
+    function egMobile(v){
+      var s=String(v||'').replace(/\D/g,'');
+      if(s.slice(0,4)==='0020'){s='0'+s.slice(4);}
+      else if(s.length>11&&s.slice(0,2)==='20'){s='0'+s.slice(2);}
+      return /^01[0125][0-9]{8}$/.test(s);
+    }
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var g=function(k){var el=f.querySelector('[name="'+k+'"]');return el?el.value.trim():'';};
+      var country=g('country');
+      if(country===f.querySelector('[name="country"]').getAttribute('data-other'))country=g('countryOther');
+      var ipc=(window.twIPCountry&&window.twIPCountry())||'';
+      var ipLine=ipc?('\n'+f.getAttribute('data-k-ip')+': '+ipc):'';
+      var now=new Date();
+      var stamp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+      var payload={form:'booking',ts:String(loadedAt),sentAt:new Date().toISOString(),
+        lang:((d.documentElement.getAttribute('lang')||'ar')).slice(0,2),page:location.pathname};
+      payload.name=g('name');
+      payload.phone=g('phone');
+      payload.age=g('age');
+      payload.bookingType=g('type');
+      payload.country=g('country');
+      payload.countryOther=(country!==g('country'))?country:'';
+      payload.gov=g('gov');
+      payload.city=g('city');payload.zone=(f.querySelector('[name="zone"]')||{}).value||'';
+      payload.prefDay=g('prefDay');
+      payload.prefTime=g('prefTime');
+      payload.message=g('msg');
+      try{
+        fetch(f.getAttribute('data-action'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      }catch(e){}
+      var txt=f.getAttribute('data-wa')+'%0A'+encodeURIComponent((function(){var L2=[],tzEl=f.querySelector('[name="tz"]'),tzV=g('tz'),tzSame=tzEl&&tzEl.options&&tzEl.options[0]?tzEl.options[0].text.trim():'';var zSel=f.querySelector('[name="zone"]'),zV=zSel?String(zSel.value||'').trim():'',zLab=(zV&&zSel.selectedIndex>=0)?zSel.options[zSel.selectedIndex].text.trim():'';function add(k,v){v=String(v||'').trim();if(v)L2.push(k+': '+v);}var LG=(d.documentElement.getAttribute('lang')||'ar').toLowerCase().slice(0,2);if(!/^(ar|en|ru)$/.test(LG))LG='ar';var KL={ar:{name:'الاسم',phone:'الموبايل',age:'السن',type:'نوع الحجز',gov:'المحافظة',country:'الدولة',zone:'المنطقة الزمنية',ip:'الدولة من الـIP',tz:'التوقيت',city:'المدينة',notes:'ملاحظات',pref:'ميعاد مفضّل'},en:{name:'Name',phone:'Mobile',age:'Age',type:'Booking type',gov:'Governorate',country:'Country',zone:'Time zone',ip:'Country from IP',tz:'Time difference',city:'City',notes:'Notes',pref:'Preferred time'},ru:{name:'Имя',phone:'Телефон',age:'Возраст',type:'Тип записи',gov:'Провинция',country:'Страна',zone:'Часовой пояс',ip:'Страна по IP',tz:'Разница во времени',city:'Город',notes:'Заметки',pref:'Желаемое время'}}[LG];add(KL.name,g('name'));add(KL.phone,g('phone'));add(KL.age,g('age'));add(KL.type,g('type'));if(country==='مصر'){if(g('gov'))add(KL.gov,g('gov'));}else if(country){var cS2=f.querySelector('[name="country"]'),cTxt=country;if(cS2){for(var q2=0;q2<cS2.options.length;q2++){if(cS2.options[q2].value===country){cTxt=cS2.options[q2].text.trim();break;}}}add(KL.country,cTxt);}if(zV&&zLab)add(KL.zone,zLab);if(ipc)add(KL.ip,ipc);if(tzV&&tzV!==tzSame)add(KL.tz,tzV);add(KL.city,g('city'));var pdT=g('prefDay'),ptT=g('prefTime');if(pdT||ptT){var offEl=tzEl&&tzEl.options?tzEl.options[tzEl.selectedIndex]:null,offRaw=offEl?offEl.getAttribute('data-off'):'',offV=(offRaw===null||offRaw==='')?null:+offRaw,cSel=f.querySelector('[name="country"]'),cRaw=cSel?cSel.value:'',cOther=cSel?cSel.getAttribute('data-other'):'',isOther=!!(cRaw&&cOther&&cRaw===cOther),cNm='',tzI='';if(country&&country!=='مصر'){cNm=(cRaw&&!isOther&&cSel&&cSel.selectedIndex>=0)?cSel.options[cSel.selectedIndex].text.trim():country;}if(!zV&&country&&country!=='مصر'&&window.TW_COUNTRIES){var qc=String(country).trim().toLowerCase();for(var ci=0;ci<TW_COUNTRIES.length;ci++){var rw=TW_COUNTRIES[ci];if(rw[1]===country||String(rw[2]).toLowerCase()===qc||String(rw[3]).toLowerCase()===qc){tzI=rw[5];cNm=rw[2];break;}}}if(zV){tzI=zV;cNm=zLab;}if(tzI){for(var lj=L2.length-1;lj>=0;lj--){if(String(L2[lj]).indexOf('التوقيت:')===0){L2.splice(lj,1);}}}var tline='';if(window.TWTime){if(country==='مصر'){tline=TWTime.line(pdT,ptT,'Africa/Cairo','',LG,KL.pref);}else if(tzI){tline=TWTime.line(pdT,ptT,tzI,cNm,LG,KL.pref);}else{tline=TWTime.lineOffset(pdT,ptT,offV,cNm,LG,KL.pref);}}else{tline=KL.pref+': '+(pdT+' '+ptT).trim();}L2.push(tline);}add(KL.notes,g('msg'));return L2.join('\n');})());
+      window.open(txt,'_blank','noopener');
+      var ok=d.getElementById('formOk'); if(ok)ok.classList.add('on');
+    });
+    var phIn=f.querySelector('[name="phone"]'), peIn=d.getElementById('phoneErr');
+    if(phIn)phIn.addEventListener('input',function(){
+      phIn.classList.remove('bad'); phIn.removeAttribute('aria-invalid');
+      if(peIn){peIn.classList.remove('on');}
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  var sel=document.getElementById('ftype'); if(!sel) return;
+  [].forEach.call(document.querySelectorAll('[data-btype]'),function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-btype');
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===v){ sel.selectedIndex=i; break; } }
+    });
+  });
+})();
+</script>
+
 <section class="sec contact" id="contact"><div class="wrap"><div class="contact-grid">
   <div class="rv">
     <span class="eyebrow">Contact</span><h2 class="sec-h">Book from Egypt or the Arab world</h2>
     <p class="sec-sub">WhatsApp is fastest. If you need to call, the numbers are below during working hours.</p>
     <p class="eg-time" id="egTime" hidden></p>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="online-en.html?cur=intl#bookStart">Book an online assessment</a>
+      <a class="btn btn-gold" href="#bookStart">Book an online assessment</a>
       <a class="btn btn-ghost" href="tel:+201001369000" dir="ltr">+20 100 136 9000</a>
       <a class="btn btn-ghost" href="tel:+201100043443" dir="ltr">+20 110 004 3443</a>
     </div>
@@ -259,7 +448,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   </div>
 </footer>
 <div class="mobile-bar">
-  <a class="mb-btn mb-wa" href="online-en.html?cur=intl#bookStart">Book</a>
+  <a class="mb-btn mb-wa" href="#bookStart">Book</a>
   <a class="mb-btn mb-call" href="tel:+201001369000">Call</a>
 </div>
 <script>
