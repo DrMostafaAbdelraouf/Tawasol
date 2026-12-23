@@ -415,3 +415,9 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 @media (max-width:600px){
   .auth-in{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* الفروع والزيارات متكدسين في نفس العمود */
+.auth-branchcol{display:grid;gap:12px}
+.auth-in{grid-template-columns:1.5fr repeat(4,minmax(0,1fr))!important}
+@media (max-width:1023px){.auth-in{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:600px){.auth-in{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
