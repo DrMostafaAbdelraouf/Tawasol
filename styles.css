@@ -1571,5 +1571,5 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .hero-quiet{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)}
 .hero-quiet a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .hero-quiet span{opacity:.6}
-/* شعار الهيدر: قرص داخلي بحلقة كحلي رفيعة */
-.brand-disc{box-shadow:0 0 0 1px rgba(30,60,120,.30);border-radius:50%}
+/* شعار الهيدر: قرص داخلي من غير حلقة */
+.brand-disc{box-shadow:none;border-radius:50%}

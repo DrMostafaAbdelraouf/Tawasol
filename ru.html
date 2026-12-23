@@ -64,7 +64,7 @@
     <a class="brand" href="#top" aria-label="Tawasol Centers for Speech and Language Disorders, Dr. Mostafa Abdelraouf Azoz">
       <img src="assets/img/logo-disc.png" width="44" height="44" alt="Логотип центров «Тавасуль» для расстройств речи и языка" class="brand-disc">
       <span class="brand-text">
-        <strong>Д-р Мустафа Абдельрауф Азоз</strong>
+        <strong>Д-р Мустафа Абдельрауф<span class="bz"> Азоз</span></strong>
         <span>Центры «Тавасуль» для расстройств речи и языка</span>
       </span>
     </a>
@@ -74,8 +74,13 @@
       <a href="about-ru.html"><span class="nav-l">О докторе</span><span class="nav-s">О враче</span></a>
       <a href="services-ru.html">Услуги</a>
       <a href="branches-ru.html">Филиалы</a>
-      <a href="online-ru.html"><span class="nav-l">Online-консультация — в Египте</span><span class="nav-s">Онлайн — Египет</span></a>
-      <a href="overseas-ru.html"><span class="nav-l">Online-консультация — за пределами Египта</span><span class="nav-s">Онлайн — за рубежом</span></a>
+      <details class="nav-drop">
+        <summary>Онлайн</summary>
+        <div class="nav-drop-panel">
+          <a href="online-ru.html">В Египте</a>
+          <a href="overseas-ru.html">За пределами Египта</a>
+        </div>
+      </details>
       <a href="booking-ru.html#contact">Контакты</a>
       <a class="nav-mobile-only" href="services-ru.html#conditions">С какими состояниями мы работаем</a>
       <a class="nav-mobile-only" href="ru.html#reviews">Отзывы и рекомендации</a>
@@ -1005,11 +1010,17 @@
 <script>
 /* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
+  /* قائمة «أونلاين»: مفتوحة دايمًا في دراور الموبايل */
+  var drop=document.querySelector('.nav-drop');
+  if(drop){var dmq=window.matchMedia('(max-width:899px)');
+    var dsync=function(){drop.open=dmq.matches;};
+    dsync(); if(dmq.addEventListener){dmq.addEventListener('change',dsync);}else if(dmq.addListener){dmq.addListener(dsync);}
+  }
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
   var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
   function apply(){ bar.classList.toggle('mb-away', dir||over); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
@@ -1018,11 +1029,22 @@
     var h=document.querySelector('.hero'); if(!h) return false;
     var r=h.getBoundingClientRect(); return r.bottom > 96;
   }
+  var ctaAway=false;
+  /* النداء الأساسي في الهيرو: لو ظاهر ومرتاح (40px تحت) نخفي زر الهيدر، لو مش ظاهر نوريه فورًا */
+  function heroCtaRoom(){
+    var b=document.querySelector('.hero .btn-gold')||document.querySelector('.hero .btn');
+    if(!b) return true;
+    var r=b.getBoundingClientRect(), vh=window.innerHeight;
+    var d=vh-r.bottom;
+    if(d>40) ctaAway=true; else if(d<0) ctaAway=false;
+    return ctaAway;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); over=inStrip()||hero;
-    document.body.classList.toggle('at-hero', hero);
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); var room=heroCtaRoom();
+    over=inStrip()||room;
+    document.body.classList.toggle('at-hero', room);
     apply();
   }
   window.addEventListener('scroll',upd,{passive:true});

@@ -222,3 +222,107 @@ body.at-hero .header-cta{opacity:0;visibility:hidden;pointer-events:none;transfo
   .menu-btn{width:44px;height:44px}
 }
 @media (min-width:1025px){.hero-photo--wide{align-self:start;margin-block-start:34px}}
+
+/* ================= round 2: الهيدر، القرص، قائمة أونلاين، نداء الحجز ================= */
+/* القرص: 44px من غير حلقة، الصورة جوّاه بإزاحة 2px، ومساحة من حرف الشاشة */
+.brand-disc{width:44px;height:44px;padding:2px;box-sizing:border-box;border-radius:50%;box-shadow:none;background:transparent;object-fit:contain}
+.site-header .header-inner{padding-inline:20px}
+@media (max-width:719px){.site-header .header-inner{padding-inline:18px}}
+/* اسم الهيدر 18px/500 — والهيرو هو المكان الوحيد اللي الاسم فيه بالحجم الكبير */
+.site-header .brand-text strong{font-size:18px;font-weight:500;color:#414E6E}
+.site-header .brand-text span{font-size:12px;font-weight:400;color:var(--c-body)}
+@media (max-width:719px){
+  .site-header .brand-text strong{font-size:17px;white-space:nowrap}
+  .site-header .brand-d{display:inline!important}
+}
+@media (max-width:479px){
+  .bz{display:none}
+  .site-header .brand-text span{display:none}
+}
+/* زر الحجز في الهيدر: مساحته محفوظة، ويختفي بالشفافية بس */
+body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px);visibility:visible}
+/* قائمة «أونلاين»: بند واحد فيه الوجهتين */
+.nav-drop{position:relative}
+.nav-drop>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--c-navy)}
+.nav-drop>summary::-webkit-details-marker{display:none}
+.nav-drop>summary::after{content:"";width:0;height:0;border-inline:3.5px solid transparent;border-top:4px solid currentColor;opacity:.5}
+.nav-drop-panel{display:block}
+@media (min-width:900px){
+  .nav-drop>summary{font-size:.98rem;font-weight:600;padding:6px 0;white-space:nowrap}
+  .nav-drop-panel{display:none;position:absolute;top:calc(100% + 10px);inset-inline-start:0;inset-inline-end:auto;background:#fff;border:1px solid var(--c-line);border-radius:12px;box-shadow:0 22px 45px -28px rgba(22,41,90,.5);padding:6px;min-width:168px;z-index:80}
+  .nav-drop[open] .nav-drop-panel{display:block}
+  .nav-drop-panel a{display:block;padding:9px 12px;border-radius:8px;font-size:.95rem;font-weight:500;color:var(--c-navy);white-space:nowrap;text-decoration:none}
+  .nav-drop-panel a:hover{background:var(--c-mist)}
+}
+@media (max-width:899px){
+  .nav-drop>summary{pointer-events:none;color:var(--muted);font-size:.78rem;font-weight:600;padding:12px 6px 0;border:0}
+  .nav-drop>summary::after{display:none}
+  .nav-drop-panel a{padding-inline-start:18px}
+}
+/* لينك الموقع الرئيسي في الهيدر */
+.header-map{display:none}
+@media (min-width:1100px){
+  .header-map{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500;color:var(--c-navy);text-decoration:none;white-space:nowrap;padding:8px 12px;border:1px solid var(--c-line);border-radius:999px}
+  .header-map:hover{border-color:var(--c-navy)}
+}
+/* سطر الدليل في الهيرو */
+.hero-proof{margin:14px 0 0;font-size:var(--t1);line-height:1.7;color:var(--c-body);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.hero-proof a{color:var(--c-navy);font-weight:500;text-decoration:none;border-bottom:1px solid var(--c-gold)}
+.hero-proof b{font-weight:500;color:var(--c-navy-ink)}
+/* لافتة الموقع الرئيسي فوق شريط الثقة */
+.auth-label{margin:0 0 12px;padding-block-start:18px;font-size:12px;font-weight:500;color:var(--c-navy-ink);letter-spacing:0}
+/* شعار كامل جوه بلوك «عن الدكتور» */
+.about-emblem{margin:20px 0 0;display:flex;align-items:center;gap:12px}
+.about-emblem img{width:64px;height:64px;flex:none;border-radius:50%}
+.about-emblem span{font-size:var(--t1);line-height:1.75;color:var(--c-body)}
+/* التفاصيل الاختيارية تحت زر الإرسال */
+.bf-more{margin-top:14px;border-top:1px solid var(--c-line);padding-top:4px}
+.bf-more p{margin:8px 0 0;font-size:var(--t1);line-height:1.85;color:var(--c-body)}
+/* قائمة الديسكتوب: مسافة حقيقية بين البنود بدل ما تقرا جملة واحدة */
+@media (min-width:900px){
+  .nav{gap:18px!important}
+  .nav a,.nav-drop>summary{white-space:nowrap}
+}
+@media (min-width:1200px){.nav{gap:26px!important}}
+@media (min-width:900px){html[lang="ru"] .nav{gap:14px!important}}
+@media (max-width:899px){
+  .nav-drop-panel a{display:block;padding:11px 6px 11px 24px;border-bottom:1px solid var(--c-line);font-size:1rem;font-weight:600;color:var(--ink);text-decoration:none}
+}
+/* أوفرسيز: بلوك الدكتور وبلوك المركز (الكلام من assets/data/blocks-ar.js) */
+.ov-about{background:#FAF7F0}
+.ov-about-grid{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media (min-width:900px){.ov-about-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.ov-about-photo{margin:0}
+.ov-about-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--r-raised);display:block}
+.ov-role{margin:14px 0 0;font-size:var(--t2);font-weight:500;color:var(--c-navy-ink);line-height:1.85}
+.ov-line{margin:12px 0 0;font-size:var(--t2);line-height:1.9;color:var(--c-body)}
+.ov-creds{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.ov-creds li{position:relative;padding-inline-start:18px;font-size:var(--t1);line-height:1.8;color:var(--c-navy-ink)}
+.ov-creds li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--c-gold)}
+.ov-grid6{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+@media (min-width:760px){.ov-grid6{grid-template-columns:repeat(3,1fr);gap:16px}}
+.ov-shot{margin:0;border-radius:14px;overflow:hidden;background:var(--c-mist)}
+.ov-shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ov-center-cta{margin-top:30px;display:flex;justify-content:center}
+.ov-loc{margin:0 0 10px}
+.ov-loc a{font-size:13px;font-weight:500;color:var(--c-navy);text-decoration:none;border-bottom:1px solid var(--c-gold);padding-bottom:2px}
+/* بلوكات الخارج المضغوطة: صورة + سطرين + «التفاصيل» */
+.ov-block{display:grid;gap:clamp(20px,3vw,40px);align-items:start}
+@media (min-width:820px){.ov-block{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center}}
+.ov-block-photo{margin:0}
+.ov-block-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--r-raised);display:block}
+.ov-block-photo--wide img{aspect-ratio:4/3;object-position:50% 50%}
+.ov-lead{margin:10px 0 0;font-size:var(--t2);line-height:1.9;color:var(--c-body)}
+.ov-more{margin-top:16px}
+.ov-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:var(--t1);font-weight:500;color:var(--c-navy);border:1px solid var(--c-line);border-radius:999px;padding:9px 16px}
+.ov-more>summary::-webkit-details-marker{display:none}
+.ov-more>summary::after{content:"+";font-weight:500;color:var(--c-gold-deep)}
+.ov-more[open]>summary::after{content:"–"}
+.ov-more>summary:hover{border-color:var(--c-navy)}
+.ov-more-body{margin-top:14px}
+.ov-grid6{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.ov-grid6{grid-template-columns:repeat(3,1fr);gap:12px}}
+.ov-shot{margin:0;border-radius:12px;overflow:hidden;background:var(--c-mist)}
+.ov-shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ov-lead--last{margin-top:14px}
+.ov-center-cta{margin-top:18px}

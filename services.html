@@ -159,7 +159,7 @@
     <a class="brand" href="#top" aria-label="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
       <img src="assets/img/logo-disc.png" width="44" height="44" alt="شعار مراكز تواصل لاضطرابات التخاطب" class="brand-disc">
       <span class="brand-text">
-        <strong><span class="brand-d">د. </span>مصطفى عبدالرؤوف عزوز</strong>
+        <strong><span class="brand-d">د. </span>مصطفى عبدالرؤوف<span class="bz"> عزوز</span></strong>
         <span>مراكز تواصل لاضطرابات التخاطب</span>
       </span>
     </a>
@@ -169,8 +169,13 @@
       <a href="about.html">عن الدكتور</a>
       <a href="services.html" aria-current="page">الخدمات</a>
       <a href="branches.html">الفروع</a>
-      <a href="online.html"><span class="nav-l">استشارة أونلاين — داخل مصر</span><span class="nav-s">أونلاين — داخل مصر</span></a>
-      <a href="overseas.html"><span class="nav-l">استشارة أونلاين — خارج مصر</span><span class="nav-s">أونلاين — خارج مصر</span></a>
+      <details class="nav-drop">
+        <summary>أونلاين</summary>
+        <div class="nav-drop-panel">
+          <a href="online.html">داخل مصر</a>
+          <a href="overseas.html">خارج مصر</a>
+        </div>
+      </details>
       <a href="booking.html#contact">تواصل</a>
       <a class="nav-mobile-only" href="services.html#conditions">الحالات اللي بنتعامل معاها</a>
       <a class="nav-mobile-only" href="index.html#reviews">تقييمات وتوصيات</a>
@@ -1356,11 +1361,17 @@
 <script>
 /* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
+  /* قائمة «أونلاين»: مفتوحة دايمًا في دراور الموبايل */
+  var drop=document.querySelector('.nav-drop');
+  if(drop){var dmq=window.matchMedia('(max-width:899px)');
+    var dsync=function(){drop.open=dmq.matches;};
+    dsync(); if(dmq.addEventListener){dmq.addEventListener('change',dsync);}else if(dmq.addListener){dmq.addListener(dsync);}
+  }
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
   var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
   function apply(){ bar.classList.toggle('mb-away', dir||over); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
@@ -1369,11 +1380,22 @@
     var h=document.querySelector('.hero'); if(!h) return false;
     var r=h.getBoundingClientRect(); return r.bottom > 96;
   }
+  var ctaAway=false;
+  /* النداء الأساسي في الهيرو: لو ظاهر ومرتاح (40px تحت) نخفي زر الهيدر، لو مش ظاهر نوريه فورًا */
+  function heroCtaRoom(){
+    var b=document.querySelector('.hero .btn-gold')||document.querySelector('.hero .btn');
+    if(!b) return true;
+    var r=b.getBoundingClientRect(), vh=window.innerHeight;
+    var d=vh-r.bottom;
+    if(d>40) ctaAway=true; else if(d<0) ctaAway=false;
+    return ctaAway;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); over=inStrip()||hero;
-    document.body.classList.toggle('at-hero', hero);
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); var room=heroCtaRoom();
+    over=inStrip()||room;
+    document.body.classList.toggle('at-hero', room);
     apply();
   }
   window.addEventListener('scroll',upd,{passive:true});

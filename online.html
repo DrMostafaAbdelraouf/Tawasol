@@ -174,7 +174,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     <a class="brand" href="index.html" aria-label="مراكز تواصل لاضطرابات التخاطب للدكتور مصطفى عبدالرؤوف عزوز">
       <img src="assets/img/logo-disc.png" width="44" height="44" alt="شعار مراكز تواصل لاضطرابات التخاطب" class="brand-disc">
       <span class="brand-text">
-        <strong><span class="brand-d">د. </span>مصطفى عبدالرؤوف عزوز</strong>
+        <strong><span class="brand-d">د. </span>مصطفى عبدالرؤوف<span class="bz"> عزوز</span></strong>
         <span>مراكز تواصل لاضطرابات التخاطب</span>
       </span>
     </a>
@@ -184,8 +184,13 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
       <a href="about.html">عن الدكتور</a>
       <a href="services.html">الخدمات</a>
       <a href="branches.html">الفروع</a>
-      <a href="online.html" aria-current="page"><span class="nav-l">استشارة أونلاين — داخل مصر</span><span class="nav-s">أونلاين — داخل مصر</span></a>
-      <a href="overseas.html"><span class="nav-l">استشارة أونلاين — خارج مصر</span><span class="nav-s">أونلاين — خارج مصر</span></a>
+      <details class="nav-drop">
+        <summary>أونلاين</summary>
+        <div class="nav-drop-panel">
+          <a href="online.html" aria-current="page">داخل مصر</a>
+          <a href="overseas.html">خارج مصر</a>
+        </div>
+      </details>
       <a href="booking.html#contact">تواصل</a>
       <a class="nav-mobile-only" href="services.html#conditions">الحالات اللي بنتعامل معاها</a>
       <a class="nav-mobile-only" href="index.html#reviews">تقييمات وتوصيات</a>
@@ -370,14 +375,15 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
           <input type="hidden" id="country" name="country" value="مصر">
           <div class="f" id="govWrap"><label for="gov">المحافظة</label><select id="gov" name="gov" required><option value="">اختر المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option></select></div>
           <div class="f full" id="priceWrap" style="display:none"><p class="form-price" id="formPrice" data-lap="التقييم والجلسة" data-hint="اختار بلدك يظهرلك سعرك" data-la="التقييم" data-ls="الجلسة" data-prog="برنامج أسري" data-lprog="البرنامج الأسري الشهري"></p></div>
-                    <details class="bf-more"><summary>تفاصيل إضافية (اختياري)</summary>
-<div class="f"><label for="fday">اليوم المفضّل (اختياري)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">الساعة المفضّلة (اختياري)</label><input id="ftime" name="prefTime" type="time"></div>
-                    </details>
+          <div class="f"><label for="fday">اليوم المفضّل (اختياري)</label><input id="fday" name="prefDay" type="date"></div><div class="f"><label for="ftime">الساعة المفضّلة (اختياري)</label><input id="ftime" name="prefTime" type="time"></div>
           <div class="f full"><label for="fmsg">أي حاجة تحب تقولها (اختياري)</label><textarea id="fmsg" name="msg"></textarea></div>
         </div>
         <button class="btn btn-gold btn-block" type="submit">ابعت الطلب على واتساب</button>
         <p class="form-note">بأرد على الرسايل على واتساب.</p>
         <div class="form-ok" id="formOk">وصلني طلبك. هرد عليك على واتساب.</div>
+        <details class="bf-more"><summary>معلومات تساعدنا نجهّز التقييم (اختياري)</summary>
+          <p>لو عندك تقارير أو اختبارات أو ملاحظات مدرسة، ابعتالها على واتساب بعد الحجز — بنقراها قبل التقييم.</p>
+        </details>
       </form>
     </div>
     <div class="side rv">
@@ -731,11 +737,17 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
 <script>
 /* شريط الأزرار تحت: أزراره بس هي اللي بتستقبل الضغط، وبيتحرك بعيد لو في لينك صفحة واقف تحته */
 (function(){
+  /* قائمة «أونلاين»: مفتوحة دايمًا في دراور الموبايل */
+  var drop=document.querySelector('.nav-drop');
+  if(drop){var dmq=window.matchMedia('(max-width:899px)');
+    var dsync=function(){drop.open=dmq.matches;};
+    dsync(); if(dmq.addEventListener){dmq.addEventListener('change',dsync);}else if(dmq.addListener){dmq.addListener(dsync);}
+  }
   var bar=document.querySelector('.mobile-bar'); if(!bar) return;
   var last=window.scrollY, dir=false, over=false, barH=bar.offsetHeight||73;
   function apply(){ bar.classList.toggle('mb-away', dir||over); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
@@ -744,11 +756,22 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     var h=document.querySelector('.hero'); if(!h) return false;
     var r=h.getBoundingClientRect(); return r.bottom > 96;
   }
+  var ctaAway=false;
+  /* النداء الأساسي في الهيرو: لو ظاهر ومرتاح (40px تحت) نخفي زر الهيدر، لو مش ظاهر نوريه فورًا */
+  function heroCtaRoom(){
+    var b=document.querySelector('.hero .btn-gold')||document.querySelector('.hero .btn');
+    if(!b) return true;
+    var r=b.getBoundingClientRect(), vh=window.innerHeight;
+    var d=vh-r.bottom;
+    if(d>40) ctaAway=true; else if(d<0) ctaAway=false;
+    return ctaAway;
+  }
   function upd(){
     var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
     if(y<=2||y>=max-120) dir=false; else if(y>last+8) dir=true; else if(y<last-8) dir=false;
-    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); over=inStrip()||hero;
-    document.body.classList.toggle('at-hero', hero);
+    last=y; barH=bar.offsetHeight||barH; var hero=atHero(); var room=heroCtaRoom();
+    over=inStrip()||room;
+    document.body.classList.toggle('at-hero', room);
     apply();
   }
   window.addEventListener('scroll',upd,{passive:true});
