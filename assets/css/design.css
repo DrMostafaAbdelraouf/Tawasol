@@ -398,3 +398,8 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 .paths .prow .arr{justify-self:start;margin-top:8px}
 
 .paths .prow .arr{margin-top:auto;align-self:flex-start}
+
+/* شريط الإثبات: ٦ خلايا بعد فصل الفروع عن الزيارات */
+.auth-in{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:start}
+@media (max-width:1023px){.auth-in{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:16px}}
+@media (max-width:600px){.auth-in{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px}}
