@@ -326,3 +326,43 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 .ov-shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .ov-lead--last{margin-top:14px}
 .ov-center-cta{margin-top:18px}
+
+/* شاشات قصيرة (667 / 640): الهيرو يضغط شوية عشان زر الحجز يبان كامل فوق الطية */
+@media (max-width:640px) and (max-height:740px){
+  .hero{padding-block:14px var(--s5)}
+  .hero-copy{padding-block-start:6px}
+  .hero .eyebrow{margin-bottom:14px}
+  .lockup-rule{margin:10px 0}
+  .hero-title{margin-top:10px}
+  .hero-value{margin-top:14px;line-height:1.7}
+  .hero-where{margin-top:10px;line-height:1.8}
+  .hero-actions{margin-top:16px}
+  .hero-proof{margin-top:10px}
+}
+
+/* الهيدر على الموبايل: الاسم كامل من غير قص + قرص 38px + مسافة 16px */
+@media (max-width:719px){
+  .site-header .header-inner{padding-inline:16px;gap:8px}
+  .site-header .brand{gap:8px;min-width:0}
+  .brand-disc{width:38px;height:38px}
+  .site-header .brand-text{min-width:0;overflow:visible}
+  .site-header .brand-text strong{font-size:15.5px;line-height:1.2;white-space:nowrap;overflow:visible;text-overflow:clip}
+  .site-header .brand-text span{display:none}
+  .site-header .brand-text strong .bz{display:inline}
+}
+/* السوشيال: لون واحد، وأربع منصات في صف واحد */
+.social-grid{display:flex!important;flex-wrap:wrap;gap:16px}
+.social-card{flex:1 1 0;min-width:190px}
+.social-card[data-net="messenger"],.social-card[data-net="telegram"],.social-card[data-net="threads"],.social-card[data-net="linkedin"]{display:none!important}
+.social-icon{color:var(--c-navy)!important;background:none!important;border:1px solid var(--c-line)!important;box-shadow:none!important}
+.social-card h3,.social-list a{color:var(--c-navy-ink)}
+.footer-social a{background:none!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:none!important}
+.footer-social a:hover{background:rgba(255,255,255,.12)!important;border-color:#fff!important;color:#fff!important}
+.footer-social a svg{color:inherit!important;fill:none!important}
+/* الشرطة الذهبية تحت الاسم اتشالت */
+.lockup-rule{display:none}
+/* غلاف المطبوعات: عنوان مطبوع مش مربع فاضي */
+.cover{aspect-ratio:auto;background:#FAF7F0;color:var(--c-navy-ink);font-size:1.02rem;font-weight:600;padding:20px;display:block;text-align:start;border-bottom:1px solid var(--c-line)}
+.cover::after{content:"";display:block;width:28px;height:2px;background:var(--c-gold);margin-top:10px}
+/* سطر الدول */
+.chips-line{margin:16px 0 0;font-size:var(--t2);font-weight:500;color:var(--c-navy-ink);line-height:1.9}
