@@ -1560,3 +1560,8 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
   html[lang="ru"] .nav a{font-size:12px!important}
   html[lang="ru"] .nav{gap:5px!important}
 }
+/* الروسي على الشاشات الضيقة: اسم اللوجو سطرين */
+@media (min-width:900px) and (max-width:1049px){
+  html[lang="ru"] .brand-text strong{font-size:.72rem!important}
+  html[lang="ru"] .brand-logo{width:44px!important;height:44px!important}
+}
