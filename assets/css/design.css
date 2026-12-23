@@ -396,3 +396,5 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 @media (max-width:600px){.paths{grid-template-columns:1fr!important}}
 .paths .prow{grid-template-columns:1fr!important;align-content:start}
 .paths .prow .arr{justify-self:start;margin-top:8px}
+
+.paths .prow .arr{margin-top:auto;align-self:flex-start}

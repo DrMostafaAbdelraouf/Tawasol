@@ -31,7 +31,7 @@ window.TW_BLOCKS = {
     ],
     line: 'الفريق المساعد في الحجز والمواعيد يعمل من نفس المركز، والتقييم والجلسات مع د. مصطفى نفسه.',
     photos: [
-      { src: 'assets/img/center-reception.jpg', alt: 'قاعة الانتظار في المركز' },
+      { src: 'assets/img/room-kids-2.jpg', alt: 'غرفة جلسات الأطفال في المركز' },
       { src: 'assets/img/room-kids-1.jpg', alt: 'غرفة جلسات الأطفال' },
       { src: 'assets/img/room-learning-1.jpg', alt: 'غرفة تنمية المهارات' },
       { src: 'assets/img/room-assessment-1.jpg', alt: 'غرفة التقييم' },
