@@ -230,11 +230,6 @@
                 <option>Cairo</option>
               </select>
             </label>
-            <label id="gov-field">Governorate
-              <select name="gov" required>
-                <option value="">Choose the governorate</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
-              </select>
-            </label>
             <label id="country-field" hidden>Country
               <div class="cp" data-cp data-lang="en">
                 <input class="cp-input" type="text" placeholder="Type a country or dialling code" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="countryList" aria-autocomplete="list" aria-haspopup="listbox">
@@ -242,6 +237,11 @@
                 <ul class="cp-list" id="countryList" role="listbox" aria-label="Country list" hidden></ul>
               </div>
               <span class="cp-hint">Times are set in your own time zone, and daylight saving is taken into account.</span>
+            </label>
+            <label id="gov-field" hidden>Governorate
+              <select name="gov">
+                <option value="">Choose the governorate</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>البحيرة</option><option>المنوفية</option><option>الغربية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+              </select>
             </label>
             <label id="zone-field" hidden>Time zone
               <select name="zone" id="zoneSel"></select>
@@ -380,8 +380,6 @@
   function syncBranch(){
     var online = chosenType() === 'Online';
     if(branchField) branchField.hidden = online;
-    var govField = document.getElementById('gov-field');
-    if(govField){ govField.hidden = online; var gs = govField.querySelector('select'); if(gs) gs.required = !online; }
     if(branchSel){
       branchSel.required = !online;
       if(online) branchSel.value = '';
@@ -393,6 +391,18 @@
     if(countryField) countryField.hidden = !online;
     if(window.TWCountry) window.TWCountry.setRequired(online);
   }
+  /* Governorate: shown for online booking inside Egypt only, and required only then */
+  function syncGov(){
+    var govField = document.getElementById('gov-field');
+    if(!govField) return;
+    var online = chosenType() === 'Online';
+    var iso = (window.TWCountry && TWCountry.iso) ? TWCountry.iso() : '';
+    var show = online && iso === 'EG';
+    govField.hidden = !show;
+    var gs = govField.querySelector('select');
+    if(gs){ gs.required = show; if(!show) gs.value = ''; }
+  }
+  document.addEventListener('tw-country', syncGov);
   /* سطر التوقيت: بيختفي لمصر وبيظهر لأي دولة تانية */
   function syncHint(){
     if(!cpHint) return;
@@ -419,7 +429,7 @@
   }
   document.addEventListener('tw-country', syncZone);
   syncZone();
-  function syncAll(){ syncBranch(); syncCountry(); }
+  function syncAll(){ syncBranch(); syncCountry(); syncGov(); }
   for(var i = 0; i < types.length; i++){ types[i].addEventListener('change', syncAll); }
   syncAll();
 
@@ -436,6 +446,7 @@
       if(country === 'other') country = (d.get('countryOther') || '').trim() || 'Another country';
       if(country) lines.push('Country: ' + country);
       if(zV&&zLab) lines.push('Time zone: ' + zLab);
+      if(d.get('gov')) lines.push('Governorate: ' + d.get('gov'));
     }
     var m = (d.get('message') || '').trim();
     if(m) lines.push('Message: ' + m);
