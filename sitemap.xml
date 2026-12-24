@@ -81,12 +81,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://drmostafaabdelraouf.github.io/Tawasol/terms.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaabdelraouf.github.io/Tawasol/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaabdelraouf.github.io/Tawasol/terms-en.html"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaabdelraouf.github.io/Tawasol/terms-ru.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaabdelraouf.github.io/Tawasol/terms.html"/>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://drmostafaabdelraouf.github.io/Tawasol/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaabdelraouf.github.io/Tawasol/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaabdelraouf.github.io/Tawasol/privacy-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaabdelraouf.github.io/Tawasol/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaabdelraouf.github.io/Tawasol/privacy.html"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

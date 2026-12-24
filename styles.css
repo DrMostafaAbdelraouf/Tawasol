@@ -400,6 +400,9 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 body{padding-bottom:76px}
 body:has(.mobile-bar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .eg-time{margin:0 0 12px;font-size:.84rem;color:var(--muted);line-height:1.7}
+/* لينك الخصوصية: سطر صغير هادي في الفوتر */
+.fb-privacy{margin:6px 0 0;font-size:.74rem;line-height:1.6}
+.fb-privacy a{color:inherit;opacity:.62;font-weight:400;text-decoration:underline;text-underline-offset:2px}
 
 /* ============ larger screens ============ */
 @media (min-width:600px){
