@@ -399,7 +399,7 @@
           <span class="cert-body">
             <span class="cert-title" lang="en"><bdi dir="ltr">Aphasia and Love: Supporting Communication with AAC and Person-Centered Care</bdi></span>
             <span class="cert-meta"><bdi dir="ltr">Lingraphica Campus</bdi></span>
-            <span class="cert-meta"><span class="ce-country">الولايات المتحدة الأمريكية</span> · ٢٤ ديسمبر ٢٠٢٦ · ٠٫١ ASHA CEU</span>
+            <span class="cert-meta"><span class="ce-country">الولايات المتحدة الأمريكية</span> · ديسمبر ٢٠٢٦ · ٠٫١ ASHA CEU</span>
             <span class="cert-open">شوف الشهادة</span>
           </span>
         </a>
@@ -1035,7 +1035,7 @@
   function heroOn(){ if(!heroCta) return false; var r=heroCta.getBoundingClientRect(); return r.bottom>0 && r.top<window.innerHeight; }
   function apply(){ bar.classList.toggle('mb-away', over || (heroCta ? heroOn() : dir)); }
   function inStrip(){
-    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,#bookForm button[type=submit],#booking-submit');
+    var vh=window.innerHeight, top=vh-barH, t=document.querySelectorAll('.cert-open,.cert-link,.cert-toggles,#bookForm button[type=submit],#booking-submit');
     for(var i=0;i<t.length;i++){ var r=t[i].getBoundingClientRect();
       if(r.height>0&&r.bottom>top+2&&r.top<vh){ return true; } }
     return false;
