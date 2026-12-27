@@ -99,7 +99,6 @@
     var now = new Date();
     var mine = clock(current.tz, now), egypt = clock('Africa/Cairo', now);
     if(yoursEl) yoursEl.textContent = T.yours + ' ' + mine;
-    if(oursEl) oursEl.textContent = T.ours + ' ' + egypt;
     var a = offMin(current.tz, now), b = offMin('Africa/Cairo', now);
     if(replyEl && a != null && b != null){
       var diff = a - b;
