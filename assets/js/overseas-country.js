@@ -50,10 +50,12 @@
     try{ return new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:true}).format(d).replace(/\s+/g,' ').trim(); }
     catch(e){ return ''; }
   }
+  /* سطر الرد: نفس نظام البادج — ١٢ ساعة، أرقام لاتينية، AM/PM */
   function hhmm(min){
     min = ((min % 1440) + 1440) % 1440;
     var h = Math.floor(min/60), m = min%60;
-    return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+    var h12 = h % 12; if(h12 === 0) h12 = 12;
+    return (h12<10?'0':'')+h12+':'+(m<10?'0':'')+m+(h<12?' AM':' PM');
   }
 
   var rows = (window.TW_COUNTRIES || []).map(function(r){
