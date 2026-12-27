@@ -8,6 +8,16 @@
   if (!fab) return;
   var hero = document.querySelector('.hero');
   var forms = [].slice.call(document.querySelectorAll('.form-card, #bookStart, #curGate, #gallery, #center'));
+  /* سطر «لا يوجد دفع على الموقع» والملاحظات: الزرار يختفي وهو فوقهم بالظبط */
+  function coversNote() {
+    var notes = [].slice.call(document.querySelectorAll('.pnote, .price-note'));
+    var f = fab.getBoundingClientRect();
+    for (var i = 0; i < notes.length; i++) {
+      var r = notes[i].getBoundingClientRect();
+      if (r.bottom > f.top - 10 && r.top < f.bottom + 10 && r.right > f.left - 10 && r.left < f.right + 10) return true;
+    }
+    return false;
+  }
   function coversForm() {
     var vh = window.innerHeight || 0;
     for (var i = 0; i < forms.length; i++) {
@@ -19,7 +29,7 @@
   function update() {
     var visible = false;
     if (hero) { var r = hero.getBoundingClientRect(); visible = r.bottom > 0 && r.top < (window.innerHeight || 0); }
-    if (visible || coversForm()) { fab.classList.add('is-hidden'); }
+    if (visible || coversForm() || coversNote()) { fab.classList.add('is-hidden'); }
     else { fab.classList.remove('is-hidden'); }
   }
   window.addEventListener('scroll', update, { passive: true });
