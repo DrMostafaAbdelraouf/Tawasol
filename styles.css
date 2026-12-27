@@ -566,6 +566,17 @@ body:has(.mobile-bar){padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   .brand-text strong{white-space:normal}
   .menu-btn{width:40px;height:40px;padding:0 9px}
 }
+/* article pages on phones: the «كل المقالات» button takes room, so the doctor's name wraps instead of running under it */
+@media (max-width:520px){
+  .article-header .header-inner{gap:6px}
+  .article-header .brand{flex:1 1 auto;min-width:0}
+  .article-header .brand-text{min-width:0}
+  .article-header .brand-text strong{white-space:normal}
+}
+@media (max-width:400px){
+  .article-header .btn-sm{font-size:.82rem;padding:9px 14px}
+  .article-header .brand-text span{font-size:.66rem}
+}
 @media (min-width:900px){
   .slot-photo{aspect-ratio:3/2}
   .rooms .section-head{max-width:760px}
