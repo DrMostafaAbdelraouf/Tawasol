@@ -68,7 +68,7 @@ window.TW_BLOCKS = {
 
   function centerHTML(d) {
     return '<div class="ov-block ov-block--center">' +
-      '<figure class="ov-block-photo ov-block-photo--wide"><img src="' + d.photos[0].src + '" alt="' + esc(d.photos[0].alt) + '" loading="lazy" width="800" height="600"></figure>' +
+      '<figure class="ov-block-photo ov-block-photo--wide"><a href="center.html"><img src="' + d.photos[0].src + '" alt="' + esc(d.photos[0].alt) + '" loading="lazy" width="800" height="600"></a></figure>' +
       '<div class="ov-block-copy">' +
         '<span class="eyebrow">' + esc(d.eyebrow) + '</span>' +
         '<h2 class="sec-h">' + esc(d.title) + '</h2>' +
@@ -76,9 +76,10 @@ window.TW_BLOCKS = {
         '<details class="ov-more"><summary>التفاصيل</summary>' +
           '<div class="ov-more-body">' +
             '<div class="ov-grid6">' + d.photos.map(function (p) {
-              return '<figure class="ov-shot"><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy" width="800" height="600"></figure>';
+              return '<figure class="ov-shot"><a href="center.html"><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy" width="800" height="600"></a></figure>';
             }).join('') + '</div>' +
             '<p class="ov-lead ov-lead--last">' + esc(d.line) + '</p>' +
+            '<p><a class="btn btn-ghost-dark btn-sm" href="center.html">المركز من الداخل — كل صور المركز</a></p>' +
           '</div>' +
         '</details>' +
         '<div class="ov-center-cta"><a class="btn btn-gold" href="' + d.cta.href + '">' + esc(d.cta.label) + '</a></div>' +
