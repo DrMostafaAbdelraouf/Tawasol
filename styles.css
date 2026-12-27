@@ -1715,7 +1715,11 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .phone-wrap input:focus{outline:none}
 .phone-err{display:block;margin-top:6px;font-size:.82rem;color:#B03A2E;font-weight:600}
 .phone-err[hidden]{display:none}
-.oc-time{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.oc-time{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.oc-pair{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.oc-lab{font-size:.74rem;color:var(--muted)}
+.oc-badge{display:inline-flex;align-items:center;gap:4px;direction:ltr;padding:2px 6px;border:1px solid rgba(122,96,25,.38);border-radius:999px;background:#FBF7EA;color:var(--gold-text);font-weight:700;font-size:.78rem;line-height:1.5;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.oc-badge .oc-bico{flex:0 0 auto;width:11px;height:11px;opacity:.85}
 .oc-reply{margin:4px 0 0;font-size:.85rem;color:var(--gold-text);font-weight:600}
 .oc-reply[hidden],#ocTime[hidden]{display:none}
 

@@ -18,13 +18,13 @@
   if(!/^(ar|en|ru)$/.test(LANG)) LANG = 'ar';
   var LOC = LANG === 'ar' ? 'ar-EG' : (LANG === 'ru' ? 'ru-RU' : 'en-GB');
   var T = {
-    ar: {empty:'مفيش دولة بالاسم ده', yours:'الساعة عندك دلوقتي:', ours:'الساعة عندنا في مصر:',
+    ar: {empty:'مفيش دولة بالاسم ده',
          reply:'يعني بنرد عليك من {a} لـ {b} بتوقيتك.', need:'اختار الدولة الأول.',
          len:'الرقم ناقص — المتوقع {n} رقم بعد كود الدولة.', range:'الرقم ناقص — المتوقع من {a} لـ {b} رقم بعد كود الدولة.'},
-    en: {empty:'No country matches', yours:'Your time now:', ours:'Our time in Egypt:',
+    en: {empty:'No country matches',
          reply:'So we reply between {a} and {b} your time.', need:'Choose your country first.',
          len:'Number looks incomplete — expected {n} digits after the country code.', range:'Number looks incomplete — expected {a} to {b} digits after the country code.'},
-    ru: {empty:'Страна не найдена', yours:'Ваше время сейчас:', ours:'Наше время в Египте:',
+    ru: {empty:'Страна не найдена',
          reply:'Мы отвечаем с {a} до {b} по вашему времени.', need:'Сначала выберите страну.',
          len:'Номер неполный — ожидается {n} цифр после кода страны.', range:'Номер неполный — ожидается от {a} до {b} цифр после кода страны.'}
   }[LANG];
@@ -45,8 +45,9 @@
       return Math.round((asUTC - Math.floor(d.getTime()/1000)*1000)/60000);
     }catch(e){ return null; }
   }
+  /* البادج: أرقام لاتينية، ١٢ ساعة، AM/PM — مهما كانت لغة الصفحة */
   function clock(tz, d){
-    try{ return new Intl.DateTimeFormat(LOC,{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:true}).format(d); }
+    try{ return new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:true}).format(d).replace(/\s+/g,' ').trim(); }
     catch(e){ return ''; }
   }
   function hhmm(min){
@@ -96,9 +97,10 @@
   }
   function times(){
     if(!current || !current.tz) return;
-    var now = new Date();
+    var now = new Date();                                   /* لحظة واحدة للبادجين */
     var mine = clock(current.tz, now), egypt = clock('Africa/Cairo', now);
-    if(yoursEl) yoursEl.textContent = T.yours + ' ' + mine;
+    if(yoursEl) yoursEl.textContent = mine;
+    if(oursEl) oursEl.textContent = egypt;
     var a = offMin(current.tz, now), b = offMin('Africa/Cairo', now);
     if(replyEl && a != null && b != null){
       var diff = a - b;
@@ -125,13 +127,14 @@
     phone.value = phone.value.replace(/\D+/g,'');
     phone.classList.remove('bad');
     if(errEl){ errEl.hidden = true; errEl.textContent = ''; }
+    window.ocPicked = true;
     var eg=document.getElementById('egTime'); if(eg){ eg.hidden = true; }
     setPhoneLen(); times();
   }
 
   input.addEventListener('focus', function(){ input.select && input.select(); open(); });
   input.addEventListener('input', function(){
-    current = null; dialEl.textContent = '+'; dialEl.hidden = true; active = -1;
+    current = null; window.ocPicked = false; dialEl.textContent = '+'; dialEl.hidden = true; active = -1;
     input.classList.remove('bad');
     if(errEl){ errEl.hidden = true; errEl.textContent = ''; }
     open(input.value);

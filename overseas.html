@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "تقييم أونلاين", "serviceType": "Online speech and language assessment", "provider": {"@type": "Physician", "name": "د. مصطفى عبدالرؤوف عزوز"}, "areaServed": [{"@type": "Country", "name": "مصر"}, {"@type": "Country", "name": "السعودية"}, {"@type": "Country", "name": "الإمارات"}, {"@type": "Country", "name": "الكويت"}, {"@type": "Country", "name": "قطر"}, {"@type": "Country", "name": "البحرين"}, {"@type": "Country", "name": "عمان"}, {"@type": "Country", "name": "الأردن"}, {"@type": "Country", "name": "لبنان"}, {"@type": "Country", "name": "سوريا"}, {"@type": "Country", "name": "العراق"}, {"@type": "Country", "name": "فلسطين"}, {"@type": "Country", "name": "اليمن"}, {"@type": "Country", "name": "السودان"}, {"@type": "Country", "name": "ليبيا"}, {"@type": "Country", "name": "تونس"}, {"@type": "Country", "name": "الجزائر"}, {"@type": "Country", "name": "المغرب"}, {"@type": "Country", "name": "موريتانيا"}, {"@type": "Country", "name": "الصومال"}, {"@type": "Country", "name": "جيبوتي"}, {"@type": "Country", "name": "جزر القمر"}, "Online worldwide"], "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://drmostafaabdelraouf.github.io/Tawasol/online.html", "servicePhone": "+201001369000"}}</script>
-<link rel="stylesheet" href="styles.css?v=87">
+<link rel="stylesheet" href="styles.css?v=88">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -262,7 +262,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
             <div class="phone-wrap"><span class="dial" id="dialCode" dir="ltr" hidden>+</span><input id="fphone" name="phone" required inputmode="tel" dir="ltr" placeholder="اكتب الرقم بدون كود الدولة"></div>
             <span class="phone-err" id="phoneErr" hidden></span>
           </div>
-          <div class="f full" id="ocTime" hidden><p class="oc-time" id="ocYours"></p><p class="oc-reply" id="ocReply" hidden></p></div>
+          <div class="f full" id="ocTime" hidden><p class="oc-time"><span class="oc-pair"><span class="oc-lab">الساعة عندك</span><span class="oc-badge" dir="ltr"><svg class="oc-bico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span id="ocYours">--:--</span></span></span><span class="oc-pair"><span class="oc-lab">الساعة عندنا</span><span class="oc-badge" dir="ltr"><svg class="oc-bico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span id="ocOurs">--:--</span></span></span></p><p class="oc-reply" id="ocReply" hidden></p></div>
           <div class="f"><label for="fage">عمر الحالة</label><input id="fage" name="age" inputmode="numeric" placeholder="مثال: ٦"></div>
           <div class="f"><label for="ftype">نوع الحجز</label><select id="ftype" name="type"><option>تقييم أونلاين</option><option>جلسة متابعة</option><option>برنامج أسري</option><option>إرشاد أسري</option><option>سؤال قبل الحجز</option></select></div>
           <div class="f" style="display:none"><label for="country">الدولة</label><select id="country" name="country" data-other="دولة أخرى"><option value="" selected disabled>اختر الدولة</option><option disabled>──────────────</option><optgroup label="دول الخليج"><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option></optgroup><optgroup label="الدول العربية"><option value="الأردن">الأردن</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="فلسطين">فلسطين</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="الصومال">الصومال</option><option value="جيبوتي">جيبوتي</option><option value="جزر القمر">جزر القمر</option></optgroup><optgroup label="دول أخرى"><option value="دولة أخرى">دولة أخرى</option></optgroup></select></div>
@@ -756,6 +756,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     return Math.round((Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute,+o.second)-d.getTime())/60000);
   }
   function render(){
+    if(window.ocPicked){ el.hidden=true; return; }   /* بعد ما الزائر يختار دولة السطر ميرجعش */
     var now=new Date(), t='';
     try{ t=now.toLocaleTimeString(LOC,{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'}); }catch(e){ t=''; }
     if(!t){ el.hidden=true; return; }
@@ -832,6 +833,6 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   var lab=document.querySelector('label[for="ftz"]');
   if(lab) lab.textContent='توقيتك ('+z.split('/').pop().replace(/_/g,' ')+') مقارنة بالقاهرة';
 }catch(e){}})();</script>
-<script src="assets/js/overseas-country.js?v=4"></script>
+<script src="assets/js/overseas-country.js?v=5"></script>
 <script src="assets/js/brand-fit.js?v=3"></script>
 </body></html>
