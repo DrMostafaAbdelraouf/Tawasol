@@ -1708,10 +1708,10 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .oc-item:hover,.oc-item.on{background:var(--mist)}
 .oc-d{color:var(--muted);font-size:.85rem;font-weight:600}
 .oc-empty{padding:12px;color:var(--muted);font-size:.9rem}
-.phone-wrap{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.phone-wrap{display:flex;direction:ltr;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
 .phone-wrap .dial{display:flex;align-items:center;padding:0 12px;background:var(--mist);border-inline-end:1px solid var(--line);font-weight:700;color:var(--navy);font-size:.95rem}
 .phone-wrap .dial[hidden]{display:none}
-.phone-wrap input{border:0;border-radius:0;box-shadow:none;flex:1;min-width:0;background:transparent}
+.phone-wrap input{border:0;border-radius:0;box-shadow:none;flex:1;min-width:0;background:transparent;text-align:left;padding:12px 14px;font-family:inherit;font-size:.95rem;color:var(--ink)}
 .phone-wrap input:focus{outline:none}
 .phone-err{display:block;margin-top:6px;font-size:.82rem;color:#B03A2E;font-weight:600}
 .phone-err[hidden]{display:none}
