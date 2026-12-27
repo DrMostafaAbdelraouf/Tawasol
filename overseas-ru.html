@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Онлайн-обследование", "serviceType": "Online speech and language assessment", "provider": {"@type": "Physician", "name": "Д-р Мустафа Абдельрауф"}, "areaServed": [{"@type": "Country", "name": "مصر"}, {"@type": "Country", "name": "السعودية"}, {"@type": "Country", "name": "الإمارات"}, {"@type": "Country", "name": "الكويت"}, {"@type": "Country", "name": "قطر"}, {"@type": "Country", "name": "البحرين"}, {"@type": "Country", "name": "عمان"}, {"@type": "Country", "name": "الأردن"}, {"@type": "Country", "name": "لبنان"}, {"@type": "Country", "name": "سوريا"}, {"@type": "Country", "name": "العراق"}, {"@type": "Country", "name": "فلسطين"}, {"@type": "Country", "name": "اليمن"}, {"@type": "Country", "name": "السودان"}, {"@type": "Country", "name": "ليبيا"}, {"@type": "Country", "name": "تونس"}, {"@type": "Country", "name": "الجزائر"}, {"@type": "Country", "name": "المغرب"}, {"@type": "Country", "name": "موريتانيا"}, {"@type": "Country", "name": "الصومال"}, {"@type": "Country", "name": "جيبوتي"}, {"@type": "Country", "name": "جزر القمر"}, "Online worldwide"], "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://drmostafaabdelraouf.github.io/Tawasol/online-ru.html", "servicePhone": "+201001369000"}}</script>
-<link rel="stylesheet" href="styles.css?v=87">
+<link rel="stylesheet" href="styles.css?v=88">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -276,7 +276,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
             <div class="phone-wrap"><span class="dial" id="dialCode" dir="ltr" hidden>+</span><input id="fphone" name="phone" required inputmode="tel" dir="ltr" placeholder="Введите номер без кода страны"></div>
             <span class="phone-err" id="phoneErr" hidden></span>
           </div>
-          <div class="f full" id="ocTime" hidden><p class="oc-time" id="ocYours"></p><p class="oc-reply" id="ocReply" hidden></p></div>
+          <div class="f full" id="ocTime" hidden><p class="oc-time"><span class="oc-pair"><span class="oc-lab">Ваше время</span><span class="oc-badge" dir="ltr"><svg class="oc-bico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span id="ocYours">--:--</span></span></span><span class="oc-pair"><span class="oc-lab">Наше время</span><span class="oc-badge" dir="ltr"><svg class="oc-bico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span id="ocOurs">--:--</span></span></span></p><p class="oc-reply" id="ocReply" hidden></p></div>
           <div class="f"><label for="fage">Возраст</label><input id="fage" name="age" inputmode="numeric" placeholder="напр. 6"></div>
           <div class="f"><label for="ftype">Тип записи</label><select id="ftype" name="type"><option>Онлайн-обследование</option><option>Повторная консультация</option><option>Программа для семьи</option><option>Семейное консультирование</option><option>Вопрос до записи</option></select></div>
           <div class="f" style="display:none"><label for="country">Страна</label><select id="country" name="country" data-other="Другая страна"><option value="" selected disabled>Выберите страну</option><option disabled>──────────────</option><optgroup label="Страны Залива"><option value="السعودية">Саудовская Аравия</option><option value="الإمارات">ОАЭ</option><option value="الكويت">Кувейт</option><option value="قطر">Катар</option><option value="البحرين">Бахрейн</option><option value="عمان">Оман</option></optgroup><optgroup label="Арабские страны"><option value="الأردن">Иордания</option><option value="لبنان">Ливан</option><option value="سوريا">Сирия</option><option value="العراق">Ирак</option><option value="فلسطين">Палестина</option><option value="اليمن">Йемен</option><option value="السودان">Судан</option><option value="ليبيا">Ливия</option><option value="تونس">Тунис</option><option value="الجزائر">Алжир</option><option value="المغرب">Марокко</option><option value="موريتانيا">Мавритания</option><option value="الصومال">Сомали</option><option value="جيبوتي">Джибути</option><option value="جزر القمر">Коморы</option></optgroup><optgroup label="Другие страны"><option value="Другая страна">Другая страна</option></optgroup></select></div>
@@ -765,6 +765,7 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
     return Math.round((Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute,+o.second)-d.getTime())/60000);
   }
   function render(){
+    if(window.ocPicked){ el.hidden=true; return; }   /* بعد ما الزائر يختار دولة السطر ميرجعش */
     var now=new Date(), t='';
     try{ t=now.toLocaleTimeString(LOC,{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'}); }catch(e){ t=''; }
     if(!t){ el.hidden=true; return; }
@@ -832,6 +833,6 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   upd();
 })();
 </script>
-<script src="assets/js/overseas-country.js?v=4"></script>
+<script src="assets/js/overseas-country.js?v=5"></script>
 <script src="assets/js/brand-fit.js?v=3"></script>
 </body></html>
