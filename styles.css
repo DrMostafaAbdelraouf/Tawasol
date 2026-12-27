@@ -1688,3 +1688,12 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 /* عنوان الكارت ولينك «التفاصيل»: لون ذهبي غامق واحد (نفس لون «اعرض الدورات») */
 .text-link{color:var(--gold-text)}
 .text-link:hover{color:var(--gold-text)}
+
+/* شريط «بتتواصل من بره مصر؟» فوق فورم الحجز */
+.xeg-strip{border:1px solid var(--line);background:var(--mist);border-radius:14px;padding:10px 14px;margin:0 0 16px;font-size:.88rem;line-height:1.65;color:var(--ink)}
+.xeg-strip p{margin:0}
+.xeg-strip a{color:var(--gold-text);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.xeg-strip.xeg-hot{background:#FFF6DF;border-color:#E2C274;box-shadow:0 10px 24px -18px rgba(122,96,25,.65)}
+.xeg-strip.xeg-hot a{color:#6A5214}
+.xeg-strip.xeg-moved{margin:0 0 0;border-radius:0;border-inline:0;border-top:0}
+@media (min-width:900px){.xeg-strip{font-size:.9rem}}
