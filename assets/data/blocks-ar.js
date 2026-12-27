@@ -32,7 +32,6 @@ window.TW_BLOCKS = {
     line: 'الفريق المساعد في الحجز والمواعيد يعمل من نفس المركز، والتقييم والجلسات مع د. مصطفى نفسه.',
     photos: [
       { src: 'assets/img/room-learning-1.jpg', alt: 'غرفة تنمية المهارات' },
-      { src: 'assets/img/room-kids-4.jpg', alt: 'غرفة جلسات الأطفال' },
       { src: 'assets/img/room-assessment-1.jpg', alt: 'غرفة التقييم' },
       { src: 'assets/img/room-sensory-1.jpg', alt: 'غرفة التكامل الحسي' },
       { src: 'assets/img/room-meeting-1.jpg', alt: 'قاعة الاجتماعات والتدريب' }
@@ -67,7 +66,6 @@ window.TW_BLOCKS = {
 
   function centerHTML(d) {
     return '<div class="ov-block ov-block--center">' +
-      '<figure class="ov-block-photo ov-block-photo--wide"><a href="center.html"><img src="' + d.photos[0].src + '" alt="' + esc(d.photos[0].alt) + '" loading="lazy" width="800" height="600"></a></figure>' +
       '<div class="ov-block-copy">' +
         '<span class="eyebrow">' + esc(d.eyebrow) + '</span>' +
         '<h2 class="sec-h">' + esc(d.title) + '</h2>' +
