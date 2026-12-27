@@ -70,15 +70,11 @@ window.TW_BLOCKS = {
         '<span class="eyebrow">' + esc(d.eyebrow) + '</span>' +
         '<h2 class="sec-h">' + esc(d.title) + '</h2>' +
         paras(d.lead, 'ov-lead') +
-        '<details class="ov-more"><summary>التفاصيل</summary>' +
-          '<div class="ov-more-body">' +
-            '<div class="ov-grid6">' + d.photos.map(function (p) {
-              return '<figure class="ov-shot"><a href="center.html"><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy" width="800" height="600"></a></figure>';
-            }).join('') + '</div>' +
-            '<p class="ov-lead ov-lead--last">' + esc(d.line) + '</p>' +
-            '<p><a class="btn btn-ghost-dark btn-sm" href="center.html">المركز من الداخل — كل صور المركز</a></p>' +
-          '</div>' +
-        '</details>' +
+        '<div class="ov-grid6">' + d.photos.map(function (p) {
+          return '<figure class="ov-shot"><a href="center.html"><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy" width="800" height="600"></a></figure>';
+        }).join('') + '</div>' +
+        '<p class="ov-lead ov-lead--last">' + esc(d.line) + '</p>' +
+        '<p><a class="btn btn-ghost-dark btn-sm" href="center.html">المركز من الداخل — كل صور المركز</a></p>' +
         '<div class="ov-center-cta"><a class="btn btn-gold" href="' + d.cta.href + '">' + esc(d.cta.label) + '</a></div>' +
       '</div>' +
     '</div>';
