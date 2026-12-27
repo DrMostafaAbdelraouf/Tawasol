@@ -126,6 +126,7 @@
     phone.value = phone.value.replace(/\D+/g,'');
     phone.classList.remove('bad');
     if(errEl){ errEl.hidden = true; errEl.textContent = ''; }
+    var eg=document.getElementById('egTime'); if(eg){ eg.hidden = true; }
     setPhoneLen(); times();
   }
 
