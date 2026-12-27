@@ -1794,3 +1794,7 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .center-page .room-body{flex:1 1 auto}
 .center-page .room-grid .room .room-body{display:flex;flex-direction:column;justify-content:center}
 .shot-link{display:block;height:100%}
+/* الصورة بتتقص جوه الكارت ومش بتكبره */
+.center-page .room-media{overflow:hidden;min-height:0}
+.center-page .room-photo{position:relative;min-height:0;overflow:hidden}
+.center-page .room-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;min-height:0}
