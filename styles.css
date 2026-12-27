@@ -294,7 +294,7 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 .card p a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
 .card p a:hover{border-bottom-color:currentColor}
 /* سطر الاعتماد جوه كارت الدورات: هادي ومش بارز */
-.card .card-cred{display:flex;align-items:flex-start;gap:7px;margin:12px 0 0;font-size:.76rem;line-height:1.65;font-weight:600;color:#7C89A0}
+.card .card-cred{display:flex;align-items:flex-start;gap:7px;margin:12px 0 0;font-size:.76rem;line-height:1.65;font-weight:600;color:#5F6C84}
 .card .card-cred svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;color:#93A3BE}
 .card-cta{background:var(--navy);border-color:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center}
 .cards > .card:only-child{grid-column:1/-1}
@@ -876,7 +876,7 @@ section[id]{scroll-margin-top:96px}
   content:"";position:absolute;inset-inline-start:0;top:.55em;
   width:6px;height:6px;border-radius:50%;background:var(--gold-deep);
 }
-.cond-group .cond-subhead .term-en{font-weight:600;color:#7C89A0;font-size:.84rem}
+.cond-group .cond-subhead .term-en{font-weight:600;color:#5F6C84;font-size:.84rem}
 .cond-group .cond-head + .cond-subhead{margin-top:14px}
 
 .cond-lead .chips li{
@@ -1088,11 +1088,11 @@ section[id]{scroll-margin-top:96px}
 .room-ot-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .room-ot-list li{position:relative;padding-inline-start:13px;font-size:.82rem;line-height:1.5;color:var(--navy-ink)}
 .room-ot-list li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold-deep)}
-.room-ot-list .term-en{display:block;white-space:normal;font-size:.74rem;color:#7C89A0;margin-top:2px;text-align:right}
+.room-ot-list .term-en{display:block;white-space:normal;font-size:.74rem;color:#5F6C84;margin-top:2px;text-align:right}
 
 /* ===== service cards: term line ===== */
 .card .card-terms{font-size:.84rem;color:#5B6880;margin:9px 0 0;line-height:1.75}
-.card .card-terms .term-en{color:#7C89A0}
+.card .card-terms .term-en{color:#5F6C84}
 
 /* ===== حماية المحتوى من النسخ ===== */
 body{-webkit-user-select:none;-moz-user-select:none;user-select:none}
@@ -1118,7 +1118,7 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
 .room-tests-group ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .room-tests-group li{position:relative;padding-inline-start:12px;font-size:.78rem;line-height:1.55;color:var(--muted)}
 .room-tests-group li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--gold-deep)}
-.room-tests .term-en{white-space:normal;color:#7C89A0}
+.room-tests .term-en{white-space:normal;color:#5F6C84}
 
 /* ===== زرار واتساب عايم ===== */
 .wa-fab{
