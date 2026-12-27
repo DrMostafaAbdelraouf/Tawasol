@@ -1720,8 +1720,8 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .oc-reply[hidden],#ocTime[hidden]{display:none}
 
 /* تعويض بصري: «د.» و«عزوز» أكبر ١٥٪ عشان يبانوا بنفس ارتفاع باقي الاسم */
-.brand-d,.bz{font-size:1.15em;line-height:1}
-.brand-text strong .brand-d,.brand-text strong .bz,h1 .brand-d,h1 .bz,.hero-name .brand-d,.hero-name .bz,.footer-brand strong .brand-d,.footer-brand strong .bz,.about-emblem .brand-d,.about-emblem .bz,.sig .brand-d,.sig .bz{font-size:1.15em;line-height:1}
+.brand-d,.bz{font-size:1.15em;line-height:1;color:inherit;font-weight:inherit}
+.brand-text strong .brand-d,.brand-text strong .bz,h1 .brand-d,h1 .bz,.hero-name .brand-d,.hero-name .bz,.footer-brand strong .brand-d,.footer-brand strong .bz,.about-emblem .brand-d,.about-emblem .bz,.sig .brand-d,.sig .bz{font-size:1.15em;line-height:1;color:inherit;font-weight:inherit}
 
 /* شاشات ضيقة: نوسّع مساحة اسم الدكتور شوية بدل ما يتصغّر كتير */
 @media (max-width:430px){

@@ -434,4 +434,6 @@ body:not(.social-home) .social-card .social-note{margin-top:auto}
 .brand-text strong,h1,.hero-name,.footer-brand strong,.about-emblem span,.sig b,.lockup-name,.page-h1{font-family:'IBM Plex Sans Arabic','IBM Plex Sans','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 
 /* تعويض بصري لـ«د.» و«عزوز» — لازم يكون بعد قواعد .brand-text span في design.css */
-.brand-text strong .brand-d,.brand-text strong .bz,h1 .brand-d,h1 .bz,.hero-name .brand-d,.hero-name .bz,.footer-brand strong .brand-d,.footer-brand strong .bz{font-size:1.15em;line-height:1}
+.brand-text strong .brand-d,.brand-text strong .bz,h1 .brand-d,h1 .bz,.hero-name .brand-d,.hero-name .bz,.footer-brand strong .brand-d,.footer-brand strong .bz{font-size:1.15em;line-height:1;color:inherit;font-weight:inherit}
+
+.brand-d,.bz{color:inherit;font-weight:inherit}
