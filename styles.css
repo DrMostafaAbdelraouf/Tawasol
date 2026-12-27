@@ -397,8 +397,8 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 }
 .mb-wa{background:var(--gold);color:var(--navy-ink)}
 .mb-call{background:var(--navy);color:#fff}
-body{padding-bottom:76px}
-body:has(.mobile-bar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{padding-bottom:112px}
+body:has(.mobile-bar){padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .eg-time{margin:0 0 12px;font-size:.84rem;color:var(--muted);line-height:1.7}
 /* لينك الخصوصية: سطر صغير هادي في الفوتر */
 .fb-privacy{margin:6px 0 0;font-size:.74rem;line-height:1.6}
