@@ -1775,3 +1775,22 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 /* صورة الهيرو الدولية: الكادر كامل من غير قص (نسبة الصورة الأصلية) */
 #hero .hero-photo--office{align-self:start;max-width:560px}
 #hero .hero-photo--office img{height:auto;aspect-ratio:1234/854;object-position:50% 45%}
+
+/* ===== المركز من الداخل (center.html) ===== */
+.center-page .room-media{aspect-ratio:4/3}
+.center-page .room-photo img{min-height:0}
+.center-page .room-photo--soon{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#F4F7FC 0 12px,#EDF2FA 12px 24px)}
+.center-page .room-photo--soon .slot-label{font-size:.85rem;font-weight:700;color:#7A6019;background:#F7EDD2;border:1px solid #E4D3A2;border-radius:999px;padding:7px 16px;line-height:1.2}
+.center-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media (max-width:599px){.center-actions{flex-direction:column;align-items:stretch}.center-actions .btn{width:100%;justify-content:center}}
+/* كل كروت الصفحة بنفس الشكل: مفيش كارت أول عريض */
+.center-page .room-grid .room:first-child{grid-column:auto;flex-direction:column}
+.center-page .room-grid .room:first-child .room-media{flex:1 1 auto;aspect-ratio:4/3;min-height:0;border-bottom:2px dashed #D9DEE8;border-inline-end:0}
+.center-page .room-grid .room:first-child .room-body{display:block;padding:18px 18px 20px}
+.center-page .room-grid .room:first-child h3{font-size:1.02rem}
+.center-page .room-grid .room:first-child p{font-size:.92rem;max-width:none}
+/* كروت الصفحة بارتفاع واحد: الصورة ٤:٣ في كل الكروت، والكارت بياخد ارتفاع الصف */
+.center-page .room{height:100%}
+.center-page .room-body{flex:1 1 auto}
+.center-page .room-grid .room .room-body{display:flex;flex-direction:column;justify-content:center}
+.shot-link{display:block;height:100%}
