@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Онлайн-обследование", "serviceType": "Online speech and language assessment", "provider": {"@type": "Physician", "name": "Д-р Мустафа Абдельрауф"}, "areaServed": [{"@type": "Country", "name": "مصر"}, {"@type": "Country", "name": "السعودية"}, {"@type": "Country", "name": "الإمارات"}, {"@type": "Country", "name": "الكويت"}, {"@type": "Country", "name": "قطر"}, {"@type": "Country", "name": "البحرين"}, {"@type": "Country", "name": "عمان"}, {"@type": "Country", "name": "الأردن"}, {"@type": "Country", "name": "لبنان"}, {"@type": "Country", "name": "سوريا"}, {"@type": "Country", "name": "العراق"}, {"@type": "Country", "name": "فلسطين"}, {"@type": "Country", "name": "اليمن"}, {"@type": "Country", "name": "السودان"}, {"@type": "Country", "name": "ليبيا"}, {"@type": "Country", "name": "تونس"}, {"@type": "Country", "name": "الجزائر"}, {"@type": "Country", "name": "المغرب"}, {"@type": "Country", "name": "موريتانيا"}, {"@type": "Country", "name": "الصومال"}, {"@type": "Country", "name": "جيبوتي"}, {"@type": "Country", "name": "جزر القمر"}, "Online worldwide"], "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://drmostafaabdelraouf.github.io/Tawasol/online-ru.html", "servicePhone": "+201001369000"}}</script>
-<link rel="stylesheet" href="styles.css?v=79">
+<link rel="stylesheet" href="styles.css?v=80">
 <style>/* ============ Cairo (self-hosted, variable) ============ */
 @font-face{
   font-family:'Cairo';
@@ -265,10 +265,20 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
             data-k-ip="الدولة من الـIP" data-k-lang="اللغة" data-k-page="الصفحة">
         <div class="fields">
           <div class="f"><label for="fname">Ваше имя</label><input id="fname" name="name" required autocomplete="name"></div>
-          <div class="f"><label for="fphone">Ваш номер WhatsApp</label><input id="fphone" name="phone" required inputmode="tel" dir="ltr"></div>
+          <div class="f full"><label for="ocInput">Страна</label>
+            <div class="oc" id="ocPicker">
+              <input id="ocInput" class="oc-input" type="text" placeholder="Введите название страны или код" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ocList" aria-autocomplete="list">
+              <ul class="oc-list" id="ocList" role="listbox" hidden></ul>
+            </div>
+          </div>
+          <div class="f"><label for="fphone">Ваш номер WhatsApp</label>
+            <div class="phone-wrap"><span class="dial" id="dialCode" dir="ltr" hidden>+</span><input id="fphone" name="phone" required inputmode="tel" dir="ltr" placeholder="Введите номер без кода страны"></div>
+            <span class="phone-err" id="phoneErr" hidden></span>
+          </div>
+          <div class="f full" id="ocTime" hidden><p class="oc-time" id="ocYours"></p><p class="oc-time" id="ocOurs"></p><p class="oc-reply" id="ocReply" hidden></p></div>
           <div class="f"><label for="fage">Возраст</label><input id="fage" name="age" inputmode="numeric"></div>
           <div class="f"><label for="ftype">Тип записи</label><select id="ftype" name="type"><option>Онлайн-обследование</option><option>Повторная консультация</option><option>Программа для семьи</option><option>Семейное консультирование</option><option>Вопрос до записи</option></select></div>
-          <div class="f"><label for="country">Страна</label><select id="country" name="country" required data-other="Другая страна"><option value="" selected disabled>Выберите страну</option><option disabled>──────────────</option><optgroup label="Страны Залива"><option value="السعودية">Саудовская Аравия</option><option value="الإمارات">ОАЭ</option><option value="الكويت">Кувейт</option><option value="قطر">Катар</option><option value="البحرين">Бахрейн</option><option value="عمان">Оман</option></optgroup><optgroup label="Арабские страны"><option value="الأردن">Иордания</option><option value="لبنان">Ливан</option><option value="سوريا">Сирия</option><option value="العراق">Ирак</option><option value="فلسطين">Палестина</option><option value="اليمن">Йемен</option><option value="السودان">Судан</option><option value="ليبيا">Ливия</option><option value="تونس">Тунис</option><option value="الجزائر">Алжир</option><option value="المغرب">Марокко</option><option value="موريتانيا">Мавритания</option><option value="الصومال">Сомали</option><option value="جيبوتي">Джибути</option><option value="جزر القمر">Коморы</option></optgroup><optgroup label="Другие страны"><option value="Другая страна">Другая страна</option></optgroup></select></div>
+          <div class="f" style="display:none"><label for="country">Страна</label><select id="country" name="country" data-other="Другая страна"><option value="" selected disabled>Выберите страну</option><option disabled>──────────────</option><optgroup label="Страны Залива"><option value="السعودية">Саудовская Аравия</option><option value="الإمارات">ОАЭ</option><option value="الكويت">Кувейт</option><option value="قطر">Катар</option><option value="البحرين">Бахрейн</option><option value="عمان">Оман</option></optgroup><optgroup label="Арабские страны"><option value="الأردن">Иордания</option><option value="لبنان">Ливан</option><option value="سوريا">Сирия</option><option value="العراق">Ирак</option><option value="فلسطين">Палестина</option><option value="اليمن">Йемен</option><option value="السودان">Судан</option><option value="ليبيا">Ливия</option><option value="تونس">Тунис</option><option value="الجزائر">Алжир</option><option value="المغرب">Марокко</option><option value="موريتانيا">Мавритания</option><option value="الصومال">Сомали</option><option value="جيبوتي">Джибути</option><option value="جزر القمر">Коморы</option></optgroup><optgroup label="Другие страны"><option value="Другая страна">Другая страна</option></optgroup></select></div>
           <div class="f full" id="countryOtherWrap" style="display:none"><label for="countryOther">Название страны</label><input id="countryOther" name="countryOther"></div>
           <div class="f" id="zoneWrap" style="display:none"><label for="fzone">Часовой пояс</label><select id="fzone" name="zone"></select></div>
           <div class="f" id="cityWrap" style="display:none"><label for="fcity">Город</label><input id="fcity" name="city" type="text" placeholder="Введите город"></div>
@@ -823,4 +833,5 @@ html.js .rv.in,html.js .sec-h.in,html.js .eyebrow.in{opacity:1!important;transfo
   upd();
 })();
 </script>
+<script src="assets/js/overseas-country.js?v=2"></script>
 </body></html>

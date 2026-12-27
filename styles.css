@@ -1697,3 +1697,24 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 .xeg-strip.xeg-hot a{color:#6A5214}
 .xeg-strip.xeg-moved{margin:0 0 0;border-radius:0;border-inline:0;border-top:0}
 @media (min-width:900px){.xeg-strip{font-size:.9rem}}
+
+/* الاستشارة الدولية: قائمة دول بالبحث + كود الدولة كبادئة + فرق التوقيت */
+.oc{position:relative}
+.oc-input{width:100%;font-family:inherit;font-size:.95rem;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.oc-input.bad{border-color:#B03A2E;box-shadow:0 0 0 2px rgba(176,58,46,.14)}
+.oc-list{position:absolute;z-index:60;inset-inline:0;top:calc(100% + 6px);max-height:264px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 40px -28px rgba(22,41,90,.5);margin:0;padding:6px;list-style:none}
+.oc-list[hidden]{display:none}
+.oc-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:.95rem;color:var(--ink)}
+.oc-item:hover,.oc-item.on{background:var(--mist)}
+.oc-d{color:var(--muted);font-size:.85rem;font-weight:600}
+.oc-empty{padding:12px;color:var(--muted);font-size:.9rem}
+.phone-wrap{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.phone-wrap .dial{display:flex;align-items:center;padding:0 12px;background:var(--mist);border-inline-end:1px solid var(--line);font-weight:700;color:var(--navy);font-size:.95rem}
+.phone-wrap .dial[hidden]{display:none}
+.phone-wrap input{border:0;border-radius:0;box-shadow:none;flex:1;min-width:0;background:transparent}
+.phone-wrap input:focus{outline:none}
+.phone-err{display:block;margin-top:6px;font-size:.82rem;color:#B03A2E;font-weight:600}
+.phone-err[hidden]{display:none}
+.oc-time{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.oc-reply{margin:4px 0 0;font-size:.85rem;color:var(--gold-text);font-weight:600}
+.oc-reply[hidden],#ocTime[hidden]{display:none}
