@@ -1683,7 +1683,7 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 }
 
 /* الاسم بس: الهيدر، العنوان الكبير، اسم الهيرو، اسم الفوتر. باقي النص Cairo زي ما هو */
-.brand-text strong,h1,.hero-name,.footer-brand strong{font-family:'IBM Plex Sans Arabic','IBM Plex Sans','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+.brand-text strong,h1,.hero-name,.footer-brand strong,.about-emblem span,.sig b,.lockup-name,.page-h1{font-family:'IBM Plex Sans Arabic','IBM Plex Sans','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 
 /* عنوان الكارت ولينك «التفاصيل»: لون ذهبي غامق واحد (نفس لون «اعرض الدورات») */
 .text-link{color:var(--gold-text)}
