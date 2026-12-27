@@ -1,0 +1,18 @@
+/* بلوك الدكتور في صفحات الخارج بالإنجليزي والروسي — نفس شكل بلوك النسخة العربية
+   القواعد دي بتستخدم متغيرات styles.css وبتحكم في .ov-block* بس */
+.ov-about{background:var(--cream)}
+.ov-block{display:grid;gap:clamp(20px,3vw,40px);align-items:start}
+@media (min-width:820px){.ov-block{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center}}
+.ov-block-photo{margin:0}
+.ov-block-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--radius);display:block}
+.ov-lead{margin:10px 0 0;font-size:1.02rem;line-height:1.9;color:var(--muted)}
+.ov-more{margin-top:16px}
+.ov-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.95rem;font-weight:500;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+.ov-more>summary::-webkit-details-marker{display:none}
+.ov-more>summary::after{content:"+";font-weight:500;color:var(--gold-deep)}
+.ov-more[open]>summary::after{content:"–"}
+.ov-more>summary:hover{border-color:var(--navy)}
+.ov-more-body{margin-top:14px}
+.ov-creds{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.ov-creds li{position:relative;padding-inline-start:18px;font-size:.95rem;line-height:1.8;color:var(--navy-ink)}
+.ov-creds li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
