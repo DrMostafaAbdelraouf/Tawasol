@@ -1772,3 +1772,6 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 /* جريد كروت الأسعار — نفس الشكل في التلات لغات */
 @media (min-width:900px){.price .cards{grid-template-columns:repeat(3,1fr);gap:20px}}
 @media (max-width:899px){.price .cards{grid-template-columns:1fr;gap:16px}}
+/* صورة الهيرو الدولية: الكادر كامل من غير قص (نسبة الصورة الأصلية) */
+#hero .hero-photo--office{align-self:start;max-width:560px}
+#hero .hero-photo--office img{height:auto;aspect-ratio:1234/854;object-position:50% 45%}
