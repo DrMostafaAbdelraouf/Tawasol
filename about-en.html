@@ -491,7 +491,8 @@
               
                         <div class="cert-toggles">
               <button type="button" class="cert-open cert-toggle" aria-expanded="false" aria-controls="certCourses"><span class="lbl-closed">Show the courses</span><span class="lbl-open">Hide the courses</span></button>
-              <ul class="cert-courses" id="certCourses" hidden>
+              <div id="certCourses" hidden>
+                <ul class="cert-courses">
                 <li><bdi dir="ltr">Cognitive-Behavioral Conjoint Therapy for PTSD</bdi></li>
                 <li><bdi dir="ltr">Clinical Practice Guideline for PTSD 2023: Complimentary, Integrative and Alternative Approaches</bdi></li>
                 <li><bdi dir="ltr">A Precision Medicine Approach to Prazosin for PTSD and Its Comorbidities: An Update</bdi></li>
@@ -506,6 +507,8 @@
                 <li><bdi dir="ltr">Moral Distress in Healthcare: Taking Care of Yourself and Supporting Colleagues</bdi></li>
                 <li><bdi dir="ltr">Avoiding Avoidance in PTSD Treatment: How to Stop Colluding and Promote New Learning with Compassion</bdi></li>
               </ul>
+                <button type="button" class="cert-open cert-toggle cert-toggle-up" data-close="certCourses"><span class="lbl-open">Hide the courses</span></button>
+              </div>
               <button type="button" class="cert-open cert-toggle" aria-expanded="false" aria-controls="certGallery"><span class="lbl-closed">View certificates</span><span class="lbl-open">Hide certificates</span></button>
               <div id="certGallery" hidden>
                 <div class="cert-grid">
