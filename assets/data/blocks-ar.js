@@ -20,6 +20,7 @@ window.TW_BLOCKS = {
       'في المجال منذ 2014',
       'فروع: قنا · دشنا · قوص','زيارات بموعد في القاهرة والغردقة'
     ],
+    moreLink: { href: 'about.html', label: 'مزيد عن الدكتور' },
     photo: { jpg: 'assets/img/doctor-hero.jpg', webp: 'assets/img/doctor-hero.jpg', alt: 'د. مصطفى عبدالرؤوف عزوز' }
   },
   center: {
@@ -58,6 +59,7 @@ window.TW_BLOCKS = {
           '<div class="ov-more-body">' +
             paras(d.more, 'ov-lead') +
             '<ul class="ov-creds">' + d.creds.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+            '<p class="ov-more-link"><a href="' + d.moreLink.href + '">' + esc(d.moreLink.label) + '</a></p>' +
           '</div>' +
         '</details>' +
       '</div>' +
@@ -80,12 +82,35 @@ window.TW_BLOCKS = {
     '</div>';
   }
 
+  /* الأكورديون بيتسجل في الـhash (#details): الرجوع بـback يرجّعه مفتوح في نفس المكان */
+  function wireMore() {
+    var el = document.querySelector('#doctor details.ov-more');
+    if (!el) return;
+    var H = '#details';
+    function sync(on) {
+      try {
+        if (on) { if (location.hash !== H) history.replaceState(history.state, '', H); }
+        else if (location.hash === H) history.replaceState(history.state, '', location.pathname + location.search);
+      } catch (e) {}
+    }
+    el.addEventListener('toggle', function () { sync(el.open); });
+    if (location.hash === H) {
+      el.open = true;
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (window.pageYOffset < 2) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }, 60);
+      });
+    }
+  }
+
   function render() {
     var m = { doctor: doctorHTML, center: centerHTML };
     Object.keys(m).forEach(function (k) {
       var host = document.querySelector('[data-block="' + k + '"]');
       if (host && window.TW_BLOCKS[k]) host.innerHTML = m[k](window.TW_BLOCKS[k]);
     });
+    wireMore();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();

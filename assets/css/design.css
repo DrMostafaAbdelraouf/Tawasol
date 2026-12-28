@@ -313,6 +313,9 @@ body.at-hero .header-cta{opacity:0;pointer-events:none;transform:translateY(-6px
 .ov-shot{margin:0;border-radius:12px;overflow:hidden;background:var(--c-mist)}
 .ov-shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .ov-lead--last{margin-top:14px}
+.ov-more-link{margin:16px 0 0}
+.ov-more-link a{color:#4C5566;font-weight:500;text-decoration:none;border-bottom:1px solid var(--c-line)}
+.ov-more-link a:hover{color:var(--c-navy);border-bottom-color:var(--c-navy)}
 .ov-center-cta{margin-top:18px}
 
 /* شاشات قصيرة (667 / 640): الهيرو يضغط شوية عشان زر الحجز يبان كامل فوق الطية */
@@ -421,7 +424,8 @@ body:not(.social-home) .social-card .social-note{margin-top:auto}
 /* الاسم بس في IBM — نفس قاعدة styles.css */
 .brand-text strong,h1,.hero-name,.footer-brand strong,.about-emblem span,.sig b,.lockup-name,.page-h1{font-family:'IBM Plex Sans Arabic','IBM Plex Sans','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 
-/* تعويض بصري لـ«د.» و«عزوز» — لازم يكون بعد قواعد .brand-text span في design.css */
-.brand-text strong .brand-d,.brand-text strong .bz,h1 .brand-d,h1 .bz,.hero-name .brand-d,.hero-name .bz,.footer-brand strong .brand-d,.footer-brand strong .bz{font-size:1.15em;line-height:1;color:inherit;font-weight:inherit}
+/* «د.» و«عزوز» بنفس حجم الاسم — لازم بعد قواعد .brand-text span في design.css */
+.brand-text strong .brand-d,h1 .brand-d,.hero-name .brand-d,.footer-brand strong .brand-d{font-size:inherit;line-height:1;color:inherit;font-weight:inherit}
+.brand-text strong .bz,h1 .bz,.hero-name .bz,.footer-brand strong .bz{font-size:inherit;line-height:1;color:inherit;font-weight:inherit}
 
 .brand-d,.bz{color:inherit;font-weight:inherit}

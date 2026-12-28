@@ -21,6 +21,7 @@ window.TW_BLOCKS = {
       'Visits by appointment in Cairo and Hurghada'
     ],
     moreLabel: 'Details',
+    moreLink: { href: 'about-en.html', label: 'More about Dr. Mostafa' },
     photo: { jpg: 'assets/img/doctor-about.jpg', webp: 'assets/img/doctor-about.webp', alt: 'Dr. Mostafa Abdelraouf Azoz' }
   }
 };
@@ -43,15 +44,39 @@ window.TW_BLOCKS = {
           '<div class="ov-more-body">' +
             paras(d.more, 'ov-lead') +
             '<ul class="ov-creds">' + d.creds.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+            '<p class="ov-more-link"><a href="' + d.moreLink.href + '">' + esc(d.moreLink.label) + '</a></p>' +
           '</div>' +
         '</details>' +
       '</div>' +
     '</div>';
   }
 
+  /* الأكورديون بيتسجل في الـhash (#details): الرجوع بـback يرجّعه مفتوح في نفس المكان */
+  function wireMore() {
+    var el = document.querySelector('#doctor details.ov-more');
+    if (!el) return;
+    var H = '#details';
+    function sync(on) {
+      try {
+        if (on) { if (location.hash !== H) history.replaceState(history.state, '', H); }
+        else if (location.hash === H) history.replaceState(history.state, '', location.pathname + location.search);
+      } catch (e) {}
+    }
+    el.addEventListener('toggle', function () { sync(el.open); });
+    if (location.hash === H) {
+      el.open = true;
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (window.pageYOffset < 2) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }, 60);
+      });
+    }
+  }
+
   function render() {
     var host = document.querySelector('[data-block="doctor"]');
     if (host && window.TW_BLOCKS.doctor) host.innerHTML = doctorHTML(window.TW_BLOCKS.doctor);
+    wireMore();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
