@@ -72,8 +72,8 @@ p,li{line-height:1.85}
 
 /* ---------- Buttons ---------- */
 .btn{border-radius:var(--r-btn);font-weight:500;font-size:var(--t2);padding:14px 24px;border-width:1px}
-.btn-gold{background:var(--c-gold);color:#241b00;box-shadow:none}
-.btn-gold:hover{background:#D2B356;color:#241b00}
+.btn-gold{background:var(--c-gold);color:#12224A;box-shadow:none}
+.btn-gold:hover{background:#D2B356;color:#12224A}
 .btn-navy{background:var(--c-navy);color:#fff;box-shadow:none}
 .btn-outline{background:#fff;border-color:var(--c-line);color:var(--c-navy)}
 .btn-outline:hover{border-color:var(--c-navy)}
