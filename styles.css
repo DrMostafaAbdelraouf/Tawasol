@@ -264,6 +264,8 @@ h2{font-size:clamp(1.5rem,5.2vw,2.35rem);color:var(--navy-ink);margin:0 0 12px;f
 }
 /* اسم الدكتور في مقدمة القسم: «عزوز» تفضل ظاهرة على الموبايل زي الديسكتوب */
 .about-copy h1 .bz{display:inline}
+/* اسم الدكتور في فوتر الموقع: «عزوز» تفضل ظاهرة على الموبايل زي الديسكتوب */
+.site-footer .bz{display:inline}
 .about-copy h2{margin-bottom:0}
 .about-copy h2::after{
   content:"";display:block;width:48px;height:3px;border-radius:999px;
