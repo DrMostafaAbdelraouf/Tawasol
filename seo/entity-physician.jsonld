@@ -1,31 +1,51 @@
 {
   "@context": "https://schema.org",
-  "@type": ["Person", "Physician"],
+  "@type": [
+    "Person",
+    "Physician"
+  ],
   "@id": "https://drmostafaazoz.com/#physician",
   "name": "د. مصطفى عبدالرؤوف عزوز",
-  "alternateName": ["Mostafa Abdelraouf Ahmed", "Dr. Mostafa Abdelraouf Azoz", "Д-р Мустафа Абдельрауф Азоз", "مصطفى عبد الرؤوف عزوز"],
+  "alternateName": [
+    "Mostafa Abdelraouf Ahmed",
+    "Dr. Mostafa Abdelraouf Azoz",
+    "Д-р Мустафа Абдельрауф Азоз",
+    "مصطفى عبد الرؤوف عزوز"
+  ],
   "honorificPrefix": "د.",
   "jobTitle": "استشاري اضطرابات التخاطب",
   "description": "دكتوراه في اضطرابات التخاطب وعلوم ذوي الاحتياجات الخاصة (جامعة بني سويف)، واستشاري اضطرابات التخاطب بمجموعة تواصل والمستشفيات العسكرية. تقييم وتأهيل اضطرابات النطق والكلام واللغة والصوت للأطفال والكبار، حضوري في قنا ودشنا وقوص وأونلاين.",
   "medicalSpecialty": "SpeechPathology",
-  "knowsLanguage": ["ar", "en", "ru"],
+  "knowsLanguage": [
+    "ar",
+    "en",
+    "ru"
+  ],
   "url": "https://drmostafaazoz.com/about.html",
   "image": "https://drmostafaazoz.com/assets/img/doctor-hero.jpg",
-  "worksFor": { "@id": "https://drmostafaazoz.com/#organization" },
+  "worksFor": {
+    "@id": "https://drmostafaazoz.com/#organization"
+  },
   "hasCredential": [
     {
       "@type": "EducationalOccupationalCredential",
       "credentialCategory": "degree",
       "name": "دكتوراه في اضطرابات التخاطب وعلوم ذوي الاحتياجات الخاصة",
       "educationalCredentialAwarded": "PhD in Speech and Language Disorders",
-      "recognizedBy": { "@type": "CollegeOrUniversity", "name": "جامعة بني سويف" }
+      "recognizedBy": {
+        "@type": "CollegeOrUniversity",
+        "name": "جامعة بني سويف"
+      }
     },
     {
       "@type": "EducationalOccupationalCredential",
       "credentialCategory": "degree",
       "name": "ماجستير في اضطرابات التخاطب وعلوم ذوي الاحتياجات الخاصة",
       "educationalCredentialAwarded": "Master's in Speech and Language Disorders",
-      "recognizedBy": { "@type": "CollegeOrUniversity", "name": "جامعة بني سويف" }
+      "recognizedBy": {
+        "@type": "CollegeOrUniversity",
+        "name": "جامعة بني سويف"
+      }
     }
   ],
   "memberOf": {
@@ -34,6 +54,7 @@
     "description": "International Affiliate Member — رقم العضوية C2606210664، منذ 2026"
   },
   "sameAs": [
+    "https://www.linkedin.com/in/mostafa-abdelraof",
     "https://www.clinido.com/ar/drprofile/2423/528",
     "https://www.clinido.com/ar/drprofile/2423/1166",
     "https://ekshef.com/dr-39076/%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%B5%D8%B7%D9%81%D9%89-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%A4%D9%88%D9%81-%D8%B9%D8%B2%D9%88%D8%B2-%D8%AA%D8%AE%D8%B5%D8%B5-%D9%86%D8%B7%D9%82-%D9%88%D8%AA%D8%AE%D8%A7%D8%B7%D8%A8",
