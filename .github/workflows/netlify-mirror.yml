@@ -24,7 +24,7 @@ jobs:
       - name: تجهيز نسخة الموقع
         run: |
           set -euo pipefail
-          zip -qr /tmp/site.zip *.html articles assets styles.css sitemap.xml robots.txt videos.json videos.js occasions.js -x '*.DS_Store'
+          zip -qr /tmp/site.zip . -x '.git/*' -x '.github/*' -x '*.DS_Store'
           ls -lh /tmp/site.zip
 
       - name: النشر على Netlify
