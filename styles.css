@@ -96,11 +96,14 @@ ul{margin:0;padding:0;list-style:none}
 
 .container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
 
+/* لينك «تخطَّ إلى المحتوى»: مخفي بقصّ (clip-path) مش بإزاحة -9999px،
+   لأن الإزاحة الكبيرة بتعمل عرض زايد للصفحة على سفاري/الموبايل وبتقطع المحتوى في RTL. */
 .skip-link{
-  position:absolute;inset-inline-start:-9999px;top:0;z-index:200;
+  position:absolute;inset-inline-start:20px;top:0;z-index:200;
   background:var(--navy);color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;
+  width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
 }
-.skip-link:focus{inset-inline-start:20px}
+.skip-link:focus{width:auto;height:auto;overflow:visible;clip-path:none}
 
 :where(a,button):focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px;border-radius:8px}
 
@@ -1280,7 +1283,7 @@ html.modal-open,body.modal-open{overflow:hidden}
 .bf-warn .bf-warn-title{font-weight:600;font-size:.95rem;color:#8A5A00}
 .bf-warn .bf-warn-nums a{color:var(--navy);font-weight:600;text-decoration:none}
 
-.hp-field{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+.hp-field{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
 
 /* ===== صفحة الشكر ===== */
 .thanks{min-height:60vh;display:grid;place-items:center;padding:70px 0}
