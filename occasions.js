@@ -21,6 +21,8 @@
 window.TAWASOL_OCCASIONS = {
   /* كل مناسبة بتتعيّد ٣ أيام: الشريط بيظهر يوم قبل ويوم بعد (على كل المناسبات) */
   padDays: 1,
+  /* الكارت المقفول بيرجع تاني بعد كام يوم على نفس الجهاز (مش بيتخفي للأبد) */
+  dismissDays: 1,
 
   /* ===== التواريخ الهجرية — تقديرية =====
      الأرقام دي من تقويم أم القرى المنشور، واللي بتعتمده السعودية رسميًا.
@@ -369,6 +371,16 @@ window.TAWASOL_OCCASIONS = {
     if (LINKS[it.id]) return ar ? LINKS[it.id] : (lang === 'en' ? '/online-en.html' : '/online-ru.html');
     return ar ? '/booking.html' : (lang === 'en' ? '/booking-en.html' : '/booking-ru.html');
   }
+  /* الإغلاق بيتحفظ بوقت، وبيقفل الكارت لفترة محدودة (dismissDays) مش للأبد.
+     القيمة القديمة '1' (من غير وقت) بتعتبر منتهية، فالكارت بيرجع يظهر. */
+  function seenRecently(key) {
+    var v = null;
+    try { v = localStorage.getItem(key); } catch (e) { return false; }
+    if (!v) return false;
+    var t = parseInt(v, 10);
+    if (!t || isNaN(t)) return false;
+    return (Date.now() - t) < (D.dismissDays || 1) * 86400000;
+  }
   var bar = null, outsideH = null;
   function removeBar() {
     if (outsideH) { document.removeEventListener('click', outsideH, true); outsideH = null; }
@@ -380,10 +392,10 @@ window.TAWASOL_OCCASIONS = {
     var it = pick(list, today);
     if (!it) return;
     var key = 'taw:occ:' + it.id + ':' + today.slice(0, 4);
-    try { if (localStorage.getItem(key)) return; } catch (e) {}
+    if (seenRecently(key)) return;
     var t = txt(it);
     function close() {
-      try { localStorage.setItem(key, '1'); } catch (e) {}
+      try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
       removeBar();
     }
     bar = document.createElement('aside');
