@@ -35,9 +35,15 @@ window.TAWASOL_OCCASIONS = {
     2030: { ramadan: ['2030-01-06', '2030-12-26'], 'eid-fitr': '2030-02-05', arafah: '2030-04-12', 'eid-adha': '2030-04-13', 'hijri-new-year': '2030-05-04', ashura: '2030-05-13', mawlid: '2030-07-13' }
   },
   winter: { from: '12-01', to: '02-28' },
+  /* ===== أولويات الشريط =====
+     لو أكتر من مناسبة في نفس اليوم، الأعلى priority هو اللي يظهر.
+     السلم: ١٠٠ عيد كبير (الفطر/الأضحى) ← ٩٠ رمضان وعرفة ← ٨٠ رأس السنة
+     (ميلادية وهجرية) ← ٦٠ مناسبة مهنية/توعوية ← ٠ مناسبة عامة (رسمية/الأم…).
+     يعني المناسبة المهنية بتكسب يومها على المناسبة العامة، والعيد الكبير بيكسب
+     على الاتنين. عدّل الرقم على المناسبة نفسها لو عايز ترتيب مختلف. */
   items: [
     /* ---------- رسمي مصري ---------- */
-    { id: 'new-year', type: 'official', from: '01-01', to: '01-01', icon: '🎉', doodle: true,
+    { id: 'new-year', priority: 80, type: 'official', from: '01-01', to: '01-01', icon: '🎉', doodle: true,
       text: { ar: { title: 'رأس السنة الميلادية', msg: 'كل سنة وأنت بخير.' },
               en: { title: 'New Year', msg: 'Happy New Year.' },
               ru: { title: 'Новый год', msg: 'С Новым годом!' } } },
@@ -91,28 +97,28 @@ window.TAWASOL_OCCASIONS = {
       text: { ar: { title: 'عيد القوات المسلحة' }, en: { title: 'Armed Forces Day' }, ru: { title: 'День Вооружённых сил' } } },
 
     /* ---------- ديني إسلامي (تقديري) ---------- */
-    { id: 'ramadan', priority: 4, type: 'religious', icon: '🌙', doodle: true, hijri: true, hijriMd: [9, 1],
+    { id: 'ramadan', priority: 90, type: 'religious', icon: '🌙', doodle: true, hijri: true, hijriMd: [9, 1],
       bannerOffsets: [[0, 2], [20, 29]],
       themeOffsets: [0, 29],
       text: { ar: { title: 'رمضان كريم', msg: 'كل عام وأنتم بخير.' },
               en: { title: 'Ramadan Kareem', msg: 'Wishing you a blessed month.' },
               ru: { title: 'Рамадан Карим', msg: 'Благословенного месяца!' } } },
 
-    { id: 'eid-fitr', priority: 10, type: 'religious', icon: '🎈', doodle: true, hijri: true, hijriMd: [10, 1], days: 3,
+    { id: 'eid-fitr', priority: 100, type: 'religious', icon: '🎈', doodle: true, hijri: true, hijriMd: [10, 1], days: 3,
       text: { ar: { title: 'عيد الفطر المبارك', msg: 'عيد سعيد وكل عام وأنتم بخير.' },
               en: { title: 'Eid al-Fitr', msg: 'Eid Mubarak.' },
               ru: { title: 'Ид аль-Фитр', msg: 'Ид Мубарак!' } } },
 
-    { id: 'arafah', priority: 5, type: 'religious', icon: '🕋', hijri: true, hijriMd: [12, 9],
+    { id: 'arafah', priority: 90, type: 'religious', icon: '🕋', hijri: true, hijriMd: [12, 9],
       text: { ar: { title: 'يوم عرفة', msg: 'تقبّل الله من الحجاج.' },
               en: { title: 'Day of Arafah' }, ru: { title: 'День Арафа' } } },
 
-    { id: 'eid-adha', priority: 10, type: 'religious', icon: '🐑', doodle: true, hijri: true, hijriMd: [12, 10], days: 4,
+    { id: 'eid-adha', priority: 100, type: 'religious', icon: '🐑', doodle: true, hijri: true, hijriMd: [12, 10], days: 4,
       text: { ar: { title: 'عيد الأضحى المبارك', msg: 'عيد مبارك وكل عام وأنتم بخير.' },
               en: { title: 'Eid al-Adha', msg: 'Eid Mubarak.' },
               ru: { title: 'Ид аль-Адха', msg: 'Ид Мубарак!' } } },
 
-    { id: 'hijri-new-year', type: 'religious', icon: '🌙', hijri: true, hijriMd: [1, 1],
+    { id: 'hijri-new-year', priority: 80, type: 'religious', icon: '🌙', hijri: true, hijriMd: [1, 1],
       text: { ar: { title: 'رأس السنة الهجرية' }, en: { title: 'Hijri New Year' }, ru: { title: 'Новый год по хиджре' } } },
 
     { id: 'ashura', type: 'religious', icon: '🌙', hijri: true, hijriMd: [1, 10],
@@ -124,30 +130,30 @@ window.TAWASOL_OCCASIONS = {
               ru: { title: 'День рождения Пророка', msg: 'Всего доброго вам.' } } },
 
     /* ---------- مهني / توعية ---------- */
-    { id: 'hearing-day', type: 'professional', from: '03-03', to: '03-03', icon: '👂', doodle: true,
+    { id: 'hearing-day', priority: 60, type: 'professional', from: '03-03', to: '03-03', icon: '👂', doodle: true,
       text: { ar: { title: 'اليوم العالمي للسمع', msg: 'سمع طفلك بيستاهل فحص. التقييم أول خطوة.' },
               en: { title: 'World Hearing Day', msg: "Your child's hearing deserves a check." },
               ru: { title: 'Всемирный день слуха', msg: 'Слух ребёнка стоит проверить.' } } },
 
-    { id: 'down-syndrome-day', type: 'professional', from: '03-21', to: '03-21', icon: '💙',
+    { id: 'down-syndrome-day', priority: 60, type: 'professional', from: '03-21', to: '03-21', icon: '💙',
       text: { ar: { title: 'اليوم العالمي لمتلازمة داون' }, en: { title: 'World Down Syndrome Day' }, ru: { title: 'Всемирный день людей с синдромом Дауна' } } },
 
-    { id: 'autism-day', priority: 8, type: 'professional', from: '04-02', to: '04-02', icon: '💙', doodle: true,
+    { id: 'autism-day', priority: 60, type: 'professional', from: '04-02', to: '04-02', icon: '💙', doodle: true,
       text: { ar: { title: 'اليوم العالمي للتوحد', msg: 'التشخيص المبكر بيفرق.' },
               en: { title: 'World Autism Awareness Day', msg: 'Early assessment makes a difference.' },
               ru: { title: 'Всемирный день информирования об аутизме', msg: 'Раннее обследование меняет многое.' } } },
 
-    { id: 'autism-month', type: 'professional', from: '04-01', to: '04-03', icon: '💙',
+    { id: 'autism-month', priority: 60, type: 'professional', from: '04-01', to: '04-03', icon: '💙',
       themeStart: '04-01', themeEnd: '04-30',
       text: { ar: { title: 'أبريل شهر التوعية بالتوحد' }, en: { title: 'April: Autism Awareness Month' }, ru: { title: 'Апрель — месяц осведомлённости об аутизме' } } },
 
-    { id: 'voice-day', type: 'professional', from: '04-16', to: '04-16', icon: '🎤',
+    { id: 'voice-day', priority: 60, type: 'professional', from: '04-16', to: '04-16', icon: '🎤',
       text: { ar: { title: 'اليوم العالمي للصوت' }, en: { title: 'World Voice Day' }, ru: { title: 'Всемирный день голоса' } } },
 
-    { id: 'dld-day', type: 'professional', from: '10-15', to: '10-15', icon: '💬',
+    { id: 'dld-day', priority: 60, type: 'professional', from: '10-15', to: '10-15', icon: '💬',
       text: { ar: { title: 'يوم التوعية باضطراب اللغة النمائي' }, en: { title: 'DLD Awareness Day' }, ru: { title: 'День осведомлённости о нарушении развития языка (DLD)' } } },
 
-    { id: 'stuttering-day', type: 'professional', from: '10-22', to: '10-22', icon: '💬', doodle: true,
+    { id: 'stuttering-day', priority: 60, type: 'professional', from: '10-22', to: '10-22', icon: '💬', doodle: true,
       text: { ar: { title: 'اليوم العالمي للتأتأة', msg: 'التأتأة ليها حل، والتدخل المبكر بيساعد.' },
               en: { title: 'International Stuttering Awareness Day', msg: 'Stuttering has a path forward.' },
               ru: { title: 'Международный день осведомлённости о заикании', msg: 'Заикание можно корректировать.' } } }
