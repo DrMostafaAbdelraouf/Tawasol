@@ -1440,6 +1440,12 @@ body.lb-open{overflow:hidden}
 
 /* ===== شريط المناسبات ===== */
 .occ-bar{background:linear-gradient(90deg,#122A5C,#1E3C78 55%,#2C4E8F);color:#fff;position:relative;z-index:60}
+/* البانر بينزل من فوق أول ما الصفحة تفتح. transform بس (مش height) عشان
+   المساحة محجوزة من أول لحظة والهيدر والمحتوى ما ينطوش. */
+@keyframes occDrop{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion: no-preference){
+  .occ-bar.occ-drop{animation:occDrop .45s cubic-bezier(.22,.61,.36,1) both}
+}
 .occ-inner{display:flex;align-items:center;gap:10px;padding:9px 14px;max-width:1180px;margin:0 auto;font-size:.86rem;line-height:1.5}
 .occ-ico{font-size:1rem;flex:0 0 auto}
 .occ-txt{margin:0;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

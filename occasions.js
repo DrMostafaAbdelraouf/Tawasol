@@ -361,7 +361,7 @@ window.TAWASOL_OCCASIONS = {
     try { if (localStorage.getItem(key)) return; } catch (e) {}
     var t = txt(it);
     bar = document.createElement('div');
-    bar.className = 'occ-bar';
+    bar.className = 'occ-bar occ-drop';
     if (it.color) bar.style.setProperty('--occ-color', it.color);
     bar.setAttribute('role', 'status');
     var inner = document.createElement('div');
