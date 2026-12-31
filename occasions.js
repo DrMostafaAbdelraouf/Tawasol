@@ -403,7 +403,7 @@ window.TAWASOL_OCCASIONS = {
     var btn = document.createElement('a');
     btn.className = 'occ-card-btn'; btn.href = detailHref(it); btn.textContent = T_DETAIL[lang] || 'Details';
     bar.appendChild(ico); bar.appendChild(body); bar.appendChild(cl); bar.appendChild(btn);
-    document.body.appendChild(bar);
+    document.body.insertBefore(bar, document.body.firstChild);
     /* الضغط بره الكارت بيقفله، من غير طبقة تعطّل الصفحة */
     outsideH = function (e) { if (bar && !bar.contains(e.target)) close(); };
     setTimeout(function () { if (outsideH) document.addEventListener('click', outsideH, true); }, 0);
