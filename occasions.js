@@ -37,8 +37,9 @@ window.TAWASOL_OCCASIONS = {
   winter: { from: '12-01', to: '02-28' },
   /* ===== أولويات الشريط =====
      لو أكتر من مناسبة في نفس اليوم، الأعلى priority هو اللي يظهر.
-     السلم: ١٠٠ عيد كبير (الفطر/الأضحى) ← ٩٠ رمضان وعرفة ← ٨٠ رأس السنة
-     (ميلادية وهجرية) ← ٦٠ مناسبة مهنية/توعوية ← ٠ مناسبة عامة (رسمية/الأم…).
+     السلم: ١٠٠ عيد كبير (الفطر/الأضحى) ← ٩٠ رمضان وعرفة ← ٨٠ الأعياد الرسمية
+     (رأس السنة الميلادية والهجرية، الميلاد القبطي، القيامة، الجمعة العظيمة، شم النسيم)
+     ← ٦٠ مناسبة مهنية/توعوية ← ٠ مناسبة عامة (الأم، الشرطة، ثورات…).
      يعني المناسبة المهنية بتكسب يومها على المناسبة العامة، والعيد الكبير بيكسب
      على الاتنين. عدّل الرقم على المناسبة نفسها لو عايز ترتيب مختلف. */
   items: [
@@ -48,7 +49,7 @@ window.TAWASOL_OCCASIONS = {
               en: { title: 'New Year', msg: 'Happy New Year.' },
               ru: { title: 'Новый год', msg: 'С Новым годом!' } } },
 
-    { id: 'coptic-christmas', type: 'official', from: '01-07', to: '01-07', icon: '🕊️',
+    { id: 'coptic-christmas', priority: 80, type: 'official', from: '01-07', to: '01-07', icon: '🕊️',
       text: { ar: { title: 'عيد الميلاد القبطي', msg: 'عيد ميلاد مجيد.' },
               en: { title: 'Coptic Christmas', msg: 'Merry Christmas.' },
               ru: { title: 'Коптское Рождество', msg: 'С Рождеством!' } } },
@@ -69,15 +70,15 @@ window.TAWASOL_OCCASIONS = {
     { id: 'labour-day', type: 'official', from: '05-01', to: '05-01', icon: '🛠️',
       text: { ar: { title: 'عيد العمال' }, en: { title: 'Labour Day' }, ru: { title: 'День труда' } } },
 
-    { id: 'coptic-good-friday', type: 'official', rule: 'easter', offset: -2, icon: '🕯️',
+    { id: 'coptic-good-friday', priority: 80, type: 'official', rule: 'easter', offset: -2, icon: '🕯️',
       text: { ar: { title: 'الجمعة العظيمة القبطية' }, en: { title: 'Coptic Good Friday' }, ru: { title: 'Страстная пятница (коптская)' } } },
 
-    { id: 'coptic-easter', type: 'official', rule: 'easter', icon: '🕊️', doodle: true,
+    { id: 'coptic-easter', priority: 80, type: 'official', rule: 'easter', icon: '🕊️', doodle: true,
       text: { ar: { title: 'عيد القيامة القبطي', msg: 'عيد قيامة مجيد.' },
               en: { title: 'Coptic Easter', msg: 'Happy Easter.' },
               ru: { title: 'Коптская Пасха', msg: 'С Пасхой!' } } },
 
-    { id: 'sham-elneseem', type: 'official', rule: 'easter', offset: 1, icon: '🌿', doodle: true,
+    { id: 'sham-elneseem', priority: 80, type: 'official', rule: 'easter', offset: 1, icon: '🌿', doodle: true,
       text: { ar: { title: 'شم النسيم', msg: 'يوم سعيد مع الأهل.' },
               en: { title: 'Sham El-Nessim', msg: 'Have a lovely spring day.' },
               ru: { title: 'Шам эль-Несим', msg: 'Хорошего весеннего дня!' } } },
