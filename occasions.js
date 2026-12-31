@@ -350,37 +350,63 @@ window.TAWASOL_OCCASIONS = {
     if (!th.length && (today.slice(5) >= D.winter.from || today.slice(5) <= D.winter.to)) cl.add('season-winter');
   }
 
-  /* ---- الشريط ---- */
-  var bar = null;
-  function removeBar() { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; }
-  function renderBar(list, today) {
+  /* ---- كارت المناسبة ---- */
+  /* خريطة المناسبة → صفحة التفاصيل. كل اللينكات دي متأكد إنها بترد 200. */
+  var LINKS = {
+    'autism-day': '/articles/al-tawahud.html',
+    'autism-month': '/articles/al-tawahud.html',
+    'down-syndrome-day': '/articles/down-wa-altakhatub.html',
+    'stuttering-day': '/articles/al-talathum.html',
+    'voice-day': '/articles/ikhtilalat-alsawt.html',
+    'hearing-day': '/articles/taakhur-alkalam.html',
+    'dld-day': '/online.html'
+  };
+  var T_DETAIL = { ar: 'تفاصيل', en: 'Details', ru: 'Подробнее' };
+  var T_CLOSE = { ar: 'إغلاق', en: 'Close', ru: 'Закрыть' };
+  /* المقالات عربي بس، فالنسخ الإنجليزية والروسية بتروح لصفحة الخدمة بلغتها */
+  function detailHref(it) {
+    var ar = lang === 'ar';
+    if (LINKS[it.id]) return ar ? LINKS[it.id] : (lang === 'en' ? '/online-en.html' : '/online-ru.html');
+    return ar ? '/booking.html' : (lang === 'en' ? '/booking-en.html' : '/booking-ru.html');
+  }
+  var bar = null, outsideH = null;
+  function removeBar() {
+    if (outsideH) { document.removeEventListener('click', outsideH, true); outsideH = null; }
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    bar = null;
+  }
+  function renderCard(list, today) {
     removeBar();
     var it = pick(list, today);
     if (!it) return;
     var key = 'taw:occ:' + it.id + ':' + today.slice(0, 4);
     try { if (localStorage.getItem(key)) return; } catch (e) {}
     var t = txt(it);
-    bar = document.createElement('div');
-    bar.className = 'occ-bar occ-drop';
-    if (it.color) bar.style.setProperty('--occ-color', it.color);
-    bar.setAttribute('role', 'status');
-    var inner = document.createElement('div');
-    inner.className = 'occ-inner';
-    var ico = document.createElement('span'); ico.className = 'occ-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = it.icon || '•';
-    var tx = document.createElement('p'); tx.className = 'occ-txt';
-    var strong = document.createElement('strong'); strong.textContent = t.title;
-    tx.appendChild(strong);
-    if (t.msg) { var sp = document.createElement('span'); sp.textContent = ' ' + t.msg; tx.appendChild(sp); }
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'occ-close'; btn.setAttribute('aria-label', lang === 'ar' ? 'إغلاق' : (lang === 'ru' ? 'Закрыть' : 'Close'));
-    btn.innerHTML = '&#215;';
-    btn.addEventListener('click', function () {
+    function close() {
       try { localStorage.setItem(key, '1'); } catch (e) {}
       removeBar();
-    });
-    inner.appendChild(ico); inner.appendChild(tx); inner.appendChild(btn);
-    bar.appendChild(inner);
-    document.body.insertBefore(bar, document.body.firstChild);
+    }
+    bar = document.createElement('aside');
+    bar.className = 'occ-card occ-drop';
+    bar.setAttribute('role', 'status');
+    var ico = document.createElement('span');
+    ico.className = 'occ-card-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = it.icon || '•';
+    var body = document.createElement('div'); body.className = 'occ-card-body';
+    var ti = document.createElement('p'); ti.className = 'occ-card-title'; ti.textContent = t.title;
+    body.appendChild(ti);
+    if (t.msg) { var ms = document.createElement('p'); ms.className = 'occ-card-msg'; ms.textContent = t.msg; body.appendChild(ms); }
+    var cl = document.createElement('button');
+    cl.type = 'button'; cl.className = 'occ-card-close';
+    cl.setAttribute('aria-label', T_CLOSE[lang] || 'Close');
+    cl.innerHTML = '&#215;';
+    cl.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); close(); });
+    var btn = document.createElement('a');
+    btn.className = 'occ-card-btn'; btn.href = detailHref(it); btn.textContent = T_DETAIL[lang] || 'Details';
+    bar.appendChild(ico); bar.appendChild(body); bar.appendChild(cl); bar.appendChild(btn);
+    document.body.appendChild(bar);
+    /* الضغط بره الكارت بيقفله، من غير طبقة تعطّل الصفحة */
+    outsideH = function (e) { if (bar && !bar.contains(e.target)) close(); };
+    setTimeout(function () { if (outsideH) document.addEventListener('click', outsideH, true); }, 0);
   }
 
   /* ---- الدودل التفاعلي ---- */
@@ -487,7 +513,7 @@ window.TAWASOL_OCCASIONS = {
   function apply(dateStr) {
     var today = dateStr || ymd(new Date());
     var list = active(D.items, today);
-    renderBar(list, today);
+    renderCard(list, today);
     renderDoodle(list, today);
     applySeasonFor(list, today);
   }
@@ -499,7 +525,7 @@ window.TAWASOL_OCCASIONS = {
   var qp = (location.search.match(/[?&]occ=(\d{4}-\d{2}-\d{2})/) || [])[1];
   var first = qp || ymd(new Date());
   var firstList = active(D.items, first);
-  if (document.body) renderBar(firstList, first);
+  if (document.body) renderCard(firstList, first);
   function later() {
     var l = active(D.items, first);
     renderDoodle(l, first);
