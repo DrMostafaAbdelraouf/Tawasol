@@ -1873,3 +1873,6 @@ h1.as-h2{font-size:clamp(1.5rem,5.2vw,2.35rem);margin:0 0 12px;line-height:1.4}
 /* أهداف لمس ٤٤px: زرار إغلاق كارت المناسبة بيكبر من غير ما شكله يتغير */
 .occ-card-close{position:relative}
 .occ-card-close::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+
+/* keep short number+unit pairs (٩ ص / ١١ م) from splitting across lines */
+.branch-strip .nw{white-space:nowrap}
