@@ -20,8 +20,8 @@ for page, box in boxes.items():
     print('box ->', page)
 
 BYLINE_OLD = '<p class="article-byline">بقلم د. مصطفى عبدالرؤوف عزوز — دكتوراه واستشاري اضطرابات التخاطب بمجموعة تواصل والمستشفيات العسكرية.</p>'
-BYLINE_NEW = ('<p class="article-byline">بقلم <a href="../about.html" rel="author">د. مصطفى عبد الرؤوف عزوز</a> — '
-              'أخصائي تخاطب، دكتوراه (PhD) واستشاري اضطرابات التخاطب بمجموعة تواصل والمستشفيات العسكرية.</p>')
+BYLINE_NEW = ('<p class="article-byline">بقلم <a href="../about.html" rel="author">د. مصطفى عبدالرؤوف عزوز</a> — '
+              'استشاري اضطرابات التخاطب، دكتوراه (PhD) بمجموعة تواصل والمستشفيات العسكرية.</p>')
 
 n = 0
 for f in sorted(glob.glob('articles/*.html')):
