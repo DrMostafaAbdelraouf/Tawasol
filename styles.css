@@ -1416,6 +1416,17 @@ body.lb-open{overflow:hidden}
 .lightbox.lb-cert.lb-zoom .lb-stage{display:block;overflow:auto;direction:ltr;cursor:zoom-out;-webkit-overflow-scrolling:touch}
 .lightbox.lb-cert.lb-zoom .lb-stage img{max-width:none;max-height:none;border-radius:0;cursor:zoom-out}
 .lightbox.lb-cert.lb-zoom[hidden]{display:none}
+/* شهادة على أكتر من صفحة: سهمين وعدّاد تحت الصورة في اللايت بوكس */
+.lb-nav{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:rgba(11,25,54,.92);border:1px solid rgba(255,255,255,.3);color:#fff;direction:ltr;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.lightbox.lb-gallery .lb-nav{display:flex}
+/* leave room for the pager so it never sits on top of the page */
+.lightbox.lb-gallery img{max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px)}
+.lb-nav button{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:#fff;font-size:22px;line-height:1;width:44px;height:44px;border-radius:999px;cursor:pointer}
+.lb-nav button:hover{background:rgba(255,255,255,.18)}
+.lb-nav button[disabled]{opacity:.32;cursor:default}
+.lb-nav button[disabled]:hover{background:transparent}
+.lb-count{font-size:.82rem;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:center}
+@media (max-width:599px){.lb-nav{bottom:6px;padding:2px 4px}.lb-nav button{width:40px;height:40px;font-size:20px}.lightbox.lb-gallery img{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px)}}
 @media (max-width:599px){
   .lightbox.lb-cert{padding:8px}
   .lightbox.lb-cert img{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
