@@ -54,7 +54,7 @@ META_PATTERNS = [
      '<meta name="twitter:description" content="%s">' % TW_DESC),
 ]
 
-BRANCH_SUB = ('مراكز تواصل لاضطرابات التخاطب هي مراكزه وفروعه — %s.' % WITH_VISITS)
+BRANCH_SUB = B['sub']
 
 REGIONS = [
     ('branches-list', LIST_HTML),
