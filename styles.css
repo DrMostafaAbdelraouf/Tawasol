@@ -1211,7 +1211,7 @@ a,input,textarea,select,.selectable{-webkit-user-select:text;-moz-user-select:te
   min-width:160px;background:#fff;border:1px solid var(--line);border-radius:14px;
   box-shadow:0 18px 40px -22px rgba(22,41,90,.5);padding:6px;margin:0;
 }
-.lang-list a{display:block;padding:9px 12px;border-radius:9px;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border:0}
+.lang-list a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:9px;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border:0}
 .lang-list a:hover{background:var(--mist)}
 .lang-list a[aria-current="true"]{color:var(--navy);font-weight:600;background:var(--mist)}
 @media (max-width:599px){
@@ -1854,3 +1854,7 @@ body.season-autism-month .hero-bg::after{content:'';position:absolute;inset:0;ba
 
 /* عنوان الصفحة الرئيسي في صفحات en/ru: h1 دلالي بشكل h2 عشان التصميم ما يتغيرش */
 h1.as-h2{font-size:clamp(1.5rem,5.2vw,2.35rem);margin:0 0 12px;line-height:1.4}
+
+/* أهداف لمس ٤٤px: زرار إغلاق كارت المناسبة بيكبر من غير ما شكله يتغير */
+.occ-card-close{position:relative}
+.occ-card-close::after{content:"";position:absolute;inset:-9px;border-radius:50%}
