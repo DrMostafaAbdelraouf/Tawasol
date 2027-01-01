@@ -381,6 +381,9 @@ window.TAWASOL_OCCASIONS = {
     if (!t || isNaN(t)) return false;
     return (Date.now() - t) < (D.dismissDays || 1) * 86400000;
   }
+  /* أيقونات SVG بدل الإيموجي: الإيموجي بيتحول لمربع فاضي على أجهزة كتير */
+  var SVG_OCC = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/><circle cx="12" cy="12" r="3.2"/></svg>';
+  var SVG_DOODLE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2.4l1.85 5.4 5.4 1.85-5.4 1.85L12 16.9l-1.85-5.4L4.75 9.65l5.4-1.85z"/><circle cx="18.6" cy="17.4" r="1.9"/><circle cx="5.6" cy="18.2" r="1.4"/></svg>';
   var bar = null, outsideH = null;
   function removeBar() {
     if (outsideH) { document.removeEventListener('click', outsideH, true); outsideH = null; }
@@ -399,10 +402,10 @@ window.TAWASOL_OCCASIONS = {
       removeBar();
     }
     bar = document.createElement('aside');
-    bar.className = 'occ-card occ-drop';
+    bar.className = 'occ-card occ-bar';
     bar.setAttribute('role', 'status');
     var ico = document.createElement('span');
-    ico.className = 'occ-card-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = it.icon || '•';
+    ico.className = 'occ-card-ico'; ico.setAttribute('aria-hidden', 'true'); ico.innerHTML = SVG_OCC;
     var body = document.createElement('div'); body.className = 'occ-card-body';
     var ti = document.createElement('p'); ti.className = 'occ-card-title'; ti.textContent = t.title;
     body.appendChild(ti);
@@ -480,7 +483,7 @@ window.TAWASOL_OCCASIONS = {
     doodle.className = 'occ-doodle';
     doodle.setAttribute('aria-expanded', 'false');
     doodle.setAttribute('aria-label', t.title);
-    doodle.innerHTML = '<span aria-hidden="true">' + (it.icon || '✨') + '</span>';
+    doodle.innerHTML = SVG_DOODLE;
     pop = document.createElement('div');
     pop.className = 'occ-pop';
     pop.setAttribute('role', 'dialog');

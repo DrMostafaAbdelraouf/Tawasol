@@ -1474,6 +1474,21 @@ body.lb-open{overflow:hidden}
   .occ-card-msg{font-size:.79rem}
 }
 
+/* ===== شريط المناسبات: في التدفق فوق الهيدر، مش بوب-أب عايم ===== */
+.occ-bar{position:relative;z-index:60;width:100%;max-width:none;margin:0;border:0;border-radius:0;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--navy,#1E3C78);color:#fff;padding:9px 16px;box-shadow:none;font-size:.86rem}
+.occ-bar .occ-card-ico{background:rgba(255,255,255,.16);color:#fff;width:28px;height:28px;font-size:15px;flex:none}
+.occ-bar .occ-card-body{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.occ-bar .occ-card-title{color:#fff;font-weight:600;font-size:.88rem;margin:0}
+.occ-bar .occ-card-msg{color:#CFDCF2;font-size:.82rem;margin:0}
+.occ-bar .occ-card-btn{grid-column:auto;justify-self:auto;background:var(--gold,#C9A227);color:var(--navy-ink,#16295A);
+  font-weight:600;font-size:.82rem;padding:4px 12px;border-radius:999px;text-decoration:none;border:0}
+.occ-bar .occ-card-btn:hover{background:#E8D48B;color:var(--navy-ink,#16295A)}
+.occ-bar .occ-card-close{background:transparent;border-color:rgba(255,255,255,.45);color:#fff;width:24px;height:24px;font-size:14px}
+.occ-bar .occ-card-close:hover{background:rgba(255,255,255,.14)}
+@media (max-width:520px){.occ-bar{padding:8px 12px;gap:8px}.occ-bar .occ-card-title{font-size:.84rem}}
+
 /* ===== الدودل التفاعلي ===== */
 .occ-doodle{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:#fff;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 18px -12px rgba(22,41,90,.55);animation:occPulse 3.4s ease-in-out infinite}
 .occ-doodle:hover{transform:translateY(-1px)}
