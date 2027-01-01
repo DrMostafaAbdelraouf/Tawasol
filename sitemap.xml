@@ -404,6 +404,18 @@
   </url>
   <url>
     <loc>https://drmostafaazoz.com/articles/taakhur-alkalam.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/articles/taakhur-alkalam.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/en/articles/taakhur-alkalam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/articles/taakhur-alkalam.html"/>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaazoz.com/en/articles/taakhur-alkalam.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/articles/taakhur-alkalam.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/en/articles/taakhur-alkalam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/articles/taakhur-alkalam.html"/>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -422,12 +434,36 @@
   </url>
   <url>
     <loc>https://drmostafaazoz.com/articles/al-talathum.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/articles/al-talathum.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/en/articles/al-talathum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/articles/al-talathum.html"/>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaazoz.com/en/articles/al-talathum.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/articles/al-talathum.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/en/articles/al-talathum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/articles/al-talathum.html"/>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://drmostafaazoz.com/articles/soubat-albal.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/articles/soubat-albal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/en/articles/soubat-albal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/articles/soubat-albal.html"/>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaazoz.com/en/articles/soubat-albal.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/articles/soubat-albal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/en/articles/soubat-albal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/articles/soubat-albal.html"/>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
