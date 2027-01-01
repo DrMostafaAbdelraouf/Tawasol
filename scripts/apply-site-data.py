@@ -29,9 +29,9 @@ TITLE = DATA['identity']['title']
 
 PHONE = '01001369000'
 
-META_DESC = ('تقييم وتأهيل التخاطب واللغة للأطفال والبالغين — عيادات في %s. '
+META_DESC = ('تقييم وتأهيل التخاطب واللغة للأطفال والبالغين — مراكز في %s. '
              'استشارات أونلاين داخل مصر وخارجها. احجز على %s.' % (SHORT, PHONE))
-OG_DESC = 'تقييم وتأهيل التخاطب واللغة للأطفال والبالغين — عيادات في %s' % WITH_VISITS
+OG_DESC = 'تقييم وتأهيل التخاطب واللغة للأطفال والبالغين — مراكز في %s' % WITH_VISITS
 TW_DESC = OG_DESC
 
 LIST_HTML = ('<ul class="branch-list">\n'
@@ -54,7 +54,7 @@ META_PATTERNS = [
      '<meta name="twitter:description" content="%s">' % TW_DESC),
 ]
 
-BRANCH_SUB = ('مراكز تواصل لاضطرابات التخاطب هي عيادة د. مصطفى عبدالرؤوف عزوز وفروعه — %s.' % WITH_VISITS)
+BRANCH_SUB = ('مراكز تواصل لاضطرابات التخاطب هي مراكز د. مصطفى عبدالرؤوف عزوز — %s.' % WITH_VISITS)
 
 REGIONS = [
     ('branches-list', LIST_HTML),
