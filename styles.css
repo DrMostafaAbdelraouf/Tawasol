@@ -812,6 +812,8 @@ section[id]{scroll-margin-top:96px}
 .cert-body{display:block;min-width:0}
 .cert-title{display:block;font-size:.95rem;font-weight:600;color:var(--navy);line-height:1.5;text-align:start}
 .cert-meta{display:block;margin-top:6px;font-size:.8rem;color:var(--muted);line-height:1.6}
+/* عنوان دورة بعد لينك الشهادة: مسافة تفصله عن اللي قبله */
+.cert-open + .cert-title{margin-top:10px}
 @media (max-width:640px){.cert-meta.cert-multi{font-size:.72rem;line-height:1.55}.cert-meta.cert-multi .cert-org{display:block}.cert-meta.cert-multi .cert-sep{display:none}}
 .cert-open{display:block;margin-top:7px;font-size:.8rem;font-weight:600;color:var(--gold-text)}
 /* بلوك مجمّع: قايمة كورسات تتفتح بالضغط */
