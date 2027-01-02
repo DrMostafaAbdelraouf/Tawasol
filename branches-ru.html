@@ -299,7 +299,7 @@
     <a href="https://t.me/tawasol_centers" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 4.4 2.9 11.4a.5.5 0 0 0 0 .9l4.9 1.7 1.8 4.8a.5.5 0 0 0 .9.1l2.4-3 4.2 3.1a.5.5 0 0 0 .8-.3L21.3 4.4Z"/><path d="M7.8 14 21.3 4.4 10.9 15.8"/></svg></a>
   </div>
   <div class="container footer-legal">
-    <p class="fb-legal-copy">© <span id="year">2026</span> Центры «Тавасуль» для расстройств речи и языка, д-р Мустафа Абдельрауф Азоз — Все права защищены.</p>
+    <p class="fb-legal-copy">© <span data-year>2027</span> Центры «Тавасуль» для расстройств речи и языка, д-р Мустафа Абдельрауф Азоз — Все права защищены.</p>
     <p class="fb-legal-links"><a href="online-ru.html">Онлайн-консультация — в Египте</a> · <a href="overseas-ru.html">Онлайн-консультация — за пределами Египта</a></p><p class="fb-privacy"><a href="privacy-ru.html">Политика конфиденциальности</a> · <a href="terms-ru.html">Условия использования</a></p>
   </div>
 </footer>
@@ -326,7 +326,6 @@
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') closeMenu(true);
   });
-  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script>
 /* Booking form: all the logic lives here. The button is type="button", so nothing is sent without JavaScript. */
@@ -788,5 +787,6 @@
 })();
 </script>
 <script src="assets/js/brand-fit.js?v=3"></script>
+<script src="assets/js/site-year.js?v=1" defer></script>
 </body>
 </html>
