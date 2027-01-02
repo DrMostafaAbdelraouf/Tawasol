@@ -564,4 +564,44 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://drmostafaazoz.com/services/assessment-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/services/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/services/assessment-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaazoz.com/services/assessment-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/services/assessment.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaazoz.com/services/adults-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/services/adults.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/services/adults-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaazoz.com/services/adults-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/services/adults.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaazoz.com/services/assessment-ru.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/services/assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/services/assessment-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaazoz.com/services/assessment-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/services/assessment.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drmostafaazoz.com/services/adults-ru.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://drmostafaazoz.com/services/adults.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://drmostafaazoz.com/services/adults-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://drmostafaazoz.com/services/adults-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drmostafaazoz.com/services/adults.html"/>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
